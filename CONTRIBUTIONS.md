@@ -20,6 +20,12 @@ Reproduced chats getting stuck behind background tasks waiting for a busy model,
 
 The upstream release PRs [#971](https://github.com/earthtojake/text-to-cad/pull/971) and [#981](https://github.com/earthtojake/text-to-cad/pull/981) name aevumworks and carry these changes.
 
+### build123d · SVG arc import
+
+Fixed generated BuildLine code so circular arcs follow the same sweep as the SVG source. The regression in the release checks arc length and midpoint for all four combinations of SVG's large-arc and sweep flags.
+
+[Merged PR #1604](https://github.com/gumyr/build123d/pull/1604) · [v0.14.0 release credit](https://github.com/gumyr/build123d/releases/tag/v0.14.0) · [Tagged regression test](https://github.com/gumyr/build123d/blob/v0.14.0/tests/test_importers.py#L120)
+
 ## Merged upstream
 
 ### RSIGames-Play · Game evaluation and replay
