@@ -4,11 +4,9 @@
 
 I make little worlds you can step into. I also contribute fixes and tests to the open-source tools behind games, graphics, and creative work.
 
-### Things you can play
+### Playable scenes
 
 - [**Howl’s Moving Castle**](https://aevumworks.github.io/webGameLab/scenes/003-howls-moving-castle/) · Climb the gangway, warm the hearth, and open a door onto a harbor. [More scenes in webGameLab](https://github.com/aevumworks/webGameLab).
-- [**借光 · Borrowed Moon**](https://aevumworks.itch.io/borrowed-moon) · Turn mirrors and split moonlight to guide a moth home.
-- [**潮汐电台 · Tidal Radio**](https://aevumworks.itch.io/tidal-radio) · Listen for distress calls and work out which ships are real.
 
 ### Open-source contributions
 
