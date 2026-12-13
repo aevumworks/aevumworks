@@ -1,8 +1,20 @@
 # Open-source contributions
 
-A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Status checked on December 7, 2026.
+A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Latest entries verified on December 13, 2026.
 
 ## Shipped and credited
+
+### OpenType.js · SVG path serialization
+
+Fixed an export bug where a near-zero negative coordinate lost its minus sign when rounded and joined the previous number. Added a regression that checks both the serialized path and the coordinates read back from it.
+
+[Merged PR #886](https://github.com/opentypejs/opentype.js/pull/886) · [2.0.2 release and first-time contributor credit](https://github.com/opentypejs/opentype.js/releases/tag/2.0.2) · [npm package](https://www.npmjs.com/package/opentype.js?activeTab=readme)
+
+### Linger Desktop · Windows startup and quick-start docs
+
+Added a build-time check that catches a missing Electron startup file in the Windows portable ZIP. Clarified which shells ship with Windows Desktop and the difference between closing the window and quitting from the tray. Both contributions are included in Desktop 0.2.4 Beta.
+
+[Startup check #1328](https://github.com/simplexai-labs/linger/pull/1328) · [Windows docs #1321](https://github.com/simplexai-labs/linger/pull/1321) · [Desktop 0.2.4 Beta](https://github.com/simplexai-labs/linger/releases/tag/desktop-v0.2.4)
 
 ### Linger Desktop · Interactive chat scheduling
 
@@ -30,7 +42,7 @@ Fixed generated BuildLine code so circular arcs follow the same sweep as the SVG
 
 ### RSIGames-Play · Game evaluation and replay
 
-Six merged PRs covering training splits, benchmark scoring, replay checks, and archived results:
+Selected merged PRs covering training splits, benchmark scoring, replay checks, and local model settings:
 
 | PR | What changed |
 | --- | --- |
@@ -40,6 +52,12 @@ Six merged PRs covering training splits, benchmark scoring, replay checks, and a
 | [#10](https://github.com/Coolnextai/RSIGames-Play/pull/10) | Count wins and losses in paired comparisons only when both game outcomes are verified. |
 | [#11](https://github.com/Coolnextai/RSIGames-Play/pull/11) | Check Mario recording outcomes and progress against verified frame receipts. |
 | [#12](https://github.com/Coolnextai/RSIGames-Play/pull/12) | Add an offline consistency check for the published CAIRNFALL acceptance records. |
+| [#17](https://github.com/Coolnextai/RSIGames-Play/pull/17) | Make the local model context and request timeout configurable. |
+| [#18](https://github.com/Coolnextai/RSIGames-Play/pull/18) | Require fresh completion evidence in learning comparisons. |
+
+### NekoLattice · Desktop localization
+
+[NekoLattice #298](https://github.com/Hisakazu333/NekoLattice/pull/298) translated the offline workspace hint; [#299](https://github.com/Hisakazu333/NekoLattice/pull/299) preserved the language preference when local storage was unavailable. Both merged into `develop`.
 
 ### Audio and geometry
 
@@ -54,6 +72,6 @@ These submissions are not merged.
 - **PixiJS** [#12462](https://github.com/pixijs/pixijs/pull/12462): Reuse BitmapText distance-field shaders across layout updates. [Maintainer approval](https://github.com/pixijs/pixijs/pull/12462#pullrequestreview-6171838872) and [upstream tests](https://github.com/pixijs/pixijs/actions/runs/47128326286).
 - **PixiJS** [#12481](https://github.com/pixijs/pixijs/pull/12481) (draft): Reuse default WebGPU canvas texture views across render passes.
 - **Babylon.js** [#19322](https://github.com/BabylonJS/Babylon.js/pull/19322) (draft): Reuse the directional shadow pass basis for WebGPU normal bias to reduce redundant uploads.
-- **RSIGames-Play** [#18](https://github.com/Coolnextai/RSIGames-Play/pull/18): Do not score a reused action receipt as new evidence in a learning comparison.
+- **Taskdesk** [#1529](https://github.com/taskdeskdev/taskdesk/pull/1529) (draft): Correct Inbox calendar day boundaries when local midnight is skipped or repeats. [Maintainer approval](https://github.com/taskdeskdev/taskdesk/pull/1529#pullrequestreview-6305159402); hosted checks still await approval to run.
 
 AI assistance was used in preparing and testing contributions. Upstream links document the changes and their review status.
