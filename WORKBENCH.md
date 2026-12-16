@@ -19,6 +19,15 @@ I make little worlds you can step into. I also contribute fixes and tests to the
 
 [**Browse the contribution portfolio →**](./CONTRIBUTIONS.md) · Releases, merged PRs, and work still in review.
 
+### Reproducible tools
+
+[**Find a tool by the problem you’re debugging →**](./RESEARCH.md)
+Ten reproducible projects with first-run commands, expected results, and limits.
+
+Start with [HandoffCut’s interactive receipt demo](https://aevumworks.github.io/handoffcut/#receipts),
+[ByteBoundary for broken text chunks](https://github.com/aevumworks/byteboundary), or
+[CadenceWitness for inconsistent frame spacing](https://github.com/aevumworks/cadencewitness).
+
 ### From my workbench
 
 [**HandoffCut**](https://github.com/aevumworks/handoffcut) checks what gets lost when one agent hands a task to another. [Try the demo](https://aevumworks.github.io/handoffcut/)
