@@ -1,8 +1,14 @@
 # Open-source contributions
 
-A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Latest entries verified on December 13, 2026.
+A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Last updated December 17, 2026.
 
 ## Shipped and credited
+
+### Chimera Vocal Synth · Singing-note articulation
+
+Kept a phrase-ending breath from masking the onset of the next short note. The PR includes before/after audio and regression tests; the upstream release commit explicitly lists the fix.
+
+[Merged PR #129](https://github.com/jamesondh/chimera-vocal-synth/pull/129) · [Plugin 0.2.2](https://github.com/jamesondh/chimera-vocal-synth/releases/tag/plugin-v0.2.2) · [Release commit](https://github.com/jamesondh/chimera-vocal-synth/commit/25520b8297c2ca141cd71d81b859dc13566856cf)
 
 ### OpenType.js · SVG path serialization
 
@@ -59,9 +65,12 @@ Selected merged PRs covering training splits, benchmark scoring, replay checks, 
 
 [NekoLattice #298](https://github.com/Hisakazu333/NekoLattice/pull/298) translated the offline workspace hint; [#299](https://github.com/Hisakazu333/NekoLattice/pull/299) preserved the language preference when local storage was unavailable. Both merged into `develop`.
 
-### Audio and geometry
+### Python QRCode · SVG command-line output
 
-- **Chimera Vocal Synth** [#129](https://github.com/jamesondh/chimera-vocal-synth/pull/129): Keep a phrase-ending breath from drowning out the start of the next short note. The PR includes before/after audio and regression tests.
+[Merged PR #449](https://github.com/lincolnloop/python-qrcode/pull/449) makes file output honor the selected SVG drawer, as standard output already did. Tests compare the two output paths and verify that invalid options fail before the destination file is opened.
+
+### Geometry
+
 - **CadQuery** [#2137](https://github.com/CadQuery/cadquery/pull/2137): Project points onto the edge in its transformed position, fixing parameter lookups on translated edges and wires.
 - **Ladybug Geometry** [#479](https://github.com/ladybug-tools/ladybug-geometry/pull/479): Pair plane crossings in order along the cut so a section through a concave face does not bridge the empty space.
 
@@ -72,6 +81,6 @@ These submissions are not merged.
 - **PixiJS** [#12462](https://github.com/pixijs/pixijs/pull/12462): Reuse BitmapText distance-field shaders across layout updates. [Maintainer approval](https://github.com/pixijs/pixijs/pull/12462#pullrequestreview-6171838872) and [upstream tests](https://github.com/pixijs/pixijs/actions/runs/47128326286).
 - **PixiJS** [#12481](https://github.com/pixijs/pixijs/pull/12481) (draft): Reuse default WebGPU canvas texture views across render passes.
 - **Babylon.js** [#19322](https://github.com/BabylonJS/Babylon.js/pull/19322) (draft): Reuse the directional shadow pass basis for WebGPU normal bias to reduce redundant uploads.
-- **Taskdesk** [#1529](https://github.com/taskdeskdev/taskdesk/pull/1529) (draft): Correct Inbox calendar day boundaries when local midnight is skipped or repeats. [Maintainer approval](https://github.com/taskdeskdev/taskdesk/pull/1529#pullrequestreview-6305159402); hosted checks still await approval to run.
+- **Taskdesk** [#1529](https://github.com/taskdeskdev/taskdesk/pull/1529): Open and unmerged. The original skipped-midnight bug was fixed independently in [#3672](https://github.com/taskdeskdev/taskdesk/pull/3672); that merge is not credited to this PR.
 
 AI assistance was used in preparing and testing contributions. Upstream links document the changes and their review status.
