@@ -1,7 +1,8 @@
 # Reproducible tools · 可复现工具
 
-Start from a symptom, not a project name. **No API key or package install**
-is needed for these first runs. Use Git or download the repository ZIP,
+Start from a symptom, not a project name. **No API key** is needed for
+these first runs. SheetRelink needs local Python dependencies; the other
+first runs below need no third-party packages. Use Git or download the repository ZIP,
 then run the command from the extracted repository root. On Windows, use `py -3` if your
 Python launcher is named differently. The first runs
 were checked on **Python 3.12 / Node.js 24** on Linux. The commands below use
@@ -10,6 +11,26 @@ no Bash-only syntax; see individual repos for platform-specific limits.
 **只想先试一个？** 没有终端，打开 [HandoffCut 的 30 秒互动示例](https://aevumworks.github.io/handoffcut/#receipts)。
 要排查文本乱码，先试 ByteBoundary；要判断平均帧率是否掩盖了超限，先试 CadenceWitness。
 下面每个命令都从仓库根目录执行。需要自己的输入时，看对应仓库的输入格式和限制。
+
+## Practical delivery checks · 工程交付验收
+
+These three tools cover different stages: produce the declared artifacts,
+review drawing-page identity, then verify the handoff folder. They run
+locally, do not share your data, and do not certify engineering correctness.
+Try these with fictional data first, in each repository's root. Choose a
+new output directory each time.
+
+| Need / 需求 | Try it | Expected result |
+| --- | --- | --- |
+| Batch job says success but missed files / 批处理产物漏交 | [BatchReceipt](https://github.com/aevumworks/batchreceipt) · `python batchreceipt.py --contract example.json --stage demo-out -- python fixture.py "{out}" partial` | Producer exit 0, receipt exit 1, retry candidate `b`; successful `a.json` remains. [Choose a real workflow example](https://github.com/aevumworks/batchreceipt/blob/main/examples/README.md). |
+| Drawing PDF revisions have changed page order / 图纸版本页码变化 | [SheetRelink](https://github.com/aevumworks/sheetrelink) · install with `python -m pip install .`, then `python -m sheetrelink demo --out demo` | Three paired drawings; duplicate candidates left for manual review. The [latest source review examples](https://github.com/aevumworks/sheetrelink/blob/main/examples/REPORT-DECISION-REVIEW.md) check decisions across JSON, CSV and PDF. [Paper-size metadata check](https://github.com/aevumworks/sheetrelink/blob/main/examples/DECLARED-PAPER-REVIEW.md) is separate from scale or measurement. |
+| Delivery folder may differ from sender's version / 交付文件不一致 | [PackReceipt](https://github.com/aevumworks/packreceipt) · `python examples/create_demo.py examples/demo` | The failed verification reports one modified, one added and one removed file; corrected verification matches all seven. Open the generated HTML for review, or use the [released portable tool](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0). |
+
+The three source demos were re-run on Linux with Python 3.12. The optional
+SheetRelink examples and recent BatchReceipt research are in their source
+trees; do not assume an earlier release contains them.
+
+## Research diagnostics · 研究诊断工具
 
 | If this is the symptom… | Start here | What you should see |
 | --- | --- | --- |

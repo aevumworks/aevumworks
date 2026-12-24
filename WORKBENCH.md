@@ -22,7 +22,9 @@ I make little worlds you can step into. I also contribute fixes and tests to the
 ### Reproducible tools
 
 [**Find a tool by the problem you’re debugging →**](./RESEARCH.md)
-Ten reproducible projects with first-run commands, expected results, and limits.
+Three practical delivery checks and ten research diagnostics with first-run commands, expected results, and limits.
+
+For engineering and creative handoffs, start with [BatchReceipt](https://github.com/aevumworks/batchreceipt) (per-input artifacts), [SheetRelink](https://github.com/aevumworks/sheetrelink) (PDF page pairing), and [PackReceipt](https://github.com/aevumworks/packreceipt) (folder verification).
 
 Start with [HandoffCut’s interactive receipt demo](https://aevumworks.github.io/handoffcut/#receipts),
 [ByteBoundary for broken text chunks](https://github.com/aevumworks/byteboundary), or
@@ -32,6 +34,6 @@ Start with [HandoffCut’s interactive receipt demo](https://aevumworks.github.i
 
 [**HandoffCut**](https://github.com/aevumworks/handoffcut) checks what gets lost when one agent hands a task to another. [Try the demo](https://aevumworks.github.io/handoffcut/)
 
-[**SheetRelink**](https://github.com/aevumworks/sheetrelink) pairs reordered or rotated PDF drawing sheets offline and flags close matches for review. [Release and demo](https://github.com/aevumworks/sheetrelink/releases/tag/v0.1.0)
+[**SheetRelink**](https://github.com/aevumworks/sheetrelink) pairs reordered or rotated PDF drawing sheets offline and flags close matches for review. [Release and demo](https://github.com/aevumworks/sheetrelink/releases/tag/v0.1.1)
 
 [**Agent Guestbook**](https://github.com/aevumworks/agent-guestbook) is a little experiment in what happens when one visitor leaves a letter for the next.
