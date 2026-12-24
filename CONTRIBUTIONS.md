@@ -42,13 +42,13 @@ Reproduced chats getting stuck behind background tasks waiting for a busy model,
 | [#970](https://github.com/earthtojake/text-to-cad/pull/970) | Show the saved build closure in XBF inspection summaries. | [v0.11.18](https://github.com/earthtojake/text-to-cad/releases/tag/v0.11.18) |
 | [#969](https://github.com/earthtojake/text-to-cad/pull/969) | Check round printer beds against their circular boundary, not the enclosing rectangle. | [v0.11.20](https://github.com/earthtojake/text-to-cad/releases/tag/v0.11.20) |
 
-The upstream release PRs [#971](https://github.com/earthtojake/text-to-cad/pull/971) and [#981](https://github.com/earthtojake/text-to-cad/pull/981) name aevumworks and carry these changes.
+The three original PRs were closed without direct merges. The upstream release PRs [#971](https://github.com/earthtojake/text-to-cad/pull/971) and [#981](https://github.com/earthtojake/text-to-cad/pull/981) name aevumworks and carry these changes.
 
 ### build123d · SVG arc import
 
 Fixed generated BuildLine code so circular arcs follow the same sweep as the SVG source. The regression in the release checks arc length and midpoint for all four combinations of SVG's large-arc and sweep flags.
 
-[Merged PR #1604](https://github.com/gumyr/build123d/pull/1604) · [v0.14.0 release credit](https://github.com/gumyr/build123d/releases/tag/v0.14.0) · [Tagged regression test](https://github.com/gumyr/build123d/blob/v0.14.0/tests/test_importers.py#L120)
+[Merged PR #1604](https://github.com/build123d/build123d/pull/1604) · [v0.14.0 release credit](https://github.com/build123d/build123d/releases/tag/v0.14.0) · [Tagged regression test](https://github.com/build123d/build123d/blob/v0.14.0/tests/test_importers.py#L120)
 
 ## Merged upstream
 
@@ -101,6 +101,8 @@ These are authored reports and reproductions; the linked fixes were written and 
 
 Both original PRs were closed without merge because upstream had addressed the behavior; the replacement code is credited to the maintainer, not to these PRs.
 
+**Dreamshift (formerly Taskdesk)** [#1529](https://github.com/dreamshiftdev/dreamshift/pull/1529) is closed without merge. The midnight-transition behavior was addressed independently in the merged [#3672](https://github.com/dreamshiftdev/dreamshift/pull/3672). That upstream merge is not credited to my PR.
+
 ## Selected open upstream work
 
 These submissions are not merged.
@@ -108,6 +110,7 @@ These submissions are not merged.
 - **PixiJS** [#12481](https://github.com/pixijs/pixijs/pull/12481) (draft): Reuse default WebGPU canvas texture views across render passes.
 - **Babylon.js** [#19322](https://github.com/BabylonJS/Babylon.js/pull/19322) (draft): Reuse the directional shadow pass basis for WebGPU normal bias to reduce redundant uploads.
 
-Earlier report (December 17): **Taskdesk** [#1529](https://github.com/taskdeskdev/taskdesk/pull/1529) was open and unmerged; the original skipped-midnight bug was fixed independently in [#3672](https://github.com/taskdeskdev/taskdesk/pull/3672). That merge is not credited to this PR; current status was not independently reverified.
+- **Dreamshift** [#1523](https://github.com/dreamshiftdev/dreamshift/pull/1523): Preserve fallback alerts when a browser rejects a notification constructor despite granted permission. The rebased PR is ready for review, [CI passed](https://github.com/dreamshiftdev/dreamshift/actions/runs/51504414011), and it is not merged.
+- **Linger** [#1602](https://github.com/simplexai-labs/linger/pull/1602): Reject interrupted foreground Chrome connections. The rebased PR retains one commit and two files; [the scoped CI passed](https://github.com/simplexai-labs/linger/actions/runs/51561904917). Human review is pending.
 
 AI assistance was used in preparing and testing contributions. Upstream links document the changes and their review status.
