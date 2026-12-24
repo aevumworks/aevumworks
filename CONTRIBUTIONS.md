@@ -91,6 +91,7 @@ Selected merged PRs covering training splits, benchmark scoring, replay checks, 
 These are authored reports and reproductions; the linked fixes were written and merged by upstream maintainers, not submitted as my own PRs.
 
 - **OpenAI Node SDK** [#3320](https://github.com/openai/openai-node/issues/3320): reported a missing completion event in streamed tool arguments using offline synthetic SSE. Extended the reproduction to eight cases. Fixed upstream by [#3359](https://github.com/openai/openai-node/pull/3359); the follow-up local replay passed all eight cases against the fixed source.
+- **OpenAI Node SDK** [#3361](https://github.com/openai/openai-node/issues/3361): demonstrated that tool-argument callbacks alone could not distinguish the same tool index across two completion choices, with eight paired offline reproductions. The maintainer's merged [#3363](https://github.com/openai/openai-node/pull/3363) adds `choice_index` to both event types and an interleaved multi-choice regression. The issue was closed as completed; package release inclusion has not yet been verified.
 - **OpenAI Agents SDK** [#6807](https://github.com/openai/openai-agents-python/issues/6807): showed that the visualization instructions omit the system Graphviz executable and do not save or display a graph in a regular script. The maintainer credited the reproduction in the merged documentation fix [#6808](https://github.com/openai/openai-agents-python/pull/6808).
 
 ### OpenAI Cookbook · Reproductions acknowledged and addressed upstream
@@ -106,7 +107,6 @@ These submissions are not merged.
 
 - **PixiJS** [#12481](https://github.com/pixijs/pixijs/pull/12481) (draft): Reuse default WebGPU canvas texture views across render passes.
 - **Babylon.js** [#19322](https://github.com/BabylonJS/Babylon.js/pull/19322) (draft): Reuse the directional shadow pass basis for WebGPU normal bias to reduce redundant uploads.
-- **OpenAI Node SDK** [#3361](https://github.com/openai/openai-node/issues/3361): reported a separate streamed-tool event limitation with multiple choices; still open.
 
 Earlier report (December 17): **Taskdesk** [#1529](https://github.com/taskdeskdev/taskdesk/pull/1529) was open and unmerged; the original skipped-midnight bug was fixed independently in [#3672](https://github.com/taskdeskdev/taskdesk/pull/3672). That merge is not credited to this PR; current status was not independently reverified.
 
