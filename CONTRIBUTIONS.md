@@ -93,6 +93,13 @@ These are authored reports and reproductions; the linked fixes were written and 
 - **OpenAI Node SDK** [#3320](https://github.com/openai/openai-node/issues/3320): reported a missing completion event in streamed tool arguments using offline synthetic SSE. Extended the reproduction to eight cases. Fixed upstream by [#3359](https://github.com/openai/openai-node/pull/3359); the follow-up local replay passed all eight cases against the fixed source.
 - **OpenAI Agents SDK** [#6807](https://github.com/openai/openai-agents-python/issues/6807): showed that the visualization instructions omit the system Graphviz executable and do not save or display a graph in a regular script. The maintainer credited the reproduction in the merged documentation fix [#6808](https://github.com/openai/openai-agents-python/pull/6808).
 
+### OpenAI Cookbook · Reproductions acknowledged and addressed upstream
+
+- **Diarization** [#3480](https://github.com/openai/openai-cookbook/pull/3480): demonstrated that a valid short clip can produce no audio at normal playback speed and added a regression. The maintainer [explicitly thanked the reproduction](https://github.com/openai/openai-cookbook/pull/3480#issuecomment-8023443884) and confirmed the behavior was addressed in the merged rewrite [#3615](https://github.com/openai/openai-cookbook/pull/3615).
+- **Image evaluation** [#3481](https://github.com/openai/openai-cookbook/pull/3481): reproduced invalid case selections and unnecessary reference checks before image generation. The maintainer [acknowledged the preflight checks](https://github.com/openai/openai-cookbook/pull/3481#issuecomment-8023448991) and confirmed the merged [#3583](https://github.com/openai/openai-cookbook/pull/3583) validates case identifiers and selected references before paid runs.
+
+Both original PRs were closed without merge because upstream had addressed the behavior; the replacement code is credited to the maintainer, not to these PRs.
+
 ## Selected open upstream work
 
 These submissions are not merged.
