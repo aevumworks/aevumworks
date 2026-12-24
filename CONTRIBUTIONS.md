@@ -1,8 +1,14 @@
 # Open-source contributions
 
-A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Last updated December 17, 2026.
+A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Last updated December 24, 2026.
 
 ## Shipped and credited
+
+### PixiJS · BitmapText shader lifetime
+
+Reused the first distance-field shader during text layout updates rather than reallocating it on every change. The regression checks that sampler listeners remain stable across repeated updates and verifies cleanup. The change merged and was credited in the official release.
+
+[Merged PR #12462](https://github.com/pixijs/pixijs/pull/12462) · [v8.24.0 contributor credit](https://github.com/pixijs/pixijs/releases/tag/v8.24.0)
 
 ### Chimera Vocal Synth · Singing-note articulation
 
@@ -60,6 +66,8 @@ Selected merged PRs covering training splits, benchmark scoring, replay checks, 
 | [#12](https://github.com/Coolnextai/RSIGames-Play/pull/12) | Add an offline consistency check for the published CAIRNFALL acceptance records. |
 | [#17](https://github.com/Coolnextai/RSIGames-Play/pull/17) | Make the local model context and request timeout configurable. |
 | [#18](https://github.com/Coolnextai/RSIGames-Play/pull/18) | Require fresh completion evidence in learning comparisons. |
+| [#24](https://github.com/Coolnextai/RSIGames-Play/pull/24) | Recover when observation waits cannot proceed in a stationary scene. |
+| [#36](https://github.com/Coolnextai/RSIGames-Play/pull/36) | Keep startup time out of the idle-share denominator, matching its numerator. |
 
 ### NekoLattice · Desktop localization
 
@@ -74,13 +82,25 @@ Selected merged PRs covering training splits, benchmark scoring, replay checks, 
 - **CadQuery** [#2137](https://github.com/CadQuery/cadquery/pull/2137): Project points onto the edge in its transformed position, fixing parameter lookups on translated edges and wires.
 - **Ladybug Geometry** [#479](https://github.com/ladybug-tools/ladybug-geometry/pull/479): Pair plane crossings in order along the cut so a section through a concave face does not bridge the empty space.
 
-## Open upstream work
+### Linger · Windows build documentation
+
+[Merged PR #1796](https://github.com/simplexai-labs/linger/pull/1796) corrects the pgvector Windows build instructions to use the documented PGROOT configuration. This was checked against the pinned upstream Makefile, not built on a native Windows machine.
+
+## Resolved reports and upstream fixes
+
+These are authored reports and reproductions; the linked fixes were written and merged by upstream maintainers, not submitted as my own PRs.
+
+- **OpenAI Node SDK** [#3320](https://github.com/openai/openai-node/issues/3320): reported a missing completion event in streamed tool arguments using offline synthetic SSE. Extended the reproduction to eight cases. Fixed upstream by [#3359](https://github.com/openai/openai-node/pull/3359); the follow-up local replay passed all eight cases against the fixed source.
+- **OpenAI Agents SDK** [#6807](https://github.com/openai/openai-agents-python/issues/6807): showed that the visualization instructions omit the system Graphviz executable and do not save or display a graph in a regular script. The maintainer credited the reproduction in the merged documentation fix [#6808](https://github.com/openai/openai-agents-python/pull/6808).
+
+## Selected open upstream work
 
 These submissions are not merged.
 
-- **PixiJS** [#12462](https://github.com/pixijs/pixijs/pull/12462): Reuse BitmapText distance-field shaders across layout updates. [Maintainer approval](https://github.com/pixijs/pixijs/pull/12462#pullrequestreview-6171838872) and [upstream tests](https://github.com/pixijs/pixijs/actions/runs/47128326286).
 - **PixiJS** [#12481](https://github.com/pixijs/pixijs/pull/12481) (draft): Reuse default WebGPU canvas texture views across render passes.
 - **Babylon.js** [#19322](https://github.com/BabylonJS/Babylon.js/pull/19322) (draft): Reuse the directional shadow pass basis for WebGPU normal bias to reduce redundant uploads.
-- **Taskdesk** [#1529](https://github.com/taskdeskdev/taskdesk/pull/1529): Open and unmerged. The original skipped-midnight bug was fixed independently in [#3672](https://github.com/taskdeskdev/taskdesk/pull/3672); that merge is not credited to this PR.
+- **OpenAI Node SDK** [#3361](https://github.com/openai/openai-node/issues/3361): reported a separate streamed-tool event limitation with multiple choices; still open.
+
+Earlier report (December 17): **Taskdesk** [#1529](https://github.com/taskdeskdev/taskdesk/pull/1529) was open and unmerged; the original skipped-midnight bug was fixed independently in [#3672](https://github.com/taskdeskdev/taskdesk/pull/3672). That merge is not credited to this PR; current status was not independently reverified.
 
 AI assistance was used in preparing and testing contributions. Upstream links document the changes and their review status.
