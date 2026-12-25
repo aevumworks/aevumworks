@@ -1,6 +1,6 @@
 # Open-source contributions
 
-A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Last updated December 24, 2026.
+A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Last updated December 25, 2026.
 
 ## Shipped and credited
 
@@ -89,6 +89,13 @@ The maintainer merged and acknowledged all three on December 23. On December 25,
 ### Linger · Windows build documentation
 
 [Merged PR #1796](https://github.com/simplexai-labs/linger/pull/1796) corrects the pgvector Windows build instructions to use the documented PGROOT configuration. This was checked against the pinned upstream Makefile, not built on a native Windows machine.
+
+## Pre-merge reuse and independent checks
+
+These are evidence of collaboration, not merged or released contributions.
+
+- **NumberFlow** [#205](https://github.com/barvian/number-flow/pull/205): localized non-Latin digit wheels without changing the broader bidi layout. Another contributor, Farzin-Firoozi, explicitly incorporated this patch as the first commit of [RTL support #208](https://github.com/barvian/number-flow/pull/208), explaining why it is needed. The [original commit](https://github.com/barvian/number-flow/commit/5901c1109bc1e8e2a20119092d9ff84cba68f504) and the [carried commit](https://github.com/barvian/number-flow/commit/f24567842a75eaa87cf6fbdcee199f2445bfbc94) have identical retrieved diffs across five files; the carried commit retains aevumworks as author. Both PRs remain open as of December 25, 2026. No upstream release or end-user installation is claimed.
+- **OpenAI Harmony** [#171](https://github.com/openai/harmony/pull/171): render nullable outer objects without losing the required nullable field. [TheOutlandsDev independently reported](https://github.com/openai/harmony/pull/171#issuecomment-8036442220) an offline strict TypeScript compile comparison: all three outer-null assignments failed on base and passed on the PR, while seven positive and five negative controls retained their intended outcomes. This is an independent contributor's check, not an official OpenAI review, and the PR remains open.
 
 ## Resolved reports and upstream fixes
 
