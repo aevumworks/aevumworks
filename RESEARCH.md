@@ -30,6 +30,14 @@ The three source demos were re-run on Linux with Python 3.12. The optional
 SheetRelink examples and recent BatchReceipt research are in their source
 trees; do not assume an earlier release contains them.
 
+### Evidence from real workflows · 实际验证
+
+- **Producer → recipient:** the [two-stage PDF export replay](https://github.com/aevumworks/batchreceipt/blob/fb0d2c9d54a0208471253f2bef6cf2f476d6c17f/examples/README.md#combine-producer-and-delivery-checks) uses actual Poppler and ZIP transfers. BatchReceipt catches a page missing before packaging; PackReceipt catches one missing after packaging. A receipt of an already-incomplete folder cannot substitute for a production contract.
+- **CI artifact delivery:** in the [actual GitHub Actions run](https://github.com/aevumworks/packreceipt/actions/runs/51695842193), all three transfer variants pass native SHA-256 verification, while only one preserves all three required files and paths. [Reproduce the synthetic fixture](https://github.com/aevumworks/packreceipt/blob/e47a7700206426cd035556b0852348aa8823cbe0/.github/workflows/artifact-handoff.yml).
+- **Drawing revision review:** [two public Montana plan sets](https://github.com/aevumworks/sheetrelink/blob/4eee65d06190b4011b93f8f14e83b4af0e9165d0/examples/MONTANA-VIEWPORT-REPLAY.md) yield six correct automatic pairs out of seven; the remaining pair is held for manual review. Two different renderers independently confirm local map displacement, not a count of changes to the design.
+
+These are observed, bounded examples, not customer deployments or universal accuracy claims.
+
 ## Research diagnostics · 研究诊断工具
 
 | If this is the symptom… | Start here | What you should see |
@@ -44,6 +52,8 @@ trees; do not assume an earlier release contains them.
 | Two same-name references or late suggestions attach to the wrong item / 同名引用串了 | [BindingRace](https://github.com/aevumworks/bindingrace) · `node replay.mjs` | The per-occurrence ID method gets 8/8 complete cases right; selection-order FIFO gets 4/8. This is an offline replay library, not a browser extension. |
 | A note starts quietly even though total RMS matches / 整段同响度但起音不一样 | [OnsetWitness](https://github.com/aevumworks/onsetwitness) · `python3 -B calibration.py` | Equal samples in a different order yield a 64× power difference over the first 20 ms. The WAV tool uses explicit offsets and thresholds, not a listening-quality test. |
 | A changed source file never makes it into the app / 源码改了但发布页面没变 | [CueTax](https://github.com/aevumworks/cuetax) · `node quickstart.mjs` | First produces `STALE_BUNDLE`, then passes after rebuilding the same fixture. This is an experiment kit calibrated for its two tasks, not general evidence that shorter prompts are better. |
+
+For code-reading research, [CueTax's Gemini CLI static-span pilot](https://github.com/aevumworks/cuetax/tree/d06126dc3ef6fa777b776a08c2a9664afa8825e2/pilots/typescript-spans) measures 424 declarations in 39 source files. A 51-line window contains 285 complete declarations; exact AST spans contain all by construction and read fewer bytes overall. This is structural evidence, not a model performance or token benchmark.
 
 ### What is ready for your input?
 
