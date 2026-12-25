@@ -67,7 +67,11 @@ Selected merged PRs covering training splits, benchmark scoring, replay checks, 
 | [#17](https://github.com/Coolnextai/RSIGames-Play/pull/17) | Make the local model context and request timeout configurable. |
 | [#18](https://github.com/Coolnextai/RSIGames-Play/pull/18) | Require fresh completion evidence in learning comparisons. |
 | [#24](https://github.com/Coolnextai/RSIGames-Play/pull/24) | Recover when observation waits cannot proceed in a stationary scene. |
+| [#33](https://github.com/Coolnextai/RSIGames-Play/pull/33) | Keep the documented local test commands copyable across shells. |
+| [#34](https://github.com/Coolnextai/RSIGames-Play/pull/34) | Preserve literal Unicode line separators inside stream scorer JSONL messages. |
 | [#36](https://github.com/Coolnextai/RSIGames-Play/pull/36) | Keep startup time out of the idle-share denominator, matching its numerator. |
+
+The maintainer merged and acknowledged all three on December 23. On December 25, an independent replay at upstream commit `4f9f78eb2dea85fbed13e895841d8392124c0e41` passed the eight stream-evaluation tests, including the 26-second local scripted-model scenario, the LF/CRLF Unicode checks and the startup/respawn denominator checks. No external model API was called.
 
 ### NekoLattice · Desktop localization
 
