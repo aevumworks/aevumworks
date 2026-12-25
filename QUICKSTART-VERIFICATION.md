@@ -17,6 +17,31 @@ Ten fresh public source checkouts, one documented first-run command from each re
 | [onsetwitness 810df240](https://github.com/aevumworks/onsetwitness/tree/810df240c1e088bea7e0468e1b40b9d0f7261a19) | `python3 -B calibration.py` | Equal sample multiset; 64× window power ratio |
 | [cuetax 49220717](https://github.com/aevumworks/cuetax/tree/4922071711e94832355274aab356232ded91d4c1) | `node quickstart.mjs` | STALE_BUNDLE then synchronized pass |
 
-All observations above are bounded fixture results. The [machine-readable run receipt](quickstart-verification.json) records the exact command, commit and stdout SHA-256/byte count for each observation. Hashes are the actual Linux run outputs, not a portable requirement for other OSes or runtime versions. This verifies the ten **research diagnostic** entries of [RESEARCH.md](RESEARCH.md), not the separate optional-dependency delivery examples.
+All observations above are bounded fixture results. The [machine-readable run receipt](quickstart-verification.json) records the exact command, commit and stdout SHA-256/byte count for each observation. Hashes are the actual Linux run outputs, not a portable requirement for other OSes or runtime versions. This verifies the ten **research diagnostic** entries of [RESEARCH.md](RESEARCH.md). The separate practical-delivery verification below uses different requirements.
 
 To reproduce, choose the relevant pinned source, use a fresh local checkout, and execute its command from the root. No need to run unrelated demos.
+
+
+## Practical delivery tools · 三个交付工具
+
+2026-12-26 07:01 Beijing, three additional fresh source checkouts.
+The source versions differ from the earlier public release packages:
+these results are not a claim that tagged releases include later features.
+
+| Pinned source | First-run result |
+| --- | --- |
+| [BatchReceipt 1fd43155](https://github.com/aevumworks/batchreceipt/tree/1fd431550c25bff776af34d546ae011ef2bb4105) | Actual producer exit 0; receipt exit 1; only `b` is missing and eligible for retry; `a.json` exists. |
+| [PackReceipt ec2d64c3](https://github.com/aevumworks/packreceipt/tree/ec2d64c3bd896059a9f97cdef1dd3742c9f0af35) | Actual negative report: 1 modified, 1 added, 1 removed, 5 unchanged; corrected delivery passes all 7. |
+| [SheetRelink 64aa61b9](https://github.com/aevumworks/sheetrelink/tree/64aa61b97b630048547d2470f7ec3fad44e2630d) | Installed source wheel demo exit 0; 3 pairs (before 1→after 3, 2→4, 3→1); other pages remain review/unpaired/blank. Generated 2-page review PDF. |
+
+BatchReceipt and PackReceipt were run using the exact source commands in
+[RESEARCH.md](RESEARCH.md), with no package installation. SheetRelink was
+built from source in a disposable virtual environment with preinstalled
+dependencies (`numpy 2.3.5`, `scipy 1.17.0`, `pillow 13.0.0`,
+`pypdfium2 5.13.0`, `reportlab 4.4.10`), using offline build/no-dependency
+installation options. Its demo ran from an empty directory outside the
+checkout, with the module origin verified inside the temporary environment.
+We independently compared the JSON statuses, expected pair mapping,
+CSV record count and PDF page count. All three fixture checks passed their
+declared expectations; this is not a claim of drawing or semantic accuracy.
+
