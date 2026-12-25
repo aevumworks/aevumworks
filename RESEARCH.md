@@ -112,7 +112,7 @@ These are current source features; the earlier tagged releases may not contain t
 
 For code-reading research, [CueTax's Gemini CLI static-span pilot](https://github.com/aevumworks/cuetax/tree/d06126dc3ef6fa777b776a08c2a9664afa8825e2/pilots/typescript-spans) measures 424 declarations in 39 source files. A 51-line window contains 285 complete declarations; exact AST spans contain all by construction and read fewer bytes overall. This is structural evidence, not a model performance or token benchmark.
 
-### Two follow-on checks with real framework results
+### Follow-on checks with real framework results
 
 - **Streaming events:** [ByteBoundary's HTTPX-SSE replay](https://github.com/aevumworks/byteboundary/blob/afcb8f47c97ccb810d4cafa3540596482654cfcf/test_sse_boundary.py)
   compares 588 sync and 588 async chunk layouts. A complete JSON data
@@ -124,6 +124,10 @@ For code-reading research, [CueTax's Gemini CLI static-span pilot](https://githu
   identifies the exact 4× tie for two classifiers; no model training or
   dependency installation is needed for the frozen count replay.
   This is a one-group sensitivity analysis, not general model superiority.
+
+- **Installed package vs source checkout:** [CueTax's release-context replay](https://github.com/aevumworks/cuetax/blob/4922071711e94832355274aab356232ded91d4c1/pilots/release-context/README.md) compares the actual BatchReceipt beta.2 wheel and pinned source ZIP. The source fixture runs with exit 1 (expected incomplete delivery), the same source command after wheel-only installation exits 2 (script absent), and the installed `batchreceipt --demo` exits 0. When writing instructions for an agent, specify the working context, expected exit and output together; syntax checks alone cannot establish availability.
+
+- **SQLite JSON identifiers:** [DigitWitness's local ID-list audit](https://github.com/aevumworks/digitwitness/blob/916741a104139e9c88d190c00a546cf244c59f6d/README.md#check-your-own-approved-integer-list-against-the-native-sqlite-projection) tests exact integer tokens against SQLite scalar extraction. On Node.js 24.24, 10,000 consecutive synthetic integers around the signed 64-bit boundary become 5,003 distinct scalar values. Run `node sqlite-json-id-audit.mjs approved-ids.txt` with one canonical integer per line; the report contains counts and positions rather than raw IDs. This diagnoses the tested projection, not a SQLite defect.
 
 ### What is ready for your input?
 
