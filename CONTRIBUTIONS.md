@@ -75,7 +75,7 @@ Selected merged PRs covering training splits, benchmark scoring, replay checks, 
 
 ### Python QRCode · SVG command-line output
 
-[Merged PR #449](https://github.com/lincolnloop/python-qrcode/pull/449) makes file output honor the selected SVG drawer, as standard output already did. Tests compare the two output paths and verify that invalid options fail before the destination file is opened.
+[Merged PR #449](https://github.com/lincolnloop/python-qrcode/pull/449) makes file output honor the selected SVG drawer, as standard output already did. [Shipped and credited in 8.3.1](https://github.com/lincolnloop/python-qrcode/blob/v8.3.1/CHANGES.rst). Independent replay of the published 8.3 and 8.3.1 wheels: all six supported SVG/SVG-path drawer combinations differed between stdout and file in 8.3; all six matched exactly in 8.3.1. An unknown drawer on a supported SVG factory also failed before opening the destination in 8.3.1. Factories without drawer aliases retain the documented 8.x compatibility behavior.
 
 ### Geometry
 
