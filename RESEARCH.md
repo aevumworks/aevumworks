@@ -38,6 +38,16 @@ trees; do not assume an earlier release contains them.
 
 These are observed, bounded examples, not customer deployments or universal accuracy claims.
 
+### More delivery contracts · 可独立验收的具体内容
+
+- **XLSX export:** [Formula and stored result](https://github.com/aevumworks/batchreceipt/blob/main/examples/XLSX-FORMULA-CACHE-RECEIPT.md) checks explicitly declared integer inputs, formula strings, and cached integer results. It caught an unchanged formula with a stale or missing cache; it does not recalculate Excel.
+- **PDF subset:** [Ordered physical-page selection](https://github.com/aevumworks/batchreceipt/blob/main/examples/PDF-MERGE-RECEIPT.md#verify-a-selection-from-one-reference-pdf) checks a delivery directly against original page positions, including repeats and reordering. It compares rendered samples, not engineering meaning.
+- **JSON handoff:** [Exact integer IDs bound to a stable row key](https://github.com/aevumworks/digitwitness#compare-ids-with-an-independent-original-export) distinguishes missing rows from same-count ID reassociation. The actual jq study demonstrates how adding zero can change an apparently intact table.
+- **Cross-platform folder:** [Windows filename policy](https://github.com/aevumworks/packreceipt/blob/main/examples/WINDOWS-NAME-REVIEW.md) checks ordinary name restrictions in addition to exact bytes; the installed command has been tested on Windows and Linux. It does not emulate every target filesystem.
+- **Video and subtitles:** [SRT-to-delivered-track receipt](https://github.com/aevumworks/cadencewitness/blob/main/SUBTITLE-RECEIPT.md) compares packet payload and exact time independently of video frames; on an actual silent FFmpeg fixture, a 200 ms cue shift is detected while the video receipt still matches.
+
+These are current source features; the earlier tagged releases may not contain them. Some require optional local dependencies as listed in their guides.
+
 ## Research diagnostics · 研究诊断工具
 
 | If this is the symptom… | Start here | What you should see |
