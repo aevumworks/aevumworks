@@ -97,6 +97,8 @@ These are current source features; the earlier tagged releases may not contain t
 
 ## Research diagnostics · 研究诊断工具
 
+[Latest first-run verification · 十个入口实测](QUICKSTART-VERIFICATION.md): all ten documented research commands passed their expected example checks in fresh pinned source checkouts on Python 3.12.16 / Node.js 24.24.0.
+
 | If this is the symptom… | Start here | What you should see |
 | --- | --- | --- |
 | Chinese or emoji text changes when split / 分块后乱码 | [ByteBoundary](https://github.com/aevumworks/byteboundary) · `python3 -B calibration.py` | In `utf8_valid`, independent decoding changes 30/37 cases; the correctly finalized stream changes 0/37. Use `byteboundary.py --file` to replace the sample with your own short local file; output can contain its text. |

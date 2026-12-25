@@ -1,0 +1,22 @@
+# First-run verification · 复现入口验收
+
+2026-12-26 06:56 Beijing, Linux, Python 3.12.16 / Node.js 24.24.0.
+
+Ten fresh public source checkouts, one documented first-run command from each repository root. No API calls, paid model usage, package installation, or customer data. All ten exited 0, emitted no stderr, and the selected semantic assertions below were independently checked from their actual output. All ten working trees had no tracked or nonignored untracked changes after execution. These are example-level smoke results, not full unit-suite, browser, model-quality or production guarantees.
+
+| Repository and exact source | Command | Confirmed example outcome |
+| --- | --- | --- |
+| [byteboundary c114f3a7](https://github.com/aevumworks/byteboundary/tree/c114f3a7d68d4c205c822c3acb0e3c3e74846459) | `python3 -B calibration.py` | UTF-8 valid: 30/37 independent mismatches, 0/37 finalized-stream mismatches |
+| [cadencewitness c7493ec0](https://github.com/aevumworks/cadencewitness/tree/c7493ec0e8d9d007e87b8a05424c21af9646861a) | `python3 -B demo.py` | Equal gap histograms and rate; clustered violation, spread ambiguous |
+| [digitwitness 1a34f2e7](https://github.com/aevumworks/digitwitness/tree/1a34f2e796ce00c8c9c8ea32a45ff595db97e5b6) | `node probes.mjs` | 10/10 predicted labels; coercion probe reports input_coercion |
+| [handoffcut 38af3abd](https://github.com/aevumworks/handoffcut/tree/38af3abd78e609357f4e2876fa08a5edb9d9c4fd) | `node examples/receipt-replay.mjs` | Exactly-once latest 3/4, history 4/4 |
+| [ranklineage b84fac00](https://github.com/aevumworks/ranklineage/tree/b84fac00ee650357bf62cd1e676b4c7f0f86f6cc) | `python3 -B rankdiff.py examples/old.csv examples/new.csv` | Old harmonic B; old arithmetic A; new arithmetic full roster C |
+| [pathfidelity 222cb8f0](https://github.com/aevumworks/pathfidelity/tree/222cb8f0fee4afca32cdbd8e5692d6a2ac807282) | `python3 -B witness.py` | Both 46-byte candidates equal displacement; one passes, one fails |
+| [focusreach d568a5c2](https://github.com/aevumworks/focusreach/tree/d568a5c20cb59bf73c8c802f4cc2996fc020a2c6) | `python3 -B replay_w3c.py` | Stored measured focus replay: zero to full 13689/4 CSS px² uncovered |
+| [bindingrace 1d9a500b](https://github.com/aevumworks/bindingrace/tree/1d9a500bdab89c80516570a3adade70fd57317d4) | `node replay.mjs` | Explicit occurrence IDs 8/8 complete; selection FIFO 4/8 |
+| [onsetwitness 810df240](https://github.com/aevumworks/onsetwitness/tree/810df240c1e088bea7e0468e1b40b9d0f7261a19) | `python3 -B calibration.py` | Equal sample multiset; 64× window power ratio |
+| [cuetax 49220717](https://github.com/aevumworks/cuetax/tree/4922071711e94832355274aab356232ded91d4c1) | `node quickstart.mjs` | STALE_BUNDLE then synchronized pass |
+
+All observations above are bounded fixture results. The [machine-readable run receipt](quickstart-verification.json) records the exact command, commit and stdout SHA-256/byte count for each observation. Hashes are the actual Linux run outputs, not a portable requirement for other OSes or runtime versions. This verifies the ten **research diagnostic** entries of [RESEARCH.md](RESEARCH.md), not the separate optional-dependency delivery examples.
+
+To reproduce, choose the relevant pinned source, use a fresh local checkout, and execute its command from the root. No need to run unrelated demos.
