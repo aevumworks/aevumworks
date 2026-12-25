@@ -32,6 +32,30 @@ input data is required.
 **不想安装依赖？** 下载上述单文件，直接执行命令。它演示的是
 产物是否按输入交付，而非内容是否正确。
 
+**PackReceipt 0.1.0:** download its [portable Python application](https://github.com/aevumworks/packreceipt/releases/download/v0.1.0/packreceipt-0.1.0.pyz)
+from the [official release](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0).
+Given two separate local copies of a small, nonprivate test folder named
+`approved` and `received`, store the receipt and reports outside both folders:
+
+```sh
+python packreceipt-0.1.0.pyz scan approved --out receipt.json
+python packreceipt-0.1.0.pyz verify receipt.json received --html review.html --json review.json
+```
+
+Open `review.html` in a browser. The recipient needs the independently
+created sender receipt, not a receipt generated after the handoff.
+The independently downloaded 12,101-byte application (observed SHA-256
+`105364d30dbccdd7630d28ac443abd8e2a3ee1f99a4ae3466207dda99ab922d8`)
+ran in a fresh folder with Python 3.12 isolated mode, no repository and
+no third-party dependencies. Three invented files including a Chinese
+filename all verified; an equal-byte-count edit and one omitted file
+produced exactly one modified, one removed, one unchanged (exit 1).
+The approved folder was unchanged. This verifies file delivery, not
+semantic correctness or the authenticity of an untrusted receipt.
+
+**收文件时先验收：** 发送方生成 `receipt.json`，接收方验证实际收到的
+文件夹并打开 HTML 报告。报告文件存到两个待比较文件夹之外。
+
 ## Practical delivery checks · 工程交付验收
 
 These three tools cover different stages: produce the declared artifacts,
@@ -87,6 +111,19 @@ These are current source features; the earlier tagged releases may not contain t
 | A changed source file never makes it into the app / 源码改了但发布页面没变 | [CueTax](https://github.com/aevumworks/cuetax) · `node quickstart.mjs` | First produces `STALE_BUNDLE`, then passes after rebuilding the same fixture. This is an experiment kit calibrated for its two tasks, not general evidence that shorter prompts are better. |
 
 For code-reading research, [CueTax's Gemini CLI static-span pilot](https://github.com/aevumworks/cuetax/tree/d06126dc3ef6fa777b776a08c2a9664afa8825e2/pilots/typescript-spans) measures 424 declarations in 39 source files. A 51-line window contains 285 complete declarations; exact AST spans contain all by construction and read fewer bytes overall. This is structural evidence, not a model performance or token benchmark.
+
+### Two follow-on checks with real framework results
+
+- **Streaming events:** [ByteBoundary's HTTPX-SSE replay](https://github.com/aevumworks/byteboundary/blob/afcb8f47c97ccb810d4cafa3540596482654cfcf/test_sse_boundary.py)
+  compares 588 sync and 588 async chunk layouts. A complete JSON data
+  line at EOF does not establish an emitted SSE event; the generic line
+  reader also splits two characters that SSE retains. Run with the
+  optional pinned dependencies documented in ByteBoundary.
+- **Evaluation policy:** [RankLineage's exact group-weight CLI](https://github.com/aevumworks/ranklineage/blob/2fe6257480dce3994c97a158bb0462f9ab0dbd21/DIGITS-WEIGHT-REPLAY.md)
+  uses frozen real sklearn predictions. `python group_weight_threshold.py digits-weight-observed.json --group 8`
+  identifies the exact 4× tie for two classifiers; no model training or
+  dependency installation is needed for the frozen count replay.
+  This is a one-group sensitivity analysis, not general model superiority.
 
 ### What is ready for your input?
 
