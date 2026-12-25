@@ -21,6 +21,8 @@ I make little worlds you can step into. I also contribute fixes and tests to the
 
 ### Reproducible tools
 
+[**Try BatchReceipt beta.2 without installing packages →**](https://github.com/aevumworks/batchreceipt/releases/tag/v0.1.0-beta.2)
+
 [**Find a tool by the problem you’re debugging →**](./RESEARCH.md)
 Three practical delivery checks and ten research diagnostics with first-run commands, expected results, and limits.
 

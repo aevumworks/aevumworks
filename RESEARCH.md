@@ -12,6 +12,26 @@ no Bash-only syntax; see individual repos for platform-specific limits.
 要排查文本乱码，先试 ByteBoundary；要判断平均帧率是否掩盖了超限，先试 CadenceWitness。
 下面每个命令都从仓库根目录执行。需要自己的输入时，看对应仓库的输入格式和限制。
 
+## No checkout needed · 无需克隆仓库
+
+**BatchReceipt beta.2:** download the [portable Python application](https://github.com/aevumworks/batchreceipt/releases/download/v0.1.0-beta.2/batchreceipt-0.1.0-beta.2.pyz)
+from the [official project release](https://github.com/aevumworks/batchreceipt/releases/tag/v0.1.0-beta.2).
+With Python 3.10+ already installed, just run:
+
+```sh
+python batchreceipt-0.1.0-beta.2.pyz --demo
+```
+
+The 16,980-byte download was checked against the published SHA-256
+and run in a fresh directory without a repository checkout. All three
+synthetic producers exit successfully; the receipt accepts complete
+delivery and identifies input `b` for retry in both incomplete
+cases. Expect `demo_ok: true`. No API account, install, or real
+input data is required.
+
+**不想安装依赖？** 下载上述单文件，直接执行命令。它演示的是
+产物是否按输入交付，而非内容是否正确。
+
 ## Practical delivery checks · 工程交付验收
 
 These three tools cover different stages: produce the declared artifacts,
@@ -45,6 +65,9 @@ These are observed, bounded examples, not customer deployments or universal accu
 - **JSON handoff:** [Exact integer IDs bound to a stable row key](https://github.com/aevumworks/digitwitness#compare-ids-with-an-independent-original-export) distinguishes missing rows from same-count ID reassociation. The actual jq study demonstrates how adding zero can change an apparently intact table.
 - **Cross-platform folder:** [Windows filename policy](https://github.com/aevumworks/packreceipt/blob/main/examples/WINDOWS-NAME-REVIEW.md) checks ordinary name restrictions in addition to exact bytes; the installed command has been tested on Windows and Linux. It does not emulate every target filesystem.
 - **Video and subtitles:** [SRT-to-delivered-track receipt](https://github.com/aevumworks/cadencewitness/blob/main/SUBTITLE-RECEIPT.md) compares packet payload and exact time independently of video frames; on an actual silent FFmpeg fixture, a 200 ms cue shift is detected while the video receipt still matches.
+
+- **CSV identifiers:** [Nullable-column precision replay](https://github.com/aevumworks/digitwitness/blob/f221da477d770a8e3613c9c5a8b4c94e41ae6ff0/pandas-nullable-id-replay.py) reproduces two damaged IDs with actual pandas 2.2.3 when a blank row changes inference. Casting the damaged column back to integer does not restore the values; explicit import types preserve the three distinct original IDs in this fixture.
+- **SVG artwork:** [Vertex-marker placement check](https://github.com/aevumworks/pathfidelity/blob/0d2912675f4fdf45ec57de9acfcc87fa755cb712/marker_sites.py) distinguishes a retained directed boundary from lost marker sites. In the synthetic Inkscape example, moving an intermediate vertex changes rendered symbols even though the same number of vertices and the same boundary remain.
 
 These are current source features; the earlier tagged releases may not contain them. Some require optional local dependencies as listed in their guides.
 
