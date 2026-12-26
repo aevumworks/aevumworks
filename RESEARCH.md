@@ -54,7 +54,7 @@ shows why that can change a model comparison.
 ## Try PackReceipt without your files
 
 The current development source has an install-free, self-contained demo.
-Download the [source checkout's ZIP](https://github.com/aevumworks/packreceipt/archive/9558f13966308f193424702321ef407ea4c1f449.zip)
+Download the [source checkout's ZIP](https://github.com/aevumworks/packreceipt/archive/b0c00ff82e8a4d5dc05cbf2bddae73da2c3c3e59.zip)
 or clone the [repository](https://github.com/aevumworks/packreceipt).
 From its extracted root, with Python 3.10+:
 
@@ -62,14 +62,25 @@ From its extracted root, with Python 3.10+:
 python -B -m packreceipt demo
 ```
 
-Both a fresh checkout at commit `9558f13966308f193424702321ef407ea4c1f449`
-and its actual downloaded source ZIP (no Git metadata) were independently run on Linux. Expect `demo_ok: true` and
-`sender_unchanged: true`: complete delivery exits 0, a same-size wrong
-revision exits 1, and a wrong revision plus missing asset exits 1.
-Only invented temporary files are created and cleaned up. The native
-portable build test also passed on [three CI jobs](https://github.com/aevumworks/packreceipt/actions/runs/51960096657).
-No new release is implied; the old v0.1.0 download does not include
-the `demo` command and has the compatibility warning below.
+The exact public source ZIP at commit `b0c00ff82e8a4d5dc05cbf2bddae73da2c3c3e59`
+was independently downloaded and run on Linux on December 27, 2026
+(Beijing time), without Git metadata or site packages. Expect
+`demo_ok: true` and `sender_unchanged: true`: complete delivery exits 0,
+a same-size wrong revision exits 1, and a wrong revision plus missing
+asset exits 1. Only invented temporary files are created and cleaned up.
+The [three CI jobs](https://github.com/aevumworks/packreceipt/actions/runs/52007723641)
+also passed. No new release is implied; the old v0.1.0 download does not
+include the `demo` command and has the compatibility warning below.
+
+**For package maintainers:** the [complete release-set review](https://github.com/aevumworks/packreceipt/blob/b0c00ff82e8a4d5dc05cbf2bddae73da2c3c3e59/README.md#review-a-complete-local-release-set-before-distribution)
+checks a wheel, standalone zipapp and source bundle against the approved
+checkout. The exact downloaded source ZIP above was used to build all
+three, and the four independent checks passed, including all 13 wheel
+RECORD rows. The native mixed-version regression detects different
+source bytes even when the version string and RECORD are valid.
+Building the wheel needs supported local setuptools and wheel;
+the review itself needs only Python. These are local development
+builds, not a published release or an external adoption claim.
 
 **先用虚构数据试验：** 解压当前源码后运行一条命令，完整、错版、漏交
 三种验收结果都会自动验证，不用准备你自己的交付文件。
