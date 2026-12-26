@@ -12,6 +12,45 @@ no Bash-only syntax; see individual repos for platform-specific limits.
 要排查文本乱码，先试 ByteBoundary；要判断平均帧率是否掩盖了超限，先试 CadenceWitness。
 下面每个命令都从仓库根目录执行。需要自己的输入时，看对应仓库的输入格式和限制。
 
+## Three independent checks for AI and data pipelines
+
+These fictional inputs can be exercised from source ZIPs, without accounts,
+model inference or third-party packages. Fresh public archives were actually
+downloaded, extracted, and retested with Python 3.12 and site packages disabled
+on December 27, 2026 (Beijing time). Run each command from its own extracted
+repository root.
+
+| Symptom / 需求 | Pinned source & command | What to expect |
+| --- | --- | --- |
+| Unicode text changed bytes; are they equivalent under a stated policy? / 文本字节变了是否仍等价 | [ByteBoundary ZIP](https://github.com/aevumworks/byteboundary/archive/5d449de36351abf7bd465d67418e3c5e58a53ecd.zip) | See the command below. |
+| Task queue drained, but results may be missing / 队列结束却漏结果 | [HandoffCut ZIP](https://github.com/aevumworks/handoffcut/archive/9386f1ea8b441793677fccc6d0f794e29237c23f.zip) · `python -S -B examples/queue-join-receipt.py` | Five drained queues; only two accepted against independent receiver evidence. |
+| Train/test sets might contain matching inputs / 训练测试特征重叠 | [RankLineage ZIP](https://github.com/aevumworks/ranklineage/archive/9d82a6cbfc2b3e164268970d35c4e09fc49632b5.zip) · `python -S -B split_overlap_csv.py examples/train-features.csv examples/test-features.csv --column entity --column amount --decimal-column amount` | One shared key at data record index 0; exit 1 is the intentional overlap flag. |
+
+For ByteBoundary use:
+
+```sh
+python -S -B decomposition_digest_replay.py
+```
+
+The actual fictional files are 1,250,000 and 1,450,000 bytes; their raw
+digests differ but their NFD digests agree even with different read chunk
+widths. Its [official Unicode 15 replay and cross-platform CI](https://github.com/aevumworks/byteboundary/actions/runs/51998696115)
+checked 576,086 cut cases with zero mismatches. NFD equivalence is not
+raw-byte identity or security authorization. For your own quiet local files:
+`python -B decomposition_digest.py approved.txt received.txt --form NFD`.
+
+HandoffCut's closed queue fixture actually uses asyncio and SQLite; a
+successful join cannot prove delivery, and an accepted cancellation does
+not identify committed effects. [Linux/Windows native CI](https://github.com/aevumworks/handoffcut/actions/runs/51995867604)
+ran all four required queue tests without skips. RankLineage checks only
+explicit exact feature keys, not near duplicates or provenance; the
+[UCI fixed-test experiment](https://github.com/aevumworks/ranklineage/blob/9d82a6cbfc2b3e164268970d35c4e09fc49632b5/observed-wine-feature-overlap.json)
+shows why that can change a model comparison.
+[Cross-platform CLI CI](https://github.com/aevumworks/ranklineage/actions/runs/51988559246).
+
+三类结果分别说明文本身份、任务交付和实验数据边界，不能相互替代。上述
+命令全部使用自带虚构示例；不需要提交自己的数据，也不需要调用 AI 接口。
+
 ## Try PackReceipt without your files
 
 The current development source has an install-free, self-contained demo.
