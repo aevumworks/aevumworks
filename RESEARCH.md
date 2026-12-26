@@ -81,6 +81,48 @@ The three source demos were re-run on Linux with Python 3.12. The optional
 SheetRelink examples and recent BatchReceipt research are in their source
 trees; do not assume an earlier release contains them.
 
+### Run the receiver review
+
+When a receiver gets a folder **and** its matching receipt, both may be
+from the wrong revision. The current source recipe checks two separately
+approved digests: the production contract and the sender's frozen folder
+receipt. At the receiver, verification runs without relaunching the
+producer. The older downloadable releases do **not** contain these new
+checks.
+
+Run the dependency-free fictional example from an empty work directory
+with Git and Python 3.10+ installed. These exact pinned fetches and
+commands were independently re-executed on December 26, 2026:
+
+```sh
+git init pack
+git -C pack fetch --depth 1 https://github.com/aevumworks/packreceipt.git 25fb714b981975b49d04f7c260bb11305f5d95d9
+git -C pack checkout --detach FETCH_HEAD
+git init batch
+git -C batch fetch --depth 1 https://github.com/aevumworks/batchreceipt.git 19ff131f33ccfd71a3dee31ef4453a0809c092d1
+git -C batch checkout --detach FETCH_HEAD
+cd pack
+python -B -m examples.contract_pin_handoff --batch-checkout ../batch
+```
+
+In `read_only_receiver_gates`, expect:
+
+| Received bundle | Pinned transfer | Pinned artifact check |
+| --- | ---: | ---: |
+| Stale files and their matching stale receipt | 2 | 2 |
+| Exact approved files | 0 | 0 |
+| Same-length wrong JSON with the approved receipt | 1 | 1 |
+
+Two clean replays returned byte-identical aggregate JSON, both source
+checkouts stayed clean, and the recipient checks did not run a producer.
+This is local synthetic evidence, not authenticity, a signature or an
+atomic snapshot. The [full pinned guide](https://github.com/aevumworks/packreceipt/blob/25fb714b981975b49d04f7c260bb11305f5d95d9/examples/CONTRACT-PIN-HANDOFF.md)
+shows the commands for your own independently approved digests.
+
+**收件复核：** 旧文件与旧清单同时到达时，单纯哈希一致仍可能验错版本。
+独立保存审批计划摘要与发送方清单摘要；收件时无需重新执行生产程序。
+上述命令仅使用虚构数据，开发源码功能尚未打包进旧发布版。
+
 ### Evidence from real workflows · 实际验证
 
 - **Producer → recipient:** the [two-stage PDF export replay](https://github.com/aevumworks/batchreceipt/blob/fb0d2c9d54a0208471253f2bef6cf2f476d6c17f/examples/README.md#combine-producer-and-delivery-checks) uses actual Poppler and ZIP transfers. BatchReceipt catches a page missing before packaging; PackReceipt catches one missing after packaging. A receipt of an already-incomplete folder cannot substitute for a production contract.
