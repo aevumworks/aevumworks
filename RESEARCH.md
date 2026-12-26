@@ -48,6 +48,26 @@ explicit exact feature keys, not near duplicates or provenance; the
 shows why that can change a model comparison.
 [Cross-platform CLI CI](https://github.com/aevumworks/ranklineage/actions/runs/51988559246).
 
+**A reader can be stale even after the worker has settled.** The
+[new HandoffCut WAL replay](https://github.com/aevumworks/handoffcut/blob/402682175b96c2db81a647ae157c4c6e607e3701/README.md#a-settled-writer-is-not-proof-of-a-fresh-reader-snapshot)
+shows stale read transactions falsely accepting a deleted row or
+rejecting a committed insert/update. Download the
+[pinned source ZIP](https://github.com/aevumworks/handoffcut/archive/402682175b96c2db81a647ae157c4c6e607e3701.zip),
+then run from the extracted root:
+
+```sh
+python -S -B examples/receiver-read-snapshot.py
+node cli.mjs audit examples/receiver-read-snapshot-cases.json writerSettled oldReaderState
+node cli.mjs audit examples/receiver-read-snapshot-cases.json writerSettled oldReaderState freshReaderState
+```
+
+Actual public-source replay: the old-state projection has a 4/7 ceiling
+(exit 1); the fresh-state projection reaches 7/7 (exit 0) on these seven
+closed fictional cases. [Linux/Windows CI](https://github.com/aevumworks/handoffcut/actions/runs/52010079963)
+executed all five required native queue/receiver regressions with zero
+skips. This is current-state evidence, not historical exactly-once or
+permission to retry an operation. **代理任务结束后，旧读事务不等于当前交付。**
+
 三类结果分别说明文本身份、任务交付和实验数据边界，不能相互替代。上述
 命令全部使用自带虚构示例；不需要提交自己的数据，也不需要调用 AI 接口。
 
