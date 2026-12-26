@@ -82,6 +82,39 @@ trees; do not assume an earlier release contains them.
 
 These are observed, bounded examples, not customer deployments or universal accuracy claims.
 
+### Release input scope · 发布包的输入范围
+
+A successful, reproducible build can still contain the wrong files if the
+build's input set is not independently fixed. Three local experiments
+with intentionally harmless invented untracked files illustrate the
+difference:
+
+| Project and pinned evidence | Observed control | Guard |
+| --- | --- | --- |
+| [PackReceipt staged wheel tests](https://github.com/aevumworks/packreceipt/blob/fcc5e0dff99423ddaa984b73245e779ce872de41/tests/test_repro_build.py) | Ordinary setuptools package discovery included an invented local-only module. | Stage only reviewed release paths; verify exact package members and bytes. [All three CI jobs](https://github.com/aevumworks/packreceipt/actions/runs/51866966808) executed the new regression. |
+| [BatchReceipt explicit module and zipapp](https://github.com/aevumworks/batchreceipt/commit/c7ba57147e8b6fec10d069e82b215e818dd21284) | Extra synthetic files changed neither of two builds; the actual portable artifact matched the already published beta.2 bytes. | Explicit single-module packaging; independently check membership and run the installed command. |
+| [SheetRelink package declaration](https://github.com/aevumworks/sheetrelink/blob/64aa61b97b630048547d2470f7ec3fad44e2630d/pyproject.toml) | A local-only Python module inside the declared package increased the wheel from 17,284 to 17,515 bytes (12 to 13 members); an unrelated example marker was not included. | Build from an empty directory exported from the exact approved Git commit. |
+
+The SheetRelink replay used setuptools 84.2.1, wheel 0.48.0 and
+`SOURCE_DATE_EPOCH=1700000000`. The clean export had SHA-256
+`361b7edc3b5b72fee7f3d1a38dd3f65faa045196c7ca1e9129d5cd888f9572b1`;
+the dirty copy had
+`4d68cd2ba4b1b6b6e630695b6aaf22fc1078d0d5fb0eb34a2f277df83c8c6fc6`.
+Exporting the pinned commit with `git archive HEAD` while the synthetic
+marker was still untracked produced a byte-identical clean wheel.
+An offline install of that wheel in a separate temporary environment
+with dependencies available ran `python -I -m sheetrelink demo --out demo`
+outside the checkout and produced all five expected demo files.
+
+For your own release, start with a disposable, approved source snapshot;
+declare allowed runtime files, build in isolation, inspect archive
+member names and payloads, then execute a first-run smoke test outside
+the checkout. Byte equality is meaningful only with the same inputs
+and controlled build environment. Git archive does not automatically
+include submodule contents or independently fetched large-file payloads.
+These are synthetic controls, not evidence of a prior public leak;
+no existing release was changed.
+
 ### More delivery contracts · 可独立验收的具体内容
 
 - **XLSX export:** [Formula and stored result](https://github.com/aevumworks/batchreceipt/blob/main/examples/XLSX-FORMULA-CACHE-RECEIPT.md) checks explicitly declared integer inputs, formula strings, and cached integer results. It caught an unchanged formula with a stale or missing cache; it does not recalculate Excel.
