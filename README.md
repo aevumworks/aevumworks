@@ -9,6 +9,7 @@
 
 - [**BatchReceipt**](https://github.com/aevumworks/batchreceipt) — check per-input batch outputs. [Try the published beta.2 demo](https://github.com/aevumworks/batchreceipt/releases/tag/v0.1.0-beta.2).
 - [**PackReceipt**](https://github.com/aevumworks/packreceipt) — verify delivered folders against an independently approved manifest. [Try the one-command fictional demo](./RESEARCH.md#try-packreceipt-without-your-files) or [the independently pinned receiver review](./RESEARCH.md#run-the-receiver-review) (development source, not the older release).
+- [**Inspect public model metadata without downloading weights**](./RESEARCH.md#check-model-metadata-before-downloading-weights) — two real Qwen checkpoint index/header observations, plus local delivery receipts.
 - [**Find a tool by the problem you’re debugging**](./RESEARCH.md) · [Verified contribution portfolio](./CONTRIBUTIONS.md) · [Creative workbench](./WORKBENCH.md).
 
 Experiments use runnable controls, actual outputs and explicit limits; pending reviews are not presented as accepted contributions.
