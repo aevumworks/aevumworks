@@ -22,6 +22,8 @@ With Python 3.10+ already installed, just run:
 python batchreceipt-0.1.0-beta.2.pyz --demo
 ```
 
+Use valid Unicode artifact filenames; the [source-only preflight update](https://github.com/aevumworks/batchreceipt/commit/7f052fd640306dc8febe083f7acc483439012d39) is not in beta.2.
+
 The 16,980-byte download was checked against the published SHA-256
 and run in a fresh directory without a repository checkout. All three
 synthetic producers exit successfully; the receipt accepts complete
@@ -32,8 +34,13 @@ input data is required.
 **不想安装依赖？** 下载上述单文件，直接执行命令。它演示的是
 产物是否按输入交付，而非内容是否正确。
 
-**PackReceipt 0.1.0:** download its [portable Python application](https://github.com/aevumworks/packreceipt/releases/download/v0.1.0/packreceipt-0.1.0.pyz)
+**PackReceipt 0.1.0 (original portable demo):** download its [portable Python application](https://github.com/aevumworks/packreceipt/releases/download/v0.1.0/packreceipt-0.1.0.pyz)
 from the [official release](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0).
+Read the [current source and version notice](https://github.com/aevumworks/packreceipt#packreceipt) first.
+The old binary does not have the new hard-link output protection or
+duplicate-member check. Use fresh output filenames without `--force`;
+for externally generated receipts, prefer the corrected development source.
+The tested demonstration below does not use forced overwrites.
 Given two separate local copies of a small, nonprivate test folder named
 `approved` and `received`, store the receipt and reports outside both folders:
 
@@ -68,7 +75,7 @@ new output directory each time.
 | --- | --- | --- |
 | Batch job says success but missed files / 批处理产物漏交 | [BatchReceipt](https://github.com/aevumworks/batchreceipt) · `python batchreceipt.py --contract example.json --stage demo-out -- python fixture.py "{out}" partial` | Producer exit 0, receipt exit 1, retry candidate `b`; successful `a.json` remains. [Choose a real workflow example](https://github.com/aevumworks/batchreceipt/blob/main/examples/README.md). |
 | Drawing PDF revisions have changed page order / 图纸版本页码变化 | [SheetRelink](https://github.com/aevumworks/sheetrelink) · install with `python -m pip install .`, then `python -m sheetrelink demo --out demo` | Three paired drawings; duplicate candidates left for manual review. The [latest source review examples](https://github.com/aevumworks/sheetrelink/blob/main/examples/REPORT-DECISION-REVIEW.md) check decisions across JSON, CSV and PDF. [Paper-size metadata check](https://github.com/aevumworks/sheetrelink/blob/main/examples/DECLARED-PAPER-REVIEW.md) is separate from scale or measurement. |
-| Delivery folder may differ from sender's version / 交付文件不一致 | [PackReceipt](https://github.com/aevumworks/packreceipt) · `python examples/create_demo.py examples/demo` | The failed verification reports one modified, one added and one removed file; corrected verification matches all seven. Open the generated HTML for review, or use the [released portable tool](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0). |
+| Delivery folder may differ from sender's version / 交付文件不一致 | [PackReceipt](https://github.com/aevumworks/packreceipt) · `python examples/create_demo.py examples/demo` | The failed verification reports one modified, one added and one removed file; corrected verification matches all seven. Open the generated HTML for review; use the [current source and release notice](https://github.com/aevumworks/packreceipt#packreceipt) for version-specific guidance. |
 
 The three source demos were re-run on Linux with Python 3.12. The optional
 SheetRelink examples and recent BatchReceipt research are in their source
