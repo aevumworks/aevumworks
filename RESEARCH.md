@@ -12,6 +12,29 @@ no Bash-only syntax; see individual repos for platform-specific limits.
 要排查文本乱码，先试 ByteBoundary；要判断平均帧率是否掩盖了超限，先试 CadenceWitness。
 下面每个命令都从仓库根目录执行。需要自己的输入时，看对应仓库的输入格式和限制。
 
+## Try PackReceipt without your files
+
+The current development source has an install-free, self-contained demo.
+Download the [source checkout's ZIP](https://github.com/aevumworks/packreceipt/archive/9558f13966308f193424702321ef407ea4c1f449.zip)
+or clone the [repository](https://github.com/aevumworks/packreceipt).
+From its extracted root, with Python 3.10+:
+
+```sh
+python -B -m packreceipt demo
+```
+
+Both a fresh checkout at commit `9558f13966308f193424702321ef407ea4c1f449`
+and its actual downloaded source ZIP (no Git metadata) were independently run on Linux. Expect `demo_ok: true` and
+`sender_unchanged: true`: complete delivery exits 0, a same-size wrong
+revision exits 1, and a wrong revision plus missing asset exits 1.
+Only invented temporary files are created and cleaned up. The native
+portable build test also passed on [three CI jobs](https://github.com/aevumworks/packreceipt/actions/runs/51960096657).
+No new release is implied; the old v0.1.0 download does not include
+the `demo` command and has the compatibility warning below.
+
+**先用虚构数据试验：** 解压当前源码后运行一条命令，完整、错版、漏交
+三种验收结果都会自动验证，不用准备你自己的交付文件。
+
 ## No checkout needed · 无需克隆仓库
 
 **BatchReceipt beta.2:** download the [portable Python application](https://github.com/aevumworks/batchreceipt/releases/download/v0.1.0-beta.2/batchreceipt-0.1.0-beta.2.pyz)
@@ -75,7 +98,7 @@ new output directory each time.
 | --- | --- | --- |
 | Batch job says success but missed files / 批处理产物漏交 | [BatchReceipt](https://github.com/aevumworks/batchreceipt) · `python batchreceipt.py --contract example.json --stage demo-out -- python fixture.py "{out}" partial` | Producer exit 0, receipt exit 1, retry candidate `b`; successful `a.json` remains. [Choose a real workflow example](https://github.com/aevumworks/batchreceipt/blob/main/examples/README.md). |
 | Drawing PDF revisions have changed page order / 图纸版本页码变化 | [SheetRelink](https://github.com/aevumworks/sheetrelink) · install with `python -m pip install .`, then `python -m sheetrelink demo --out demo` | Three paired drawings; duplicate candidates left for manual review. The [latest source review examples](https://github.com/aevumworks/sheetrelink/blob/main/examples/REPORT-DECISION-REVIEW.md) check decisions across JSON, CSV and PDF. [Paper-size metadata check](https://github.com/aevumworks/sheetrelink/blob/main/examples/DECLARED-PAPER-REVIEW.md) is separate from scale or measurement. |
-| Delivery folder may differ from sender's version / 交付文件不一致 | [PackReceipt](https://github.com/aevumworks/packreceipt) · `python examples/create_demo.py examples/demo` | The failed verification reports one modified, one added and one removed file; corrected verification matches all seven. Open the generated HTML for review; use the [current source and release notice](https://github.com/aevumworks/packreceipt#packreceipt) for version-specific guidance. |
+| Delivery folder may differ from sender's version / 交付文件不一致 | [PackReceipt](https://github.com/aevumworks/packreceipt) · `python -B -m packreceipt demo` | Fresh synthetic delivery returns 0/1/1; no user files. For a complete visual walkthrough, `python examples/create_demo.py examples/demo` generates failed and corrected HTML reports. See the [source and release notice](https://github.com/aevumworks/packreceipt#packreceipt). |
 
 The three source demos were re-run on Linux with Python 3.12. The optional
 SheetRelink examples and recent BatchReceipt research are in their source
