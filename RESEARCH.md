@@ -48,6 +48,25 @@ explicit exact feature keys, not near duplicates or provenance; the
 shows why that can change a model comparison.
 [Cross-platform CLI CI](https://github.com/aevumworks/ranklineage/actions/runs/51988559246).
 
+**Probability-column identity:** on the real bundled Digits dataset
+(540 held-out samples), changing only class-column associations reversed
+the log-loss winner for one fixed pair of KNN models. Download the
+[pinned source ZIP](https://github.com/aevumworks/ranklineage/archive/b6ea713bd609e522bfc771871758fffd1d736d17.zip)
+and run the dependency-free reference fixture:
+
+```sh
+python -S -B class_probability_receipt.py examples/classes-approved.json examples/classes-reordered.json
+```
+
+Expect `matches: true` despite both ordering flags being false.
+The [native study](https://github.com/aevumworks/ranklineage/blob/b6ea713bd609e522bfc771871758fffd1d736d17/digits-class-probability-observed.json)
+and [five successful CI jobs](https://github.com/aevumworks/ranklineage/actions/runs/52011258129)
+include a required scikit-learn replay. The actual public source ZIP was
+downloaded and both the standard-library example and optional native
+replay retested; its native JSON matched the archived record byte for byte.
+This checks explicit class and row identities, not model improvement.
+Use independently trusted labels and exact probability strings.
+
 **A reader can be stale even after the worker has settled.** The
 [new HandoffCut WAL replay](https://github.com/aevumworks/handoffcut/blob/402682175b96c2db81a647ae157c4c6e607e3701/README.md#a-settled-writer-is-not-proof-of-a-fresh-reader-snapshot)
 shows stale read transactions falsely accepting a deleted row or
