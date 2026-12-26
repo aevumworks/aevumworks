@@ -22,7 +22,7 @@ repository root.
 
 | Symptom / 需求 | Pinned source & command | What to expect |
 | --- | --- | --- |
-| Unicode text changed bytes; are they equivalent under a stated policy? / 文本字节变了是否仍等价 | [ByteBoundary ZIP](https://github.com/aevumworks/byteboundary/archive/5d449de36351abf7bd465d67418e3c5e58a53ecd.zip) | See the command below. |
+| Unicode text changed bytes; are they equivalent under a stated policy? / 文本字节变了是否仍等价 | [ByteBoundary ZIP](https://github.com/aevumworks/byteboundary/archive/b7d74d44fe5e3b50bd14428889f8c47a1d104b84.zip) | See the command below. |
 | Task queue drained, but results may be missing / 队列结束却漏结果 | [HandoffCut ZIP](https://github.com/aevumworks/handoffcut/archive/9386f1ea8b441793677fccc6d0f794e29237c23f.zip) · `python -S -B examples/queue-join-receipt.py` | Five drained queues; only two accepted against independent receiver evidence. |
 | Train/test sets might contain matching inputs / 训练测试特征重叠 | [RankLineage ZIP](https://github.com/aevumworks/ranklineage/archive/9d82a6cbfc2b3e164268970d35c4e09fc49632b5.zip) · `python -S -B split_overlap_csv.py examples/train-features.csv examples/test-features.csv --column entity --column amount --decimal-column amount` | One shared key at data record index 0; exit 1 is the intentional overlap flag. |
 
@@ -38,6 +38,25 @@ widths. Its [official Unicode 15 replay and cross-platform CI](https://github.co
 checked 576,086 cut cases with zero mismatches. NFD equivalence is not
 raw-byte identity or security authorization. For your own quiet local files:
 `python -B decomposition_digest.py approved.txt received.txt --form NFD`.
+
+The updated pinned ZIP also supports NFC/NFKC with a distinct retained
+scalar budget. From that same extracted root:
+
+```sh
+python -S -B composition_digest_replay.py
+```
+
+Expect original 1,600,000 bytes versus normalized 1,300,000 bytes,
+raw hashes different and normalized hashes matching within each
+explicit policy. NFC and NFKC have different normalized hashes despite
+the identical byte lengths. Both the old and new file replays were
+actually rerun from the downloaded ZIP with site packages disabled and
+matched their recorded JSON byte-for-byte. [Current CI and official
+Unicode conformance](https://github.com/aevumworks/byteboundary/actions/runs/52012855119)
+verified 576,086 composition cuts with zero mismatches and both
+million-byte deliveries. Use `--form NFC` or `--form NFKC` with the
+separate `--max-retained-scalars` budget; never treat compatibility
+normalization as a substitute for approved raw content.
 
 HandoffCut's closed queue fixture actually uses asyncio and SQLite; a
 successful join cannot prove delivery, and an accepted cancellation does
