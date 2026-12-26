@@ -371,6 +371,8 @@ These are current source features; the earlier tagged releases may not contain t
 
 For code-reading research, [CueTax's Gemini CLI static-span pilot](https://github.com/aevumworks/cuetax/tree/d06126dc3ef6fa777b776a08c2a9664afa8825e2/pilots/typescript-spans) measures 424 declarations in 39 source files. A 51-line window contains 285 complete declarations; exact AST spans contain all by construction and read fewer bytes overall. This is structural evidence, not a model performance or token benchmark.
 
+**Literal context budget:** [CueTax's exact selection trial](https://github.com/aevumworks/cuetax/blob/16b70da13d15e78943e7da6b2681d098fd9c7aeb/pilots/inventory/TOKEN-SELECTION.md) can be reproduced with the [tool ZIP](https://github.com/aevumworks/cuetax/archive/16b70da13d15e78943e7da6b2681d098fd9c7aeb.zip) and [frozen corpus ZIP](https://github.com/aevumworks/cuetax/archive/70743f889227755eb4992c715c7ac76626b79115.zip). A fresh download and tiktoken 0.12.0 replay matched the recorded JSON exactly: each of two encodings evaluated 32 subsets, with 12 feasible. Exact and ordered greedy selection tied at declared weight 14 in both. The [hosted controls](https://github.com/aevumworks/cuetax/actions/runs/52026099359) passed 82 Python and 17 Node tests, with zero skips; native tokenizer replay was local. This is an explicit budget optimization, not a measure of model quality or permission to delete instructions.
+
 ### Follow-on checks with real framework results
 
 - **Streaming events:** [ByteBoundary's HTTPX-SSE replay](https://github.com/aevumworks/byteboundary/blob/afcb8f47c97ccb810d4cafa3540596482654cfcf/test_sse_boundary.py)
