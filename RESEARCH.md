@@ -86,6 +86,42 @@ semantic correctness or the authenticity of an untrusted receipt.
 **收文件时先验收：** 发送方生成 `receipt.json`，接收方验证实际收到的
 文件夹并打开 HTML 报告。报告文件存到两个待比较文件夹之外。
 
+## Check model metadata before downloading weights
+
+A model's index declares which tensor belongs to each shard. The
+[public header receipt](https://github.com/aevumworks/packreceipt/blob/536cca0f89490f13018a110ccd1989cfa2041530/examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md)
+uses exact HTTP byte ranges to inspect only the declared headers. In
+two real, pinned Qwen public checkpoints:
+
+| Model | Index and header bytes read | Declared tensor payload | Keys / shards |
+| --- | ---: | ---: | ---: |
+| [Qwen2.5-3B-Instruct](https://github.com/aevumworks/packreceipt/blob/536cca0f89490f13018a110ccd1989cfa2041530/examples/observed-qwen3b-public-headers.json) | 85,197 | 6,171,877,376 | 434 / 2 |
+| [Qwen2.5-7B-Instruct](https://github.com/aevumworks/packreceipt/blob/536cca0f89490f13018a110ccd1989cfa2041530/examples/observed-qwen-public-headers.json) | 66,616 | 15,231,233,024 | 339 / 4 |
+
+All declared tensor-to-shard mappings and total declared payload sizes
+matched. These are metadata observations; no weight payload was read,
+hashed or validated. No GPU, account, third-party packages or inference
+API is needed, but public network access is required.
+
+Try the 3B example from the extracted root of this
+[pinned PackReceipt source ZIP](https://github.com/aevumworks/packreceipt/archive/536cca0f89490f13018a110ccd1989cfa2041530.zip)
+(not the older portable release):
+
+```sh
+python -B examples/public_safetensors_header_review.py --repo Qwen/Qwen2.5-3B-Instruct --revision aa8e72537993ba99e69dfaafa59ed015b17504d1 --index-sha256 bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56
+```
+
+Expect `all_rosters_match: true` and `index_total_size_matches: true`.
+If the remote server cannot provide exact ranges or the approved index
+has changed, the command reports unavailable; it does not fetch whole
+shards. After downloading a model, the [three-layer local delivery
+replay](https://github.com/aevumworks/packreceipt/blob/536cca0f89490f13018a110ccd1989cfa2041530/examples/CHECKPOINT-DELIVERY-REPLAY.md)
+shows why shard membership, tensor schema and pinned bytes are separate
+claims. The local replay uses invented tensors and has passed hosted CI.
+
+**下载模型前先预检：** 只读取几十 KiB 公开元数据，核对权重键的分片归属
+及声明大小；不能代替下载后的实际权重校验。
+
 ## Practical delivery checks · 工程交付验收
 
 These three tools cover different stages: produce the declared artifacts,
