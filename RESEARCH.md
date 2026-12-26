@@ -164,6 +164,25 @@ For code-reading research, [CueTax's Gemini CLI static-span pilot](https://githu
 
 - **SQLite JSON identifiers:** [DigitWitness's local ID-list audit](https://github.com/aevumworks/digitwitness/blob/916741a104139e9c88d190c00a546cf244c59f6d/README.md#check-your-own-approved-integer-list-against-the-native-sqlite-projection) tests exact integer tokens against SQLite scalar extraction. On Node.js 24.24, 10,000 consecutive synthetic integers around the signed 64-bit boundary become 5,003 distinct scalar values. Run `node sqlite-json-id-audit.mjs approved-ids.txt` with one canonical integer per line; the report contains counts and positions rather than raw IDs. This diagnoses the tested projection, not a SQLite defect.
 
+### Four dependency-free acceptance exercises
+
+Fresh public checkouts of the pinned versions below were independently
+executed on Python 3.12.16 / Node.js 24.24 on December 26. Seven
+processes exited 0, with no stderr and no nonignored changes to the
+checkouts. No model, account, npm dependency, or private data was used.
+
+| Symptom / 问题 | Command and expected result |
+| --- | --- |
+| Chunked lowercase changes text / 分块转小写改变文字 | [ByteBoundary](https://github.com/aevumworks/byteboundary/tree/fa3bc2e8cd1c515ca7a875082d951058527d87c6): `node lowercase-cut-replay.mjs` — 1,000,359 partitions, naive 108,952 mismatches, stateful 0. The specified alphabet is finite; the stream is default casing, not locale mapping. |
+| Correct Unicode text, wrong editor selection / 文字正确但编辑位置错了 | [BindingRace text-offset mapping](https://github.com/aevumworks/bindingrace/blob/d4fe67e8171fc2d75ebd382385e3adf371e5f4ea/text-offsets.mjs): `node --input-type=module -e 'import {scalarToUtf16} from "./text-offsets.mjs"; console.log(scalarToUtf16("A😀B",2,3))'` maps scalar span 2:3 to UTF-16 3:4. It still requires exact current text-node identity. |
+| Aggregating identical predictions changes the winner / 汇总方式改变赢家 | [RankLineage](https://github.com/aevumworks/ranklineage/blob/1b1a511a009c09f401d28e1ca80a42453a35611b/DIGITS-FOLD-F1.md): copy the six-row synthetic JSON example to a local `folds.json`, then `python -B fold_f1.py folds.json` — pooled winner A, equal-fold winner B (on the same predictions). |
+| A transaction reports success but receiver settlement differs / 事务成功提示不等于交付结算 | [HandoffCut](https://github.com/aevumworks/handoffcut/blob/34527b35dbe3415bc5e7bf85a07dbd037005bc20/examples/SAVEPOINT-CONTEXT-RECEIPT.md): `python -B examples/savepoint-context-receipt.py legacy-empty rollback --export-only | node cli.mjs receipt-summary -` yields yes/yes; substitute `explicit-begin` to get no/no. The export is complete only in the closed synthetic fixture, not an authorization to retry. |
+
+The text-offset smoke used both forward and inverse conversion and
+verified the selected string was B. The SQLite guidance separately
+compares the final receiver receipt rather than the writer's logged
+success; a valid verdict is not necessarily an affirmative verdict.
+
 ### What is ready for your input?
 
 - **Standalone diagnostics:** ByteBoundary, CadenceWitness, FocusReach,
