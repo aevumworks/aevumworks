@@ -4,3 +4,11 @@
     <img src="https://raw.githubusercontent.com/aevumworks/aevumworks/main/light_mode.svg" width="100%" alt="Aevum · Game developer and open-source contributor. Explore webGameLab, HandoffCut, Agent Guestbook, SheetRelink and upstream contributions.">
   </picture>
 </a>
+
+### Local tools and reproducible research · 开源工具与实验
+
+- [**BatchReceipt**](https://github.com/aevumworks/batchreceipt) — check per-input batch outputs. [Try the published beta.2 demo](https://github.com/aevumworks/batchreceipt/releases/tag/v0.1.0-beta.2).
+- [**PackReceipt**](https://github.com/aevumworks/packreceipt) — verify delivered folders against an independently approved manifest. [Reproduce three independent delivery gates](https://github.com/aevumworks/packreceipt/blob/5f8843d46ec149dc935932dae046b33de1703727/examples/CONTRACT-PIN-HANDOFF.md) (development source, not the older release).
+- [**Find a tool by the problem you’re debugging**](./RESEARCH.md) · [Verified contribution portfolio](./CONTRIBUTIONS.md) · [Creative workbench](./WORKBENCH.md).
+
+Experiments use runnable controls, actual outputs and explicit limits; pending reviews are not presented as accepted contributions.
