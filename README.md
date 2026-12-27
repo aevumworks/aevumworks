@@ -7,7 +7,7 @@
 
 ### Local tools and reproducible research · 开源工具与实验
 
-- [**BatchReceipt**](https://github.com/aevumworks/batchreceipt) — check per-input batch outputs. [Try the published beta.2 demo](https://github.com/aevumworks/batchreceipt/releases/tag/v0.1.0-beta.2).
+- [**BatchReceipt**](https://github.com/aevumworks/batchreceipt) — detect incomplete batch outputs and verify whole-input recovery. [Try the current recovery demo (development source, no install)](https://github.com/aevumworks/batchreceipt/blob/ac534a19e93eece878437310717774c8ead664f4/README.md#try-whole-input-recovery-without-your-files-development-source) · [older beta.2 portable demo](https://github.com/aevumworks/batchreceipt/releases/tag/v0.1.0-beta.2).
 - [**PackReceipt**](https://github.com/aevumworks/packreceipt) — verify delivered folders against an independently approved manifest. [Try the one-command fictional demo](./RESEARCH.md#try-packreceipt-without-your-files) or [the independently pinned receiver review](./RESEARCH.md#run-the-receiver-review) (development source, not the older release).
 - [**Inspect public model metadata without downloading weights**](./RESEARCH.md#check-model-metadata-before-downloading-weights) — two real Qwen checkpoint index/header observations, plus local delivery receipts.
 - [**Three independent AI/data pipeline checks**](./RESEARCH.md#three-independent-checks-for-ai-and-data-pipelines) — exact text equivalence, settled queue delivery, and train/test overlap; independently rerun source ZIP examples.
