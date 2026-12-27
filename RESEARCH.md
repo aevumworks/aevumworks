@@ -67,6 +67,8 @@ explicit exact feature keys, not near duplicates or provenance; the
 shows why that can change a model comparison.
 [Cross-platform CLI CI](https://github.com/aevumworks/ranklineage/actions/runs/51988559246).
 
+**Task reassignment and stale completion:** [download the tested HandoffCut source ZIP](https://github.com/aevumworks/handoffcut/archive/e2f32206ce187eceb5dda3aba5cb10c8226c90a0.zip), then run `python3 -B examples/receiver-generation-fence.py` and `node --test test/receiver-generation-fence.test.mjs`. Three real SQLite connections, seven controlled takeover orderings: all seven final rows say done, but only four contain the expected generation's artifact. A startup ownership precheck does not protect a subsequent blind write; an atomic generation/owner/running-state predicate rejects the stale writer. The [native experiment](https://github.com/aevumworks/handoffcut/blob/e2f32206ce187eceb5dda3aba5cb10c8226c90a0/README.md#a-stale-worker-can-complete-the-current-job-without-owning-it) passed on [Linux and Windows CI](https://github.com/aevumworks/handoffcut/actions/runs/52050194700), six required tests each with no skips. Fresh public source independently reproduced the JSON twice and all six required tests. This is the final-state local receipt, not lease expiry, external effect rollback or historical exactly-once assurance.
+
 **Probability-column identity:** on the real bundled Digits dataset
 (540 held-out samples), changing only class-column associations reversed
 the log-loss winner for one fixed pair of KNN models. Download the
