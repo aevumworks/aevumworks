@@ -235,6 +235,8 @@ replay](https://github.com/aevumworks/packreceipt/blob/536cca0f89490f13018a110cc
 shows why shard membership, tensor schema and pinned bytes are separate
 claims. The local replay uses invented tensors and has passed hosted CI.
 
+**Optional strict tensor-span arithmetic:** from the [tested updated source ZIP](https://github.com/aevumworks/packreceipt/archive/e0ec0b093374854b3206223f01cd24bdae0c6ac6.zip), append `--require-tensor-span-schema` to the pinned model command. New actual public 3B and 7B replays checked all **773 BF16 declarations** in six shards, reading **151,813 metadata body bytes** and no weight payload. Both original header digests and metadata reports agree. In the [native tiny-file control](https://github.com/aevumworks/packreceipt/blob/e0ec0b093374854b3206223f01cd24bdae0c6ac6/examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md#optional-exact-shape--dtype-byte-span-check), the old offset/roster review accepted altered shape or dtype despite unchanged names, spans and payload; native safetensors and the strict option both rejected those invalid headers. [Three hosted CI jobs](https://github.com/aevumworks/packreceipt/actions/runs/52056748828) and six tests from a fresh public ZIP passed, with both recorded reports verified. The check supports a stated byte-aligned dtype subset; it is not model loading, full parser validity, weight value verification or inference quality.
+
 **下载模型前先预检：** 只读取几十 KiB 公开元数据，核对权重键的分片归属
 及声明大小；不能代替下载后的实际权重校验。
 
