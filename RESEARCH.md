@@ -165,6 +165,10 @@ builds, not a published release or an external adoption claim.
 **先用虚构数据试验：** 解压当前源码后运行一条命令，完整、错版、漏交
 三种验收结果都会自动验证，不用准备你自己的交付文件。
 
+### No Python on the receiving computer? / 接收端不用安装 Python
+
+Download the [single local HTML verifier](https://github.com/aevumworks/packreceipt/blob/acc750965e4b6a1350d244a1893d7b442fc2456b/examples/verify-folder-in-browser.html) from the pinned trusted source, save the raw HTML, and open it in Chrome. Select the approved manifest, its independently obtained SHA-256, and the received folder. The new [developer replay and limitations](https://github.com/aevumworks/packreceipt/blob/acc750965e4b6a1350d244a1893d7b442fc2456b/examples/BROWSER-FOLDER-REVIEW.md) include a normal local JSON download of the exact displayed result (two successful download controls; no HTTP(S) page requests observed). A fresh source ZIP reproduced all nine selected-file acceptance and six directory-scope cases on Chrome 151. The preceding source [passed all three CI jobs](https://github.com/aevumworks/packreceipt/actions/runs/52092709014), with both real browser steps executed on Chrome 159. In both Chrome 151 and 159 via Playwright directory selection, an internal symbolic directory link resulted in omission of an ordinary nested file, while native PackReceipt rejected the link. This is a deliberately limited browser picker-visible paths/bytes review, **not a complete filesystem pass**, and its unsigned export does not authenticate the reviewer. The latest download feature's [hosted CI](https://github.com/aevumworks/packreceipt/actions/runs/52093131746) is pending. No new release.
+
 ## No checkout needed · 无需克隆仓库
 
 **BatchReceipt beta.2:** download the [portable Python application](https://github.com/aevumworks/batchreceipt/releases/download/v0.1.0-beta.2/batchreceipt-0.1.0-beta.2.pyz)
