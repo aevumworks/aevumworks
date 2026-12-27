@@ -127,28 +127,34 @@ permission to retry an operation. **代理任务结束后，旧读事务不等�
 
 ## Try PackReceipt without your files
 
-The current development source has an install-free, self-contained demo.
-Download the [source checkout's ZIP](https://github.com/aevumworks/packreceipt/archive/b0c00ff82e8a4d5dc05cbf2bddae73da2c3c3e59.zip)
-or clone the [repository](https://github.com/aevumworks/packreceipt).
-From its extracted root, with Python 3.10+:
+The corrected development source has an install-free, self-contained demo.
+[Download the verified source ZIP](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip),
+extract it into a clean folder, and open a terminal in its project root
+with Python 3.10+:
 
 ```sh
-python -B -m packreceipt demo
+python -S -B -m packreceipt demo
 ```
 
-The exact public source ZIP at commit `b0c00ff82e8a4d5dc05cbf2bddae73da2c3c3e59`
-was independently downloaded and run on Linux on December 27, 2026
-(Beijing time), without Git metadata or site packages. Expect
-`demo_ok: true` and `sender_unchanged: true`: complete delivery exits 0,
-a same-size wrong revision exits 1, and a wrong revision plus missing
-asset exits 1. Only invented temporary files are created and cleaned up.
-The [three CI jobs](https://github.com/aevumworks/packreceipt/actions/runs/52007723641)
-also passed. No new release is implied; the old v0.1.0 download does not
-include the `demo` command and has the compatibility warning below.
+The exact public source ZIP at commit `bdf1161c17e9ffe0c4a6d83415733111b631c351`
+(351,183 bytes; SHA-256
+`84fd2105ca4f002f9dfb3dece2696bda6bab1db6dee370e1337708edd95a9efc`)
+was independently downloaded and run without Git metadata or site packages.
+Expect `demo_ok: true` and `sender_unchanged: true`: complete delivery exits
+0, same-size wrong revision exits 1, wrong revision plus missing asset exits
+1. Only invented temporary files are created and cleaned up. All 28 focused
+core tests passed, including linked output and duplicate JSON rejection.
+Two fictional folders with Chinese names and spaces produced exit 0 for a
+matching delivery and 1 for a same-size wrong revision; both Chinese HTML
+reports were generated. [Three hosted CI jobs](https://github.com/aevumworks/packreceipt/actions/runs/52083113545)
+passed for the tested source. The [updated bilingual quickstart](https://github.com/aevumworks/packreceipt/blob/7ad1b7883cffacca6f8fd716b95d626cf3520c0f/README.md)
+now leads with this corrected source rather than the old v0.1.0 download.
+No new release is implied; the old binary remains unchanged and has the
+compatibility warning below.
 
 **For package maintainers:** the [complete release-set review](https://github.com/aevumworks/packreceipt/blob/b0c00ff82e8a4d5dc05cbf2bddae73da2c3c3e59/README.md#review-a-complete-local-release-set-before-distribution)
 checks a wheel, standalone zipapp and source bundle against the approved
-checkout. The exact downloaded source ZIP above was used to build all
+checkout. The separately verified earlier source ZIP at commit `b0c00ff82e8a4d5dc05cbf2bddae73da2c3c3e59` was used to build all
 three, and the four independent checks passed, including all 13 wheel
 RECORD rows. The native mixed-version regression detects different
 source bytes even when the version string and RECORD are valid.
@@ -393,6 +399,7 @@ no existing release was changed.
 - **Real stream-copy loss and explicit restoration:** [CadenceWitness subtitle-only remux experiment](https://github.com/aevumworks/cadencewitness/blob/3fb0ae66093a6acaf57c087d44c1af1c65b9a03a/SUBTITLE-SCRIPT-REPLAY.md#actual-ffmpeg-stream-copy-can-remove-the-preferred-declaration). Native FFmpeg stream copy preserves the approved cue packet bytes, rational timing, legacy `chi` labels and default/forced flags, but removes both preferred Chinese script declarations in the tested fixture. Native MKVToolNix identifies each track by extracted cue identity; setting independently approved labels on a separate fictional copy restores both declarations without subtitle re-encoding. Original and unmodified remux file hashes remain unchanged. [Fresh public source ZIP](https://github.com/aevumworks/cadencewitness/archive/3fb0ae66093a6acaf57c087d44c1af1c65b9a03a.zip) reproduces both native report matrices byte for byte with FFmpeg 7.1.6/MKVToolNix 92.0. [Five hosted CI jobs](https://github.com/aevumworks/cadencewitness/actions/runs/52078166871) passed, including the actual Ubuntu FFmpeg 8.0.1/MKVToolNix 97.0 remux and restoration, with the same case results. No claim that every FFmpeg version loses declarations, all other metadata survives, or player behavior is determined.
 - **Check your own independently approved Matroska subtitle tracks:** [CadenceWitness read-only script-specific receipt](https://github.com/aevumworks/cadencewitness/blob/9c30df04a41937efa52f7938b0b40bb16c310c65/SUBTITLE-SCRIPT-REPLAY.md#verify-a-real-independently-approved-local-subtitle-package) · `python -B subtitle_script_receipt.py approved.json delivery.mkv` (trusted local FFmpeg/ffprobe and MKVToolNix). Supply explicit zh-Hans or zh-Hant, approved SRTs and flags. Exact cue identity must agree across native extract/probe observations before declaring a script match; missing, unsupported or ambiguous evidence is unverified, not guessed. Real eight-case acceptance CLI returns correct/reordered 0, swapped/flags 1, legacy-only/duplicate/remux 2, explicitly restored copy 0; every input hash remains unchanged. Independent [source ZIP](https://github.com/aevumworks/cadencewitness/archive/9c30df04a41937efa52f7938b0b40bb16c310c65.zip) passed all three focused tests using MKVToolNix 92.0/FFmpeg 7.1.6. [All five CI jobs](https://github.com/aevumworks/cadencewitness/actions/runs/52079421737) passed; the Ubuntu native step after MKVToolNix installation actually ran the three CLI/contract/scope tests successfully. A narrower pure/core suite remains dependency-free. This verifies an explicit focused declaration contract, not arbitrary language tags, translation accuracy or visual/player behavior.
 - **Review several subtitle packages without losing failure identities:** [CadenceWitness batch script receipt](https://github.com/aevumworks/cadencewitness/blob/f03dd62f4386b56113173db81375880883837981/SUBTITLE-SCRIPT-REPLAY.md#review-a-batch-with-explicit-per-input-identities) · `python -B subtitle_script_batch_receipt.py plan.json`. The explicit manifest identifies up to 64 local MKV/contract pairs; duplicate IDs, duplicate resolved candidate paths and ambiguous JSON members are refused. The actual mixed native test starts with a missing candidate, then a swapped script, a legacy-only file and a correct file. The receipt retains all four input IDs in independent match/difference/unverified lists, returns 2 for mixed unknown evidence, 1 for confirmed-only failure, and 0 when all match. Files are unchanged; no directory scan, repair, publish, or retry. A fresh [source ZIP](https://github.com/aevumworks/cadencewitness/archive/f03dd62f4386b56113173db81375880883837981.zip) passed the three focused native and pure tests. [Five CI jobs](https://github.com/aevumworks/cadencewitness/actions/runs/52080450759) passed, with the Ubuntu native step actually running all six single/batch tests after tool installation. This is a focused local acceptance receipt, not an atomic snapshot or a proof of physical-file independence.
+- **Do not reduce a video display matrix to its rotation angle:** [CadenceWitness same-angle native regression](https://github.com/aevumworks/cadencewitness/blob/e6f888bdf7519a7a128f1d0c2c463e1999e935be/test_display_matrix.py) shows two silent 96 × 64 remuxes both report −180° and retain the same four packet hashes, stored frames and PTS. Their matrix diagonal signs and actual autorotated pixels differ; separate manual hflip+vflip and hflip controls reproduce those exact native frame bytes. The existing full-matrix receipt refuses the reflected delivery and accepts the same-matrix control; no new CLI. Local FFmpeg 7.1.6 passed all 126 native tests without skips, the fresh pinned source ZIP passed three focused tests, and [all five hosted CI jobs](https://github.com/aevumworks/cadencewitness/actions/runs/52083682147) passed, including the required same-angle test on FFmpeg 8.0.1. Renderer-specific, not universal player behavior.
 - **Combine three independent subtitle delivery gates:** [PackReceipt × BatchReceipt × CadenceWitness executable handoff](https://github.com/aevumworks/packreceipt/blob/905cd568aa14d3a4bfdcace65ec1e9b0bf70bddb/examples/SUBTITLE-DELIVERY-HANDOFF.md). Six native fictional two-episode deliveries distinguish inventory completeness, independently approved subtitle script/cue/role bindings, and exact approved-source byte preservation. Swapped or legacy-only tracks can pass inventory and a manifest frozen after the error; a semantically equivalent post-freeze reorder still requires byte re-review, rather than being called a script error. Only the correct case passes all three; original sources remain unchanged. Three fresh pinned source ZIPs reproduced the report; [all three hosted CI jobs](https://github.com/aevumworks/packreceipt/actions/runs/52081473247) passed, and Ubuntu Python 3.12 actually ran the six-case experiment with FFmpeg 8.0.1 and MKVToolNix 97. This is a reproducible acceptance workflow, not an authenticity guarantee, automatic repair or evidence of player behavior.
 - **Verify ebook chapter delivery independently of ZIP completeness:** [PackReceipt EPUB spine receipt](https://github.com/aevumworks/packreceipt/blob/bdf1161c17e9ffe0c4a6d83415733111b631c351/examples/EPUB-SPINE-REVIEW.md) · `python -B -m examples.epub_spine_review approved.epub delivery.epub`. Six real Pandoc EPUB3 export/readback controls retain ZIP inventory and CRC, but swapped, omitted, duplicate and non-linear first chapters yield wrong marker sequences; consistent manifest ID renaming preserves the intended order. The scoped standard-library command compares resolved local XHTML spine paths and linear declarations, treating malformed/unsupported inputs as unavailable, and leaves files unchanged. It is not an EPUB validator, byte-content receipt or player/navigation test. A [fresh pinned source ZIP](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip) reproduced the retained report byte for byte and passed all three focused tests. [All three hosted CI groups](https://github.com/aevumworks/packreceipt/actions/runs/52083113545) passed; Ubuntu Python 3.12 actually reproduced the six cases with Pandoc 3.7.0.2 against the local 3.1.11.1 observation.
 
