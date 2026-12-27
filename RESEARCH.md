@@ -154,6 +154,8 @@ now leads with this corrected source rather than the old v0.1.0 download.
 No new release is implied; the old binary remains unchanged and has the
 compatibility warning below.
 
+**For settled SQLite deliveries:** [PackReceipt’s foreign-key acceptance command](https://github.com/aevumworks/packreceipt/blob/6f1b2bc70a32c7ae03c5634f232ab6a267411c8c/examples/SQLITE-FK-REVIEW.md) separates integrity, actual orphan detection and the independently approved relation declarations. Six native databases show equal integrity/row counts can hide a missing FK, changed action or swapped composite mapping. `packreceipt sqlite-fk-review received.db approved.json --require-contract-sha256 "$APPROVED_SHA256"` is available in current source, locally built zipapp and wheel; 18 actual commands agree, including fresh public ZIP replay. [Four hosted CI groups](https://github.com/aevumworks/packreceipt/actions/runs/52139059334) passed, including required native SQLite and packaged CLI tests. Read-only, small settled rollback-mode local files only; not full DDL or live DB acceptance.
+
 **For package maintainers:** the [complete release-set review](https://github.com/aevumworks/packreceipt/blob/b0c00ff82e8a4d5dc05cbf2bddae73da2c3c3e59/README.md#review-a-complete-local-release-set-before-distribution)
 checks a wheel, standalone zipapp and source bundle against the approved
 checkout. The separately verified earlier source ZIP at commit `b0c00ff82e8a4d5dc05cbf2bddae73da2c3c3e59` was used to build all
