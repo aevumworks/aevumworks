@@ -90,6 +90,10 @@ The maintainer merged and acknowledged all three on December 23. On December 25,
 
 [Merged PR #1796](https://github.com/simplexai-labs/linger/pull/1796) corrects the pgvector Windows build instructions to use the documented PGROOT configuration. This was checked against the pinned upstream Makefile, not built on a native Windows machine.
 
+### WSM · Guest download troubleshooting
+
+[Merged PR #11](https://github.com/HemantKArya/WSM/pull/11) documents separate diagnostic paths for App Store, browser downloads, package managers, and installers in the macOS guest. Merged December 26, 2026; the [troubleshooting section](https://github.com/HemantKArya/WSM#troubleshoot-software-downloads-in-the-guest) is present on upstream main. This is documentation adoption, not an ARM-application compatibility fix, VM runtime validation, or release claim.
+
 ## Pre-merge reuse and independent checks
 
 These are evidence of collaboration, not merged or released contributions.
