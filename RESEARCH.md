@@ -86,6 +86,8 @@ replay retested; its native JSON matched the archived record byte for byte.
 This checks explicit class and row identities, not model improvement.
 Use independently trusted labels and exact probability strings.
 
+**Held-out threshold selection:** [download the independently tested source ZIP](https://github.com/aevumworks/ranklineage/archive/2f0208e2715bba45dd4fc4a5ea847441de1758dc.zip) and run `OPENBLAS_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1 python -B digits_threshold_selection_replay.py` with pinned scikit-learn 1.8.0 / NumPy 2.3.5. The actual held-out winner reverses on one of five fixed binary-Digits splits when test labels are reused to optimize F1 thresholds. The independent public source download reproduced the frozen JSON exactly; all three focused tests and [five hosted CI jobs](https://github.com/aevumworks/ranklineage/actions/runs/52032021125) passed, including the actual native replay. The [receipt](https://github.com/aevumworks/ranklineage/blob/2f0208e2715bba45dd4fc4a5ea847441de1758dc/README.md#selecting-a-threshold-on-test-labels-changes-the-comparison) keeps test optimization opt-in and diagnostic, not a held-out score. Disjoint IDs do not rule out every form of leakage.
+
 **A reader can be stale even after the worker has settled.** The
 [new HandoffCut WAL replay](https://github.com/aevumworks/handoffcut/blob/402682175b96c2db81a647ae157c4c6e607e3701/README.md#a-settled-writer-is-not-proof-of-a-fresh-reader-snapshot)
 shows stale read transactions falsely accepting a deleted row or
