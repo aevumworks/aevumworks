@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| GGUF overlapping, unaligned or out-of-file tensor ranges | [PackReceipt GGUF ZIP](https://github.com/aevumworks/packreceipt/archive/f2a6683b0accfe4eb876e2f587c8e9bf491e1099.zip) | `python -S -B verify_trial.py packreceipt-gguf packreceipt.zip` |
 | Old audio or terminal envelopes survive a speaker interruption | [OnsetWitness receiver trial ZIP](https://github.com/aevumworks/onsetwitness/archive/c04455fd7c01da30e8493fc88923da3799ba0949.zip) | `python -S -B verify_trial.py onsetwitness-voice-floor onsetwitness.zip` |
 | Evaluation input drops the question, or numeric scoring falsely passes | [RankLineage judge audit ZIP](https://github.com/aevumworks/ranklineage/archive/8fd57eb7f2c6cef64ea7732bb7437d7616e0f3aa.zip) | `python -S -B verify_trial.py ranklineage-judge ranklineage.zip` |
 | A failed SDK batch helper keeps admitting queued requests | [HandoffCut upload ZIP](https://github.com/aevumworks/handoffcut/archive/f317816f9cc6344c781c1d8093bc3ac06ed54df1.zip) | `python -S -B verify_trial.py handoffcut-upload handoffcut.zip` |
@@ -169,3 +170,12 @@ requires loopback TCP permission; no external service, microphone,
 SDK model or audio device. [Native CI](https://github.com/aevumworks/onsetwitness/actions/runs/52275142165)
 passed on Linux and Windows. The separate Chromium playback test is
 not part of this dependency-free twelve-plus-one catalog.
+
+
+The GGUF trial uses the exact source ZIP above and invokes the supported
+`packreceipt gguf-header-review` command nine times. Two valid local/header-only
+controls pass; overlap, unaligned and out-of-file extents, truncation,
+wrong header pin and two mistaken scope controls are refused. All invented
+input files stay byte-identical. No weights, SDK, optional packages or model
+execution. For public Qwen results and the limits of structural inspection,
+see the separate [actual header calibration](https://github.com/aevumworks/packreceipt/blob/f2a6683b0accfe4eb876e2f587c8e9bf491e1099/examples/GGUF-HEADER-REVIEW.md).

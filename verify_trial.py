@@ -21,7 +21,63 @@ def _judge_result(code, matching, findings, numeric):
         "numeric":numeric}}
 
 
+# This reviewed local program uses the exact pinned PackReceipt fixture
+# generator and public CLI, not a model, remote service, or candidate script.
+GGUF_TRIAL_PROGRAM = r'''
+import hashlib,json,subprocess,sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from examples.public_gguf_header_replay import fixture
+from packreceipt.gguf_header_review import inspect_bytes
+
+with TemporaryDirectory(prefix="gguf-trial-") as td:
+    p=Path(td)
+    baseline=fixture()
+    summary=inspect_bytes(baseline,len(baseline))
+    pin=summary["header_sha256"]
+    good=p/"complete.gguf";good.write_bytes(baseline)
+    header=p/"header.gguf";header.write_bytes(baseline[:summary["header_bytes"]])
+    overlap=p/"overlap.gguf";overlap.write_bytes(fixture(0))
+    unaligned=p/"unaligned.gguf";unaligned.write_bytes(fixture(17))
+    outside=p/"outside.gguf";outside.write_bytes(fixture(64))
+    truncated=p/"truncated.gguf";truncated.write_bytes(baseline[:20])
+    headers=["--declared-file-size",str(len(baseline)),"--require-header-sha256"]
+    cases=[
+        ("complete",[str(good)]),
+        ("overlap",[str(overlap)]),
+        ("unaligned",[str(unaligned)]),
+        ("outside",[str(outside)]),
+        ("truncated",[str(truncated)]),
+        ("exact_header_only",[str(header),*headers,pin]),
+        ("wrong_header_pin",[str(header),*headers,"0"*64]),
+        ("header_as_complete_file",[str(header)]),
+        ("full_file_as_header",[str(good),*headers,pin]),
+    ]
+    before={x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in p.iterdir()}
+    rows=[]
+    for name,args in cases:
+        result=subprocess.run([sys.executable,"-E","-S","-B","-m","packreceipt","gguf-header-review",*args],capture_output=True,timeout=15)
+        data=json.loads(result.stdout) if result.returncode==0 else None
+        rows.append({"case":name,"exit":result.returncode,"payload_bytes":data["declared_tensor_payload_bytes"] if data else None,"scope":data["scope"] if data else None})
+    after={x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in p.iterdir()}
+    print(json.dumps({"verdict_count":len(rows),"input_unchanged":before==after,"cases":rows}))
+'''
+
 CATALOG={
+    "packreceipt-gguf": {
+        "repository":"packreceipt",
+        "commit":"f2a6683b0accfe4eb876e2f587c8e9bf491e1099",
+        "sha256":"b5121a1e0bb4d2800e3e3aa9587e0dc0ade6308f1aafc72384ea1b2154353eff",
+        "args":["-c",GGUF_TRIAL_PROGRAM],
+        "expect":{"verdict_count":9,"input_unchanged":True,
+                  "cases":[{"case":name,"exit":code,"payload_bytes":32 if code==0 else None,"scope":scope}
+                     for name,code,scope in (
+                       ("complete",0,"local_file_declared_extent"),("overlap",2,None),
+                       ("unaligned",2,None),("outside",2,None),("truncated",2,None),
+                       ("exact_header_only",0,"header_only_declared_extent"),
+                       ("wrong_header_pin",2,None),("header_as_complete_file",2,None),
+                       ("full_file_as_header",2,None))]},
+    },
     "onsetwitness-voice-floor": {
         "repository":"onsetwitness",
         "commit":"c04455fd7c01da30e8493fc88923da3799ba0949",
@@ -174,6 +230,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "packreceipt-gguf":"GGUF model headers hide mixed quantization or overlapping tensor extents",
     "onsetwitness-voice-floor":"Late audio or terminal events after a speaker interruption",
     "ranklineage-judge":"Wrong answers pass, or a judge request loses its question",
     "handoffcut-upload":"Failed SDK batch still admits queued uploads",

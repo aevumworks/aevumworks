@@ -35,7 +35,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload"})
+        self.assertEqual(set(verify_trial.CATALOG),{"packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -58,6 +58,13 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(json.loads(desc.stdout),info)
         ambiguous=subprocess.run([sys.executable,"-S","-B",str(p),"--list","handoffcut","x.zip"],capture_output=True,text=True)
         self.assertEqual(ambiguous.returncode,2)
+
+    def test_gguf_trial_pins_nine_real_cli_verdicts(self):
+        item=verify_trial.CATALOG["packreceipt-gguf"]["expect"]
+        self.assertEqual(len(item["cases"]),9)
+        self.assertEqual([r["exit"] for r in item["cases"]],[0,2,2,2,2,0,2,2,2])
+        self.assertTrue(item["input_unchanged"])
+        self.assertEqual(item["cases"][5]["scope"],"header_only_declared_extent")
 
     def test_voice_floor_pins_full_event_roster(self):
         item=verify_trial.CATALOG["onsetwitness-voice-floor"]["expect"]
