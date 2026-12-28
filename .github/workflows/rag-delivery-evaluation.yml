@@ -1,0 +1,38 @@
+name: Pinned RAG delivery and evaluation consumer
+on:
+  push:
+    paths:
+      - ".github/workflows/rag-delivery-evaluation.yml"
+      - "examples/rag-delivery-evaluation/**"
+  pull_request:
+    paths:
+      - ".github/workflows/rag-delivery-evaluation.yml"
+      - "examples/rag-delivery-evaluation/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retrieval:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - name: Download exact development source archives
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/packreceipt/zip/3e4bb895fa398fef4cada09dff285245fc71b5c8 -o packreceipt.zip
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/ranklineage/zip/ad3124309c5ba9a91d02f6d77fed454c825e3c42 -o ranklineage.zip
+      - name: Verify actual independent CLI admission sequence
+        shell: bash
+        run: |
+          python -S -B examples/rag-delivery-evaluation/check.py packreceipt.zip ranklineage.zip > actual.json
+          python -S -B -c "import json; a=json.load(open('actual.json',encoding='utf-8')); b=json.load(open('examples/rag-delivery-evaluation/observed.json',encoding='utf-8')); raise SystemExit(0 if a==b else 1)"

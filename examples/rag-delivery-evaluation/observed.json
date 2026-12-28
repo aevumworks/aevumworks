@@ -1,0 +1,127 @@
+{
+  "cases": [
+    {
+      "admitted": true,
+      "case": "complete",
+      "chunk_slot_document_recall": "1/3",
+      "optimized": false,
+      "provenance_exit": 0,
+      "score_exit": 0,
+      "score_published": true,
+      "unique_document_recall": "1"
+    },
+    {
+      "admitted": false,
+      "case": "short",
+      "chunk_slot_document_recall": "1/3",
+      "optimized": false,
+      "provenance_exit": 0,
+      "score_exit": 1,
+      "score_published": true,
+      "unique_document_recall": null
+    },
+    {
+      "admitted": false,
+      "case": "wrong_owner",
+      "chunk_slot_document_recall": null,
+      "optimized": false,
+      "provenance_exit": 1,
+      "score_exit": null,
+      "score_published": false,
+      "unique_document_recall": null
+    },
+    {
+      "admitted": false,
+      "case": "offset_shift",
+      "chunk_slot_document_recall": null,
+      "optimized": false,
+      "provenance_exit": 1,
+      "score_exit": null,
+      "score_published": false,
+      "unique_document_recall": null
+    },
+    {
+      "admitted": false,
+      "case": "unknown_chunk",
+      "chunk_slot_document_recall": null,
+      "optimized": false,
+      "provenance_exit": 0,
+      "score_exit": 2,
+      "score_published": false,
+      "unique_document_recall": null
+    },
+    {
+      "admitted": false,
+      "case": "low_document_coverage",
+      "chunk_slot_document_recall": "2/3",
+      "optimized": false,
+      "provenance_exit": 0,
+      "score_exit": 0,
+      "score_published": true,
+      "unique_document_recall": "2/3"
+    },
+    {
+      "admitted": true,
+      "case": "complete",
+      "chunk_slot_document_recall": "1/3",
+      "optimized": true,
+      "provenance_exit": 0,
+      "score_exit": 0,
+      "score_published": true,
+      "unique_document_recall": "1"
+    },
+    {
+      "admitted": false,
+      "case": "short",
+      "chunk_slot_document_recall": "1/3",
+      "optimized": true,
+      "provenance_exit": 0,
+      "score_exit": 1,
+      "score_published": true,
+      "unique_document_recall": null
+    },
+    {
+      "admitted": false,
+      "case": "wrong_owner",
+      "chunk_slot_document_recall": null,
+      "optimized": true,
+      "provenance_exit": 1,
+      "score_exit": null,
+      "score_published": false,
+      "unique_document_recall": null
+    },
+    {
+      "admitted": false,
+      "case": "offset_shift",
+      "chunk_slot_document_recall": null,
+      "optimized": true,
+      "provenance_exit": 1,
+      "score_exit": null,
+      "score_published": false,
+      "unique_document_recall": null
+    },
+    {
+      "admitted": false,
+      "case": "unknown_chunk",
+      "chunk_slot_document_recall": null,
+      "optimized": true,
+      "provenance_exit": 0,
+      "score_exit": 2,
+      "score_published": false,
+      "unique_document_recall": null
+    },
+    {
+      "admitted": false,
+      "case": "low_document_coverage",
+      "chunk_slot_document_recall": "2/3",
+      "optimized": true,
+      "provenance_exit": 0,
+      "score_exit": 0,
+      "score_published": true,
+      "unique_document_recall": "2/3"
+    }
+  ],
+  "policy": "three distinct documents, exact recall >=1",
+  "rank_invocations": 8,
+  "source_unchanged": true
+}
