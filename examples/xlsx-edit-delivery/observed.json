@@ -1,0 +1,124 @@
+{
+  "modes": [
+    {
+      "optimized": false,
+      "passed": [
+        "good"
+      ],
+      "statuses": {
+        "combined": [
+          "present",
+          "different",
+          "different",
+          "different"
+        ],
+        "edit_policy_loss": [
+          "present",
+          "match",
+          "different",
+          "match"
+        ],
+        "good": [
+          "present",
+          "match",
+          "match",
+          "match"
+        ],
+        "missing": [
+          "missing",
+          "not_run",
+          "not_run",
+          "not_run"
+        ],
+        "print_change": [
+          "present",
+          "match",
+          "match",
+          "different"
+        ],
+        "stale_cache": [
+          "present",
+          "different",
+          "match",
+          "match"
+        ],
+        "stale_input": [
+          "present",
+          "different",
+          "match",
+          "match"
+        ],
+        "unreadable": [
+          "present",
+          "unavailable",
+          "unavailable",
+          "unavailable"
+        ]
+      }
+    },
+    {
+      "optimized": true,
+      "passed": [
+        "good"
+      ],
+      "statuses": {
+        "combined": [
+          "present",
+          "different",
+          "different",
+          "different"
+        ],
+        "edit_policy_loss": [
+          "present",
+          "match",
+          "different",
+          "match"
+        ],
+        "good": [
+          "present",
+          "match",
+          "match",
+          "match"
+        ],
+        "missing": [
+          "missing",
+          "not_run",
+          "not_run",
+          "not_run"
+        ],
+        "print_change": [
+          "present",
+          "match",
+          "match",
+          "different"
+        ],
+        "stale_cache": [
+          "present",
+          "different",
+          "match",
+          "match"
+        ],
+        "stale_input": [
+          "present",
+          "different",
+          "match",
+          "match"
+        ],
+        "unreadable": [
+          "present",
+          "unavailable",
+          "unavailable",
+          "unavailable"
+        ]
+      }
+    }
+  ],
+  "native_dependencies": {
+    "XlsxWriter": "3.3.5",
+    "openpyxl": "3.1.5",
+    "pandas": "2.2.3"
+  },
+  "producer_executed_by_receipt": false,
+  "source_commit": "2716506b93f9f1154aaf5c5b5bf697b4a90afd12",
+  "source_unchanged": true
+}
