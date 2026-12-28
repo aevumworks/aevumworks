@@ -15,6 +15,19 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, BadZipFile
 
 CATALOG={
+    "digitwitness-group": {
+        "repository":"digitwitness",
+        "commit":"43b699887b62d4ce5288867e1ab57a6a77b223a5",
+        "sha256":"8e7293a6fffc14fce0c0721ba3d5493b386c1519148f79b6c28cf74b82f1d5b9",
+        "args":["try_group_delivery.py"],
+        "expect":{"checks":11,"source_rows":7,"inputs_unchanged":True,
+                  "cases":[{"case":name,"exit":code} for name,code in (
+                    ("exact_export",0),("exact_summary",0),("overflow_and_null",1),
+                    ("wrong_members_producer",0),("wrong_members_aggregate_passes",0),
+                    ("wrong_members_detected",1),("exact_members_reordered",0),
+                    ("missing_member",1),("duplicate_member_unavailable",2),
+                    ("wrong_source_pin",2),("existing_output_refused",2))]},
+    },
     "handoffcut":{
         "commit":"3c8ac80ce95403bf8f2fd301bfca64eb93d85015",
         "sha256":"32a606c760aa9d8036dc3b1b55ea330e70aa39e554689a87f1c3a39af8e00212",
