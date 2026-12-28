@@ -1,0 +1,38 @@
+name: Pinned SQLite restore consumer
+on:
+  push:
+    paths:
+      - ".github/workflows/sqlite-restore-delivery.yml"
+      - "examples/sqlite-restore-delivery/**"
+  pull_request:
+    paths:
+      - ".github/workflows/sqlite-restore-delivery.yml"
+      - "examples/sqlite-restore-delivery/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - name: Download pinned source archives
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/packreceipt/zip/de2a2aa8a3dd3492978b0c7b6edadb6c72bbfb17 -o packreceipt.zip
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/digitwitness/zip/80611d25cad3ee633c09933dd56b6601ae19f7e7 -o digitwitness.zip
+      - name: Independently validate eight native cases in both Python modes
+        shell: bash
+        run: |
+          python -S -B examples/sqlite-restore-delivery/check.py packreceipt.zip digitwitness.zip > actual.json
+          python -S -B -c "import json; a=json.load(open('actual.json',encoding='utf-8')); b=json.load(open('examples/sqlite-restore-delivery/observed.json',encoding='utf-8')); raise SystemExit(0 if a==b else 1)"

@@ -1,0 +1,181 @@
+{
+  "checks": [
+    {
+      "case": "native_backup",
+      "changed_rows": 0,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": false,
+      "scalar_exit": 0,
+      "schema_exit": 0
+    },
+    {
+      "case": "truncated_text",
+      "changed_rows": 1,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": false,
+      "scalar_exit": 1,
+      "schema_exit": 0
+    },
+    {
+      "case": "missing_fk",
+      "changed_rows": 0,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": false,
+      "scalar_exit": 0,
+      "schema_exit": 1
+    },
+    {
+      "case": "both_changes",
+      "changed_rows": 1,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": false,
+      "scalar_exit": 1,
+      "schema_exit": 1
+    },
+    {
+      "case": "orphan",
+      "changed_rows": 0,
+      "extra_rows": 0,
+      "foreign_key_violations": 1,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": false,
+      "scalar_exit": 0,
+      "schema_exit": 1
+    },
+    {
+      "case": "delete_action",
+      "changed_rows": 0,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": false,
+      "scalar_exit": 0,
+      "schema_exit": 1
+    },
+    {
+      "case": "changed_key",
+      "changed_rows": 0,
+      "extra_rows": 1,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 1,
+      "optimized": false,
+      "scalar_exit": 1,
+      "schema_exit": 0
+    },
+    {
+      "case": "changed_numeric_type",
+      "changed_rows": 1,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": false,
+      "scalar_exit": 1,
+      "schema_exit": 0
+    },
+    {
+      "case": "native_backup",
+      "changed_rows": 0,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": true,
+      "scalar_exit": 0,
+      "schema_exit": 0
+    },
+    {
+      "case": "truncated_text",
+      "changed_rows": 1,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": true,
+      "scalar_exit": 1,
+      "schema_exit": 0
+    },
+    {
+      "case": "missing_fk",
+      "changed_rows": 0,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": true,
+      "scalar_exit": 0,
+      "schema_exit": 1
+    },
+    {
+      "case": "both_changes",
+      "changed_rows": 1,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": true,
+      "scalar_exit": 1,
+      "schema_exit": 1
+    },
+    {
+      "case": "orphan",
+      "changed_rows": 0,
+      "extra_rows": 0,
+      "foreign_key_violations": 1,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": true,
+      "scalar_exit": 0,
+      "schema_exit": 1
+    },
+    {
+      "case": "delete_action",
+      "changed_rows": 0,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": true,
+      "scalar_exit": 0,
+      "schema_exit": 1
+    },
+    {
+      "case": "changed_key",
+      "changed_rows": 0,
+      "extra_rows": 1,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 1,
+      "optimized": true,
+      "scalar_exit": 1,
+      "schema_exit": 0
+    },
+    {
+      "case": "changed_numeric_type",
+      "changed_rows": 1,
+      "extra_rows": 0,
+      "foreign_key_violations": 0,
+      "integrity": true,
+      "missing_rows": 0,
+      "optimized": true,
+      "scalar_exit": 1,
+      "schema_exit": 0
+    }
+  ],
+  "source_unchanged": true
+}
