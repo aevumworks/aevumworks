@@ -64,6 +64,21 @@ with TemporaryDirectory(prefix="gguf-trial-") as td:
 '''
 
 CATALOG={
+    "handoffcut-turn-prefix":{
+        "repository":"handoffcut",
+        "commit":"5d904c0f5bdc4a05b97653cf1c425c42a842fc9e",
+        "sha256":"af676b6a22b6fec86f718fb8762710341a43093198186bc0aedf25dcaddfe45a",
+        "args":["examples/try-turn-prefix.py"],
+        "expect":{"trial_ok":True,"verdict_count":10,"fictional_observations":True,
+                  "live_requests":0,"dispatch_authorized":False,"input_unchanged":True,
+                  "cases":[{"case":name,"exit":code,"first_matches":a,"continuation_matches":b}
+                           for name,code,a,b in (
+                    ("exact",0,True,True),("object_key_order",0,True,True),
+                    ("merged_turns",1,True,False),("reordered_turns",1,True,False),
+                    ("wrong_tool_arg_type",1,True,False),("wrong_tool_result",1,True,False),
+                    ("missing_tool_result",1,True,False),("wrong_initial",1,False,True),
+                    ("wrong_pin",2,None,None),("duplicate_json_member",2,None,None))]},
+    },
     "cuetax-read-budget":{
         "repository":"cuetax",
         "commit":"ea9f2e56f351890b2c4e6503a6a3602e0e1272aa",
@@ -245,6 +260,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "handoffcut-turn-prefix":"An automatic tool continuation changes earlier conversation turns",
     "cuetax-read-budget":"An agent reads a byte at a time or repeats a finite file range",
     "packreceipt-gguf":"GGUF model headers hide mixed quantization or overlapping tensor extents",
     "onsetwitness-voice-floor":"Late audio or terminal events after a speaker interruption",

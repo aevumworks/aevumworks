@@ -69,6 +69,7 @@ The projects are development source, not new released packages.
 | GGUF overlapping, unaligned or out-of-file tensor ranges | [PackReceipt GGUF ZIP](https://github.com/aevumworks/packreceipt/archive/f2a6683b0accfe4eb876e2f587c8e9bf491e1099.zip) | `python -S -B verify_trial.py packreceipt-gguf packreceipt.zip` |
 | Old audio or terminal envelopes survive a speaker interruption | [OnsetWitness receiver trial ZIP](https://github.com/aevumworks/onsetwitness/archive/c04455fd7c01da30e8493fc88923da3799ba0949.zip) | `python -S -B verify_trial.py onsetwitness-voice-floor onsetwitness.zip` |
 | Evaluation input drops the question, or numeric scoring falsely passes | [RankLineage judge audit ZIP](https://github.com/aevumworks/ranklineage/archive/8fd57eb7f2c6cef64ea7732bb7437d7616e0f3aa.zip) | `python -S -B verify_trial.py ranklineage-judge ranklineage.zip` |
+| Earlier conversation turns reorder or merge after a tool call | [HandoffCut turn-prefix ZIP](https://github.com/aevumworks/handoffcut/archive/5d904c0f5bdc4a05b97653cf1c425c42a842fc9e.zip) | `python -S -B verify_trial.py handoffcut-turn-prefix handoffcut.zip` |
 | A failed SDK batch helper keeps admitting queued requests | [HandoffCut upload ZIP](https://github.com/aevumworks/handoffcut/archive/f317816f9cc6344c781c1d8093bc3ac06ed54df1.zip) | `python -S -B verify_trial.py handoffcut-upload handoffcut.zip` |
 | An installed approved wheel is shadowed by an earlier module | [PackReceipt import ZIP](https://github.com/aevumworks/packreceipt/archive/3edd29bc4ecb3f071213a4addda02d4b6e9e29ba.zip) | `python -S -B verify_trial.py packreceipt-import packreceipt.zip` |
 | Multi-choice voice output loses identity, audio or terminal reason | [HandoffCut audio ZIP](https://github.com/aevumworks/handoffcut/archive/95a2f04b2319064fdaf8b0fc5acf5f27b8d48b1b.zip) | `python -S -B verify_trial.py handoffcut-audio handoffcut.zip` |
@@ -180,3 +181,5 @@ wrong header pin and two mistaken scope controls are refused. All invented
 input files stay byte-identical. No weights, SDK, optional packages or model
 execution. For public Qwen results and the limits of structural inspection,
 see the separate [actual header calibration](https://github.com/aevumworks/packreceipt/blob/f2a6683b0accfe4eb876e2f587c8e9bf491e1099/examples/GGUF-HEADER-REVIEW.md).
+
+The turn-prefix entry was independently replayed from the exact source ZIP on December 29, 2026 (Beijing). Ten CLI verdicts matched the separately specified expected first-request and continuation statuses; no provider SDK, network, or tool dispatch.

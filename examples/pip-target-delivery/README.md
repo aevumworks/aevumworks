@@ -13,7 +13,7 @@ the entire PackReceipt source archive is independently SHA-256 pinned.
 Only the local pip installer is run; no installed Google code is
 imported, no live SDK call, credentials or paid API.
 
-Local independent results (Linux):
+Local independent results and [hosted Linux + Windows run](https://github.com/aevumworks/aevumworks/actions/runs/52338865756):
 
 | Stage | pip exit | Complete wheelhouse | Metadata roster | Target receipt |
 | --- | ---: | --- | --- | --- |
@@ -44,4 +44,4 @@ selecting it. No independent third-party adoption is claimed.
 The checked-in approval JSON uses a Git LF checkout rule. The first hosted
 Windows run refused the approval pin before installation. Local
 checkout simulation with CRLF reproduces the difference; the LF rule
-keeps the exact approved bytes rather than normalizing mismatches.
+keeps the exact approved bytes rather than normalizing mismatches. Both hosted platforms subsequently passed all three cases.
