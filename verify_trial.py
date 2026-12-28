@@ -15,6 +15,18 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, BadZipFile
 
 CATALOG={
+    "packreceipt-import": {
+        "repository":"packreceipt",
+        "commit":"3edd29bc4ecb3f071213a4addda02d4b6e9e29ba",
+        "sha256":"88e704f8fa2665a09f499ac23312582e68e2ce7c67d55c49f61294dfb9825a0d",
+        "args":["-m","examples.try_import_origin"],
+        "expect":{"trial_ok":True,"verdict_count":9,"installed_packages":0,"executed_payloads":0,
+                  "cases":[{"case":name,"exit":code,"matched":matched} for name,code,matched in
+                    (("wrong_wheel_pin",2,None),("approved_wheel",0,None),("refuse_overwrite",2,None),
+                     ("approved_binding",0,True),("identical_byte_shadow",1,False),
+                     ("different_byte_shadow",1,False),("namespace_only_before_package",0,True),
+                     ("wrong_contract_pin",2,None),("missing_binding",1,False))]},
+    },
     "handoffcut-audio": {
         "repository":"handoffcut",
         "commit":"95a2f04b2319064fdaf8b0fc5acf5f27b8d48b1b",
