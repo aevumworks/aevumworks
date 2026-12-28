@@ -1,0 +1,1 @@
+{"algorithm":"sha256","created_at":"2026-12-28T15:21:00+00:00","files":[{"path":"prefix.json","sha256":"a07ecf6cecf6aef4191ff7d04d04615430ddcd9b6e36183c0b7dd2d03db206c9","size":96}],"label":"fictional branch prefix","schema":"packreceipt.manifest.v1","tool_version":"0.1.1.dev0"}

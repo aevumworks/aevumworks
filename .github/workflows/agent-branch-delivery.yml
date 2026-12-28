@@ -1,0 +1,80 @@
+name: Agent branch delivery consumer
+on:
+  push:
+    paths:
+      - ".github/workflows/agent-branch-delivery.yml"
+      - "examples/agent-branch-delivery/**"
+  pull_request:
+    paths:
+      - ".github/workflows/agent-branch-delivery.yml"
+      - "examples/agent-branch-delivery/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lineage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: aevumworks/handoffcut
+          ref: f67bc4b1d6771926f409c24264f86f111928e084
+          path: _handoffcut
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install openai-agents==0.30.0 openai==3.76.1
+      - name: Produce fictional native branches and independent observations
+        run: python -B examples/agent-branch-delivery/prepare.py
+      - id: batch-exact
+        uses: aevumworks/batchreceipt@9d4e40588a89e84be26860b34285e22100ce66a9
+        with:
+          contract: examples/agent-branch-delivery/batch-contract.json
+          contract-sha256: 7b60968488b3b83580d9d5e00e50d3d70a9499a0dcc4ecb6dcbfd49651c009d3
+          stage: branch-demo/exact
+          report: branch-demo/reports/exact-batch.json
+      - id: batch-wrong
+        uses: aevumworks/batchreceipt@9d4e40588a89e84be26860b34285e22100ce66a9
+        with:
+          contract: examples/agent-branch-delivery/batch-contract.json
+          contract-sha256: 7b60968488b3b83580d9d5e00e50d3d70a9499a0dcc4ecb6dcbfd49651c009d3
+          stage: branch-demo/wrong-parent
+          report: branch-demo/reports/wrong-batch.json
+      - id: pack-exact
+        uses: aevumworks/packreceipt@95c8897171a5acb6fd7b579123445d597aa9a280
+        with:
+          manifest: examples/agent-branch-delivery/approved-manifest.json
+          manifest-sha256: 9aa24a406d0f0e415a8609bce5fcc7ea415c584c7933e017fd9ec499204a6e31
+          folder: branch-demo/exact
+          html: branch-demo/reports/exact.html
+          json: branch-demo/reports/exact-pack.json
+      - id: pack-wrong
+        uses: aevumworks/packreceipt@95c8897171a5acb6fd7b579123445d597aa9a280
+        with:
+          manifest: examples/agent-branch-delivery/approved-manifest.json
+          manifest-sha256: 9aa24a406d0f0e415a8609bce5fcc7ea415c584c7933e017fd9ec499204a6e31
+          folder: branch-demo/wrong-parent
+          html: branch-demo/reports/wrong.html
+          json: branch-demo/reports/wrong-pack.json
+      - name: Actual HandoffCut independent lineage gate
+        id: lineage
+        shell: bash
+        run: |
+          python -I -S -B -c "import sys;sys.path.insert(0,'_handoffcut');from session_branch_receipt import main;sys.exit(main())" examples/agent-branch-delivery/branch-contract.json branch-demo/observations/exact.json --require-contract-sha256 0e641ccff725bc970d35a53ea9b589809a18e4abd45440a631760d248193eb4d > branch-demo/reports/exact-lineage.json
+          set +e
+          python -I -S -B -c "import sys;sys.path.insert(0,'_handoffcut');from session_branch_receipt import main;sys.exit(main())" examples/agent-branch-delivery/branch-contract.json branch-demo/observations/wrong-parent.json --require-contract-sha256 0e641ccff725bc970d35a53ea9b589809a18e4abd45440a631760d248193eb4d > branch-demo/reports/wrong-parent-lineage.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+      - name: Require different lineage verdicts with identical artifact bytes
+        env:
+          BATCH_EXACT: ${{ steps.batch-exact.outputs.exit-code }}
+          BATCH_WRONG: ${{ steps.batch-wrong.outputs.exit-code }}
+          PACK_EXACT: ${{ steps.pack-exact.outputs.exit-code }}
+          PACK_WRONG: ${{ steps.pack-wrong.outputs.exit-code }}
+        run: python -B examples/agent-branch-delivery/check.py
