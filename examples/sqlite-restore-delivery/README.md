@@ -1,17 +1,18 @@
-# SQLite restore delivery: schema and values are separate gates
+# SQLite restore delivery: schema, values and allocator history are separate gates
 
-A successful database integrity check is not enough. These two independent
+A successful database integrity check is not enough. These independent
 local tools answer different questions: **PackReceipt** checks the approved
 foreign-key inventory and actual reference violations, while **DigitWitness**
-checks exact selected scalar values by integer key and SQLite storage class.
-Neither is a substitute for the other.
+checks exact selected scalar values by integer key and SQLite storage class,
+and independently checks the selected AUTOINCREMENT allocator history.
+None is a substitute for the others.
 
 ## Reproduce with no dependencies
 
 Download the fixed development sources (not releases):
 
 - [PackReceipt ZIP](https://codeload.github.com/aevumworks/packreceipt/zip/de2a2aa8a3dd3492978b0c7b6edadb6c72bbfb17), SHA-256 `101ae313ae9b7b8698a78aae1ff2310e721d7bdfd71080e96261f0d31f2776b3`.
-- [DigitWitness ZIP](https://codeload.github.com/aevumworks/digitwitness/zip/80611d25cad3ee633c09933dd56b6601ae19f7e7), SHA-256 `d09c964c3188c39f7b32863494e9ab17872a6864ab93437ac3eefd4eaecc47f5`.
+- [DigitWitness ZIP](https://codeload.github.com/aevumworks/digitwitness/zip/419ff7d0f2f82e96c8362abb75b542ebb1335be5), SHA-256 `4ef48146b79c324305bdc7f8d428ee5ee35edcf4ee09bcb3c20645e480a83783`.
 
 With Python 3.12 (SQLite 3.37+), from this repository:
 
@@ -20,21 +21,27 @@ python -S -B examples/sqlite-restore-delivery/check.py packreceipt.zip digitwitn
 ```
 
 The independent consumer verifies archive bytes, creates fictional native
-databases, and runs the actual two CLIs in both ordinary and optimized
-Python (32 invocations). It compares a fixed expected matrix, not either
+databases, and runs the actual three CLIs in both ordinary and optimized
+Python (54 invocations). It compares a fixed expected matrix, not either
 source's own reports. Each candidate has equal row counts and passes
 SQLite integrity checking.
 
-| Candidate | Foreign-key gate | Scalar gate |
-| --- | ---: | ---: |
-| Native file backup | pass | pass |
-| Truncated NUL-containing text | pass | reject |
-| Missing FK declaration | reject | pass |
-| Both changes | reject | reject |
-| Orphan | reject | pass |
-| Delete action changed | reject | pass |
-| Row key changed | pass | reject |
-| REAL 1.0 changed to INTEGER 1 | pass | reject |
+| Candidate | Foreign-key gate | Scalar gate | Allocator gate |
+| --- | ---: | ---: | ---: |
+| Native file backup | pass | pass | pass |
+| Truncated NUL-containing text | pass | reject | pass |
+| Missing FK declaration | reject | pass | pass |
+| Both changes | reject | reject | pass |
+| Orphan | reject | pass | pass |
+| Delete action changed | reject | pass | pass |
+| Row key changed | pass | reject | pass |
+| REAL 1.0 changed to INTEGER 1 | pass | reject | pass |
+| Allocator history lost (same live rows) | pass | pass | reject |
+
+The allocator fixture independently verifies the next native ID by
+allocating only on a fresh in-memory backup. Expected ID is 11 for
+all other cases, 3 for the history-loss case, despite unchanged
+current task IDs. No write to any reviewed database.
 
 The corruption cases are explicit fictional mutations; for actual
 `iterdump()` behavior on your SQLite build, run
@@ -49,9 +56,9 @@ the original files. Python flags are not a security sandbox.
 Use the separately approved original data plus a reviewed relation
 contract and quiescent trusted local SQLite snapshots. See the
 [foreign-key receipt instructions](https://github.com/aevumworks/packreceipt/blob/de2a2aa8a3dd3492978b0c7b6edadb6c72bbfb17/examples/SQLITE-FK-REVIEW.md)
-and [exact scalar receipt instructions](https://github.com/aevumworks/digitwitness/blob/80611d25cad3ee633c09933dd56b6601ae19f7e7/README.md#check-sqlite-restoration-of-exact-scalar-values).
+and [exact scalar receipt instructions](https://github.com/aevumworks/digitwitness/blob/419ff7d0f2f82e96c8362abb75b542ebb1335be5/README.md#check-sqlite-restoration-of-exact-scalar-values).
 The combined scope is only a small settled rollback-journal UTF-8
 database, approved ordinary tables, explicit FK declarations, and one
-selected scalar column; no claim of complete schema, row content,
+selected scalar column plus separate AUTOINCREMENT table history; no claim of complete schema, row content,
 transaction, security, or backup certification. A changed unselected
 column may pass the scalar gate.

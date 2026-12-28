@@ -30,8 +30,8 @@ jobs:
         shell: bash
         run: |
           curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/packreceipt/zip/de2a2aa8a3dd3492978b0c7b6edadb6c72bbfb17 -o packreceipt.zip
-          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/digitwitness/zip/80611d25cad3ee633c09933dd56b6601ae19f7e7 -o digitwitness.zip
-      - name: Independently validate eight native cases in both Python modes
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/digitwitness/zip/419ff7d0f2f82e96c8362abb75b542ebb1335be5 -o digitwitness.zip
+      - name: Independently validate nine native cases in both Python modes
         shell: bash
         run: |
           python -S -B examples/sqlite-restore-delivery/check.py packreceipt.zip digitwitness.zip > actual.json

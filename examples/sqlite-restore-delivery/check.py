@@ -14,9 +14,9 @@ from zipfile import ZipFile
 
 PACK = ("packreceipt", "de2a2aa8a3dd3492978b0c7b6edadb6c72bbfb17",
         "101ae313ae9b7b8698a78aae1ff2310e721d7bdfd71080e96261f0d31f2776b3")
-DIGIT = ("digitwitness", "80611d25cad3ee633c09933dd56b6601ae19f7e7",
-         "d09c964c3188c39f7b32863494e9ab17872a6864ab93437ac3eefd4eaecc47f5")
-CONTRACT = b'{"tables":{"parent":[],"child":[{"parent":"parent","columns":[["parent_id","id"]],"on_update":"NO ACTION","on_delete":"CASCADE"}]}}'
+DIGIT = ("digitwitness", "419ff7d0f2f82e96c8362abb75b542ebb1335be5",
+         "4ef48146b79c324305bdc7f8d428ee5ee35edcf4ee09bcb3c20645e480a83783")
+CONTRACT = b'{"tables":{"task_ids":[],"parent":[],"child":[{"parent":"parent","columns":[["parent_id","id"]],"on_update":"NO ACTION","on_delete":"CASCADE"}]}}'
 # Independent truth table, not either archive's stored output.
 EXPECTED = {
     "native_backup": (0, 0, 0, 0, 0, 0),
@@ -27,6 +27,7 @@ EXPECTED = {
     "delete_action": (1, 0, 0, 0, 0, 0),
     "changed_key": (0, 1, 0, 0, 1, 1),
     "changed_numeric_type": (0, 1, 0, 1, 0, 0),
+    "allocator_history_lost": (0, 0, 0, 0, 0, 0),
 }
 
 
@@ -59,13 +60,16 @@ def extract(path, root, pin):
 
 
 def create(path, *, fk="CASCADE", payload="section\0revision", parent_id=1,
-           key=1, number=1.0):
+           key=1, number=1.0, keep_history=True):
     with closing(sqlite3.connect(path)) as db:
         db.execute("CREATE TABLE parent(id INTEGER PRIMARY KEY)")
         clause = "" if fk is None else f", FOREIGN KEY(parent_id) REFERENCES parent(id) ON DELETE {fk}"
         db.execute("CREATE TABLE child(id INTEGER PRIMARY KEY,parent_id INTEGER,value" + clause + ")")
         db.execute("INSERT INTO parent VALUES(1)")
         db.executemany("INSERT INTO child VALUES(?,?,?)", [(key, parent_id, payload), (2, 1, number)])
+        db.execute("CREATE TABLE task_ids(id INTEGER PRIMARY KEY AUTOINCREMENT, label TEXT)")
+        db.executemany("INSERT INTO task_ids(label) VALUES (?)",[(str(i),) for i in range(10 if keep_history else 2)])
+        db.execute("DELETE FROM task_ids WHERE id>2")
         db.commit()
 
 
@@ -96,6 +100,7 @@ def trial(pack_zip, digit_zip):
             "delete_action": {"fk": "RESTRICT"},
             "changed_key": {"key": 3},
             "changed_numeric_type": {"number": 1},
+            "allocator_history_lost": {"keep_history": False},
         }
         back = root / "native_backup.db"
         with closing(sqlite3.connect(src)) as source, closing(sqlite3.connect(back)) as dest:
@@ -114,6 +119,16 @@ def trial(pack_zip, digit_zip):
                                     "--require-contract-sha256", hashlib.sha256(CONTRACT).hexdigest()], pack, optimized)
                 b, values = invoke([str(digit / "sqlite_text_restore_receipt.py"), str(src), str(path),
                                     "--table", "child", "--key", "id", "--column", "value"], digit, optimized)
+                c, allocator = invoke([str(digit / "sqlite_sequence_receipt.py"),str(src),str(path),
+                                       "--table","task_ids","--key","id"],digit,optimized)
+                expected_next=3 if name=="allocator_history_lost" else 11
+                with closing(sqlite3.connect(path)) as settled, closing(sqlite3.connect(":memory:")) as probe:
+                    settled.backup(probe)
+                    next_id=probe.execute("INSERT INTO task_ids(label) VALUES ('next')").lastrowid
+                    require(next_id==expected_next,"native allocator mismatch")
+                require(c==int(name=="allocator_history_lost") and allocator["same_current_key_roster"]
+                        and allocator["same_table_schema"] and allocator["same_allocator_history"]==(c==0),
+                        "allocator gate mismatch")
                 actual = (a, b, schema["foreign_key_violations"], values["changed_rows"],
                           values["missing_rows"], values["extra_rows"])
                 require(actual == want and schema["integrity_ok"] is True
@@ -122,7 +137,7 @@ def trial(pack_zip, digit_zip):
                         and schema["contract_sha256"] == hashlib.sha256(CONTRACT).hexdigest(),
                         f"unexpected acceptance: {name}")
                 result.append({"case": name, "optimized": optimized, "integrity": True,
-                               "schema_exit": a, "scalar_exit": b, "foreign_key_violations": actual[2],
+                               "schema_exit": a, "scalar_exit": b, "allocator_exit": c, "next_allocated_id": next_id, "foreign_key_violations": actual[2],
                                "changed_rows": actual[3], "missing_rows": actual[4], "extra_rows": actual[5]})
         require(all(p.read_bytes() == v for p, v in before.items()), "source bytes changed")
         return {"checks": result, "source_unchanged": True}
