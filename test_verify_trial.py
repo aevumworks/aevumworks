@@ -32,13 +32,22 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import"})
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
             self.assertTrue(entry["args"])
             self.assertTrue(entry["expect"])
 
+
+    def test_judge_trial_pins_all_nine_verdicts(self):
+        cases=verify_trial.CATALOG["ranklineage-judge"]["expect"]
+        self.assertEqual(len(cases),9)
+        self.assertIsNone(cases["lost_question"]["output"]["numeric"])
+        self.assertEqual(cases["wrong_numeric_answer"]["output"]["numeric"]["fail"],1)
+        self.assertEqual(cases["wrong_contract_pin"]["exit"],2)
+        self.assertEqual(verify_trial.CATALOG["handoffcut-upload"]["output"],"text")
+        self.assertIn("3 baseline failures",verify_trial.CATALOG["handoffcut-upload"]["expect"]["stdout"])
 
     def test_presentation_trial_pins_sixteen_verdicts(self):
         item=verify_trial.CATALOG["batchreceipt-pptx"]

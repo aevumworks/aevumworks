@@ -14,7 +14,39 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, BadZipFile
 
+def _judge_result(code, matching, findings, numeric):
+    if code == 2:return {"exit":2,"output":None}
+    return {"exit":code,"output":{"matched":code==0,
+        "request":{"expected_rows":2,"matched":not findings,"matching_rows":matching,"findings":findings},
+        "numeric":numeric}}
+
+
 CATALOG={
+    "ranklineage-judge": {
+        "repository":"ranklineage",
+        "commit":"8fd57eb7f2c6cef64ea7732bb7437d7616e0f3aa",
+        "sha256":"3031d4ee8b52b279b81b828ea379a7562613ed5c5f590ebe66566ba91b49429f",
+        "args":["try_judge_audit.py"],
+        "expect":{
+            "exact":_judge_result(0,2,{},{"rows":2,"pass":2,"fail":0,"unsupported":0}),
+            "wrong_numeric_answer":_judge_result(1,2,{},{"rows":2,"pass":1,"fail":1,"unsupported":0}),
+            "wrong_evidence_annotation":_judge_result(1,2,{},{"rows":2,"pass":1,"fail":1,"unsupported":0}),
+            "unsupported_annotation":_judge_result(1,2,{},{"rows":2,"pass":1,"fail":0,"unsupported":1}),
+            "lost_question":_judge_result(1,1,{"question":1},None),
+            "missing_row":_judge_result(1,1,{"missing":1},None),
+            "duplicate_row":_judge_result(1,2,{"duplicate":1},None),
+            "inconsistent_gold_contract":_judge_result(2,0,{},None),
+            "wrong_contract_pin":_judge_result(2,0,{},None),
+        },
+    },
+    "handoffcut-upload": {
+        "repository":"handoffcut",
+        "commit":"f317816f9cc6344c781c1d8093bc3ac06ed54df1",
+        "sha256":"77ba62317c2da7ab3738a32668aec6f7db7b16f54385ed76c22beb11683a3a25",
+        "args":["examples/upload-lifecycle-checks.py"],
+        "output":"text",
+        "expect":{"stdout":"9 candidate controls, 3 baseline failures, 6 baseline controls, malformed and missing evidence checked\n"},
+    },
     "packreceipt-import": {
         "repository":"packreceipt",
         "commit":"3edd29bc4ecb3f071213a4addda02d4b6e9e29ba",

@@ -60,6 +60,8 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Evaluation input drops the question, or numeric scoring falsely passes | [RankLineage judge audit ZIP](https://github.com/aevumworks/ranklineage/archive/8fd57eb7f2c6cef64ea7732bb7437d7616e0f3aa.zip) | `python -S -B verify_trial.py ranklineage-judge ranklineage.zip` |
+| A failed SDK batch helper keeps admitting queued requests | [HandoffCut upload ZIP](https://github.com/aevumworks/handoffcut/archive/f317816f9cc6344c781c1d8093bc3ac06ed54df1.zip) | `python -S -B verify_trial.py handoffcut-upload handoffcut.zip` |
 | An installed approved wheel is shadowed by an earlier module | [PackReceipt import ZIP](https://github.com/aevumworks/packreceipt/archive/3edd29bc4ecb3f071213a4addda02d4b6e9e29ba.zip) | `python -S -B verify_trial.py packreceipt-import packreceipt.zip` |
 | Multi-choice voice output loses identity, audio or terminal reason | [HandoffCut audio ZIP](https://github.com/aevumworks/handoffcut/archive/95a2f04b2319064fdaf8b0fc5acf5f27b8d48b1b.zip) | `python -S -B verify_trial.py handoffcut-audio handoffcut.zip` |
 | AI token/score sequence loses or adds records | [HandoffCut ZIP](https://github.com/aevumworks/handoffcut/archive/3c8ac80ce95403bf8f2fd301bfca64eb93d85015.zip) | `python -S -B verify_trial.py handoffcut handoffcut.zip` |
@@ -143,3 +145,10 @@ CI replay](https://github.com/aevumworks/handoffcut/actions/runs/52243181271)
 passed; Windows was still running at the time of this catalog check.
 
 The PackReceipt import-origin trial was independently replayed from its exact public source ZIP on December 28, 2026: nine CLI verdicts, no installation or payload execution. It compiles a contract from an independently pinned fictional wheel and catches identical-byte shadowing, changed source, missing binding, wrong pins and overwrite attempts. Separate [native installed public-wheel calibration](https://github.com/aevumworks/packreceipt/blob/1913333ae055e697c4c49f0fa8811878f0ec4b30/examples/IMPORT-ORIGIN-REVIEW.md#compile-the-contract-from-an-independently-pinned-wheel) documents idna and six.
+
+The two additional trials independently replay nine actual judge audit CLI
+verdicts and eighteen stored upload-lifecycle cases, respectively. The
+first refuses to score an incomplete request roster; the second distinguishes
+three baseline failures from six baseline success/cancellation controls and
+nine candidate controls. Neither trial calls a provider or runs a model.
+The separate native studies are linked in each project's README.
