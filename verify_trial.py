@@ -64,6 +64,17 @@ with TemporaryDirectory(prefix="gguf-trial-") as td:
 '''
 
 CATALOG={
+    "handoffcut-first-action":{
+        "repository":"handoffcut",
+        "commit":"e114e0e96857eeccf6a5d83e4e5f574948631acb",
+        "sha256":"d67cda27dba3a73e258b1713d4363c89015f3f4b90f8edd7a2b93323f61481a3",
+        "args":["examples/try-first-action.py"],
+        "expect":{"inputs_unchanged":True,"dispatch_authorized":False,"provider_calls":0,
+                  "cases":[{"case":name,"exit":code,"matches":None if code==2 else code==0} for name,code in (
+                    ("exact",0),("late_correction",1),("duplicate_correction",1),("wrong_argument",1),
+                    ("wrong_type",1),("reformatted_arguments",1),("wrong_request",1),("wrong_call",1),
+                    ("wrong_tool",1),("capture_incomplete",1),("wrong_pin",2),("duplicate_argument_key",2))]},
+    },
     "handoffcut-turn-prefix":{
         "repository":"handoffcut",
         "commit":"5d904c0f5bdc4a05b97653cf1c425c42a842fc9e",
@@ -260,6 +271,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "handoffcut-first-action":"A correction arrives after the first tool, or the action differs from approved raw arguments",
     "handoffcut-turn-prefix":"An automatic tool continuation changes earlier conversation turns",
     "cuetax-read-budget":"An agent reads a byte at a time or repeats a finite file range",
     "packreceipt-gguf":"GGUF model headers hide mixed quantization or overlapping tensor extents",
@@ -290,6 +302,16 @@ def describe(name):
             "runtime":"Python 3.10+; loopback TCP permitted" if name=="onsetwitness-voice-floor" else "Python 3.10+; PackReceipt full trial: SQLite 3.37+" if name=="packreceipt" else "Python 3.10+",
             "automated_download":False,"executes_reviewed_code":True}
 
+
+
+def same_value(observed,expected):
+    """Type-sensitive recursive JSON equality, not Python's bool/int coercion."""
+    if type(observed) is not type(expected):return False
+    if isinstance(expected,dict):
+        return observed.keys()==expected.keys() and all(same_value(observed[k],v) for k,v in expected.items())
+    if isinstance(expected,list):
+        return len(observed)==len(expected) and all(same_value(a,b) for a,b in zip(observed,expected))
+    return observed==expected
 
 
 def trial(name,path):
@@ -328,7 +350,7 @@ def trial(name,path):
         if name=="packreceipt" and result.get("trial_ok") is True and result.get("all_receipts_exercised") is False and result.get("verdict_count")==14 and set(result.get("skipped",{}))=={"sqlite_fk"}:
             return {"trial":name,"commit":item["commit"],"archive_sha256":item["sha256"],
                     "status":"partial","matched":None,"executed_verdicts":14,"skipped":["sqlite_fk"]}
-        matched=all(type(result.get(k)) is type(v) and result.get(k)==v for k,v in item["expect"].items())
+        matched=all(k in result and same_value(result[k],v) for k,v in item["expect"].items())
         return {"trial":name,"commit":item["commit"],"archive_sha256":item["sha256"],
                 "status":"match" if matched else "different","matched":matched,
                 "observed":{k:result.get(k) for k in item["expect"]}}
