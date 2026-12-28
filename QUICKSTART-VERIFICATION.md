@@ -60,6 +60,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Multi-choice voice output loses identity, audio or terminal reason | [HandoffCut audio ZIP](https://github.com/aevumworks/handoffcut/archive/95a2f04b2319064fdaf8b0fc5acf5f27b8d48b1b.zip) | `python -S -B verify_trial.py handoffcut-audio handoffcut.zip` |
 | AI token/score sequence loses or adds records | [HandoffCut ZIP](https://github.com/aevumworks/handoffcut/archive/3c8ac80ce95403bf8f2fd301bfca64eb93d85015.zip) | `python -S -B verify_trial.py handoffcut handoffcut.zip` |
 | Ranking reversals under shared tie priorities | [RankLineage ZIP](https://github.com/aevumworks/ranklineage/archive/2806c338f1f76b54b2c37e4dba1863de4cf9a2e8.zip) | `python -S -B verify_trial.py ranklineage ranklineage.zip` |
 | Missing files, wrong dependency/exports or model geometry | [PackReceipt ZIP](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip) | `python -S -B verify_trial.py packreceipt packreceipt.zip` |
@@ -118,3 +119,24 @@ conversion of original integer identifiers is required.
 All eight exact source ZIPs were freshly downloaded and independently
 replayed on December 28, 2026. Every selected assertion matched; substituting
 the grouped CSV archive for the new NPY archive was refused before execution.
+
+
+The ninth entry exercises the independent audio choice assembler and
+receiver receipt without an SDK. It pins the exact one-line summary:
+66 synthetic histories (both choice orders, 11 base64 split points,
+late versus terminal expiry), 12 negative histories and two actual
+CLI controls. The separate [native Go v4.16.1 replay](https://github.com/aevumworks/handoffcut/blob/28a8e4f286b7c33326acccf83e31286fb83500eb/examples/AUDIO-CHOICE-RECEIPT.md#actual-newer-go-sdk-replay)
+found loss of audio identity, data, transcript, expiry and continuation
+ID in all 66 synthetic selected choices, while the 33 late-expiry
+choices lost their terminal reason. [All three original native/receipt
+CI jobs passed](https://github.com/aevumworks/handoffcut/actions/runs/52242809021).
+The assembler trial is not real audio playback or a live SDK call;
+it tests fictional captured events and fails closed when identity or
+completion evidence is absent. No package installation or API required.
+
+All nine pinned source ZIPs were freshly downloaded and independently
+replayed on December 28, 2026; every selected assertion matched.
+Substituting the earlier HandoffCut logprob ZIP for the audio ZIP was
+refused before execution. The audio assembler's [required Ubuntu
+CI replay](https://github.com/aevumworks/handoffcut/actions/runs/52243181271)
+passed; Windows was still running at the time of this catalog check.

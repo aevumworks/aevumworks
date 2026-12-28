@@ -15,6 +15,14 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, BadZipFile
 
 CATALOG={
+    "handoffcut-audio": {
+        "repository":"handoffcut",
+        "commit":"95a2f04b2319064fdaf8b0fc5acf5f27b8d48b1b",
+        "sha256":"45b6c06e10be9ad6f07b7717e196149ff65368363f476f69ce975c63068f18b3",
+        "args":["examples/audio-choice-assemble-checks.py"],
+        "output":"text",
+        "expect":{"stdout":"66 exact synthetic histories, 12 failure controls and 2 CLI controls passed\n"},
+    },
     "digitwitness-npy": {
         "repository":"digitwitness",
         "commit":"d28b82ff04736040176c8ad82bc6a7099da9a73f",
@@ -129,7 +137,12 @@ def trial(name,path):
                          cwd=root/prefix,capture_output=True,timeout=120)
         if q.returncode!=0 or len(q.stdout)>4*1024*1024:
             raise ValueError("trial execution unavailable")
-        result=json.loads(q.stdout)
+        if item.get("output")=="text":
+            # This reviewed entry prints a single fixed summary line. Normalize
+            # only platform newlines; extra/missing lines are discrepancies.
+            result={"stdout":q.stdout.decode("utf-8").replace("\r\n","\n")}
+        else:
+            result=json.loads(q.stdout)
         if not isinstance(result,dict):raise ValueError("unexpected trial output")
         # Older SQLite remains a distinct explicit incomplete outcome.
         if name=="packreceipt" and result.get("trial_ok") is True and result.get("all_receipts_exercised") is False and result.get("verdict_count")==14 and set(result.get("skipped",{}))=={"sqlite_fk"}:

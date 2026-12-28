@@ -32,7 +32,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy"})
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -73,6 +73,24 @@ class TrialTests(unittest.TestCase):
         self.assertEqual([c["exit"] for c in expected["cases"]],[0,1,1,2,2,2])
         self.assertEqual(expected["cases"][2]["false_positives"],1)
         self.assertEqual(expected["cases"][2]["false_negatives"],1)
+
+    def test_audio_trial_exact_stdout_and_pin(self):
+        item=verify_trial.CATALOG["handoffcut-audio"]
+        self.assertEqual(item["repository"],"handoffcut")
+        self.assertEqual(item["expect"]["stdout"],"66 exact synthetic histories, 12 failure controls and 2 CLI controls passed\n")
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"trial.zip"
+            buffer=io.BytesIO()
+            with ZipFile(buffer,"w") as z:
+                z.writestr("handoffcut-test/demo.py","print('actual fixture')")
+            raw=buffer.getvalue();p.write_bytes(raw)
+            fake={"repository":"handoffcut","commit":"test","sha256":hashlib.sha256(raw).hexdigest(),"args":["demo.py"],"output":"text","expect":{"stdout":"actual fixture\n"}}
+            with patch.dict(verify_trial.CATALOG,{"handoffcut-audio":fake}):
+                self.assertTrue(verify_trial.trial("handoffcut-audio",p)["matched"])
+                fake["expect"]["stdout"]="fixture\n"
+                self.assertFalse(verify_trial.trial("handoffcut-audio",p)["matched"])
+                fake["expect"]["stdout"]="actual fixture\nextra\n"
+                self.assertFalse(verify_trial.trial("handoffcut-audio",p)["matched"])
 
     def test_alias_requires_actual_repository_prefix(self):
         with tempfile.TemporaryDirectory() as d:
