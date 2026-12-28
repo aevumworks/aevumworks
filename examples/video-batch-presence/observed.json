@@ -1,0 +1,40 @@
+{
+  "modes": [
+    {
+      "inventory_failures": [
+        "missing"
+      ],
+      "optimized": false,
+      "passed": [
+        "good"
+      ],
+      "presence_mismatches": [
+        "cover-only",
+        "single-frame",
+        "unexpected-cover"
+      ],
+      "presence_unavailable": [
+        "unreadable"
+      ]
+    },
+    {
+      "inventory_failures": [
+        "missing"
+      ],
+      "optimized": true,
+      "passed": [
+        "good"
+      ],
+      "presence_mismatches": [
+        "cover-only",
+        "single-frame",
+        "unexpected-cover"
+      ],
+      "presence_unavailable": [
+        "unreadable"
+      ]
+    }
+  ],
+  "producer_executed_by_receipt": false,
+  "source_unchanged": true
+}

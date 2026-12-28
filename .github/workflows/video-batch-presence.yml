@@ -1,0 +1,36 @@
+name: Native video batch presence consumer
+on:
+  push:
+    paths:
+      - ".github/workflows/video-batch-presence.yml"
+      - "examples/video-batch-presence/**"
+  pull_request:
+    paths:
+      - ".github/workflows/video-batch-presence.yml"
+      - "examples/video-batch-presence/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  presence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - name: Configure native tools and download independent source pins
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/batchreceipt/zip/ca09f4ab3ce0c64cdfafd496cabd26282e38f126 -o batch.zip
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/cadencewitness/zip/36338c430900cc9426ec1fa86aaaf2f673bba8bb -o cadence.zip
+      - name: Verify read-only six-job classification
+        run: |
+          python -S -B examples/video-batch-presence/check.py batch.zip cadence.zip > actual.json
+          python -S -B -c "import json; a=json.load(open('actual.json')); b=json.load(open('examples/video-batch-presence/observed.json')); assert a==b"
