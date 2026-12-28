@@ -64,6 +64,7 @@ The projects are development source, not new released packages.
 | Ranking reversals under shared tie priorities | [RankLineage ZIP](https://github.com/aevumworks/ranklineage/archive/2806c338f1f76b54b2c37e4dba1863de4cf9a2e8.zip) | `python -S -B verify_trial.py ranklineage ranklineage.zip` |
 | Missing files, wrong dependency/exports or model geometry | [PackReceipt ZIP](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip) | `python -S -B verify_trial.py packreceipt packreceipt.zip` |
 | Independent valid wheels claim the same installed library file | [PackReceipt ownership ZIP](https://github.com/aevumworks/packreceipt/archive/f2be272eeefa2763f1a0e00a81ccf735224fc04e.zip) | `python -S -B verify_trial.py packreceipt-ownership packreceipt.zip` |
+| Compatible wheel tags hide incorrect Linux ELF machine headers | [PackReceipt ELF ZIP](https://github.com/aevumworks/packreceipt/archive/4f0e2cd6b63fc32eacbd8a517a5b4d12f2d5b11e.zip) | `python -S -B verify_trial.py packreceipt-elf packreceipt.zip` |
 | Correct group totals hide wrong row membership | [DigitWitness grouped trial ZIP](https://github.com/aevumworks/digitwitness/archive/43b699887b62d4ce5288867e1ab57a6a77b223a5.zip) | `python -S -B verify_trial.py digitwitness-group digitwitness.zip` |
 | Identical slide XML hides changed presentation navigation or notes | [BatchReceipt PPTX ZIP](https://github.com/aevumworks/batchreceipt/archive/9afefb94858594f49aed073e52ad1adc10b718a9.zip) | `python -S -B verify_trial.py batchreceipt-pptx batchreceipt.zip` |
 
@@ -92,3 +93,12 @@ The additional PackReceipt ownership trial was independently replayed from its e
 The DigitWitness grouped CSV trial independently replays eleven exact CLI verdicts, including equal aggregates masking incorrect group membership, overflow, null sum, missing and duplicate IDs, and refused replacement. Linux and Windows CI also require the no-install trial. All seven input rows are fictional; actual producer evidence must be captured independently.
 
 The BatchReceipt PPTX trial replays 16 explicitly pinned synthetic-declaration CLI verdicts without third-party libraries. It does not contain a full office-renderable deck; separate native python-pptx writer tests are documented in the project and required by its Ubuntu CI.
+
+The PackReceipt ELF trial adds 16 pinned CLI verdicts over eight deliberately non-executable synthetic wheel-shaped packages. All ordinary tag and RECORD checks pass; the explicit ELF machine check accepts two, rejects five and refuses one malformed header. The separate actual MarkupSafe x86/ARM dry-run trial uses pinned public wheels; no package contents are executed.
+
+All seven catalog entries were requalified against freshly downloaded
+exact public ZIPs on December 28, 2026. The ELF trial's required
+[Linux 3.10/3.12 and Windows 3.12 checks](https://github.com/aevumworks/packreceipt/actions/runs/52225494475)
+passed; the broader Ubuntu integration job was still running at the
+time of this check. Substituting the wheel ownership ZIP for the ELF
+ZIP was refused before execution.

@@ -15,6 +15,20 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, BadZipFile
 
 CATALOG={
+    "packreceipt-elf": {
+        "repository":"packreceipt",
+        "commit":"4f0e2cd6b63fc32eacbd8a517a5b4d12f2d5b11e",
+        "sha256":"5de9d15f2e3ec5b06a14dc2a67ccc5054a6967c3ee7a7eead084b45c6b1050e4",
+        "args":["-m","examples.try_elf_machine"],
+        "expect":{"trial_ok":True,"verdict_count":16,"installed_or_executed_packages":0,
+                  "cases":[{"case":name,"prior_self_check_exit":0,"elf_review_exit":code,"issues":issues}
+                    for name,code,issues in (
+                      ("x86_match",0,[]),("arm_match",0,[]),("arm_relabelled_x86",1,["wrong_machine"]),
+                      ("wrong_declared_target",1,["platform_not_requested_machine"]),
+                      ("mixed_hidden_elf",1,["wrong_machine"]),
+                      ("nonelf_shared_object",1,["shared_object_not_elf","no_elf_members"]),
+                      ("no_elf",1,["no_elf_members"]),("truncated_header",2,None))]},
+    },
     "batchreceipt-pptx":{
         "repository":"batchreceipt",
         "commit":"9afefb94858594f49aed073e52ad1adc10b718a9",

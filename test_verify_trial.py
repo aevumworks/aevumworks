@@ -32,7 +32,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx"})
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -55,6 +55,14 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(len(cases),11)
         self.assertEqual(dict((c["case"],c["exit"]) for c in cases)["wrong_members_detected"],1)
         self.assertEqual(dict((c["case"],c["exit"]) for c in cases)["wrong_members_aggregate_passes"],0)
+
+    def test_elf_trial_pins_all_sixteen_verdicts(self):
+        item=verify_trial.CATALOG["packreceipt-elf"]
+        self.assertEqual(item["repository"],"packreceipt")
+        cases=item["expect"]["cases"]
+        self.assertEqual(len(cases)*2,item["expect"]["verdict_count"])
+        self.assertTrue(all(c["prior_self_check_exit"]==0 for c in cases))
+        self.assertEqual([c["elf_review_exit"] for c in cases],[0,0,1,1,1,1,1,2])
 
     def test_alias_requires_actual_repository_prefix(self):
         with tempfile.TemporaryDirectory() as d:
