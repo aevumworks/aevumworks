@@ -48,6 +48,11 @@ declared expectations; this is not a claim of drawing or semantic accuracy.
 
 ## Verified ZIP entry points · 固定源码一键复验
 
+Run `python -S -B verify_trial.py --list` to see the available problems, or
+`python -S -B verify_trial.py --describe onsetwitness-voice-floor` for the exact
+archive URL, SHA-256, runtime and command. Neither discovery action downloads
+or executes a trial.
+
 Pick one problem, download its pinned development source ZIP and
 [verify_trial.py](verify_trial.py), then run the following in a local
 terminal (Python 3.10+). No installation, account, SDK or automatic
@@ -60,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Old audio or terminal envelopes survive a speaker interruption | [OnsetWitness receiver trial ZIP](https://github.com/aevumworks/onsetwitness/archive/c04455fd7c01da30e8493fc88923da3799ba0949.zip) | `python -S -B verify_trial.py onsetwitness-voice-floor onsetwitness.zip` |
 | Evaluation input drops the question, or numeric scoring falsely passes | [RankLineage judge audit ZIP](https://github.com/aevumworks/ranklineage/archive/8fd57eb7f2c6cef64ea7732bb7437d7616e0f3aa.zip) | `python -S -B verify_trial.py ranklineage-judge ranklineage.zip` |
 | A failed SDK batch helper keeps admitting queued requests | [HandoffCut upload ZIP](https://github.com/aevumworks/handoffcut/archive/f317816f9cc6344c781c1d8093bc3ac06ed54df1.zip) | `python -S -B verify_trial.py handoffcut-upload handoffcut.zip` |
 | An installed approved wheel is shadowed by an earlier module | [PackReceipt import ZIP](https://github.com/aevumworks/packreceipt/archive/3edd29bc4ecb3f071213a4addda02d4b6e9e29ba.zip) | `python -S -B verify_trial.py packreceipt-import packreceipt.zip` |
@@ -152,3 +158,14 @@ first refuses to score an incomplete request roster; the second distinguishes
 three baseline failures from six baseline success/cancellation controls and
 nine candidate controls. Neither trial calls a provider or runs a model.
 The separate native studies are linked in each project's README.
+
+
+The OnsetWitness receiver trial runs two actual local TCP connections in
+the downloaded source, with thirteen synthetic envelopes. Five meet
+the declared receiver policy (four PCM chunks and one terminal), eight
+are rejected. Both old/new sample-byte digests and the exact ordered
+verdict roster are independently checked by the profile verifier. This
+requires loopback TCP permission; no external service, microphone,
+SDK model or audio device. [Native CI](https://github.com/aevumworks/onsetwitness/actions/runs/52275142165)
+passed on Linux and Windows. The separate Chromium playback test is
+not part of this dependency-free twelve-plus-one catalog.

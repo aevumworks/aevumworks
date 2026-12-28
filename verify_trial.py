@@ -22,6 +22,26 @@ def _judge_result(code, matching, findings, numeric):
 
 
 CATALOG={
+    "onsetwitness-voice-floor": {
+        "repository":"onsetwitness",
+        "commit":"c04455fd7c01da30e8493fc88923da3799ba0949",
+        "sha256":"288a6f4e6f792123c08e670ec42b7a17db6afd12f8383a88863b05e78fe14813",
+        "args":["replay_voice_floor.py"],
+        "expect":{"actual_loopback":True,"model_called":False,
+                  "legacy_audio_admissions":9,"guarded_audio_admissions":4,"legacy_terminal_admissions":4,
+                  "outcomes":[{"label":label,"verdict":verdict} for label,verdict in (
+                      ("A_before_interrupt","accepted"),("B_first_same_bytes","accepted"),
+                      ("A_late_audio","stale_or_unknown_generation"),("A_late_terminal","stale_or_unknown_generation"),
+                      ("wrong_owner","wrong_owner"),("B_gap","gap"),("B_repeat","duplicate"),
+                      ("B_early_terminal","incomplete"),("B_second","accepted"),("B_third","accepted"),
+                      ("B_correct_terminal","accepted"),("B_duplicate_terminal","closed"),("B_after_terminal","closed"))],
+                  "interrupted_receipt":{"generation":1,"owner":"agent-A","accepted_chunks":1,
+                    "accepted_bytes":64,"sha256":"f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+                    "closed":False,"declared_expected_chunks":3},
+                  "completed_receipt":{"generation":2,"owner":"agent-B","accepted_chunks":3,
+                    "accepted_bytes":192,"sha256":"ee07866b0b6b07df3a1d9bc776fac9cfd785ed52b0372258b53b35e28a29da49",
+                    "closed":True,"declared_expected_chunks":3}},
+    },
     "ranklineage-judge": {
         "repository":"ranklineage",
         "commit":"8fd57eb7f2c6cef64ea7732bb7437d7616e0f3aa",
@@ -153,7 +173,34 @@ CATALOG={
         "expect":{"trial_ok":True,"all_receipts_exercised":True,"verdict_count":17,"skipped":{}},
     },
 }
+PROBLEMS={
+    "onsetwitness-voice-floor":"Late audio or terminal events after a speaker interruption",
+    "ranklineage-judge":"Wrong answers pass, or a judge request loses its question",
+    "handoffcut-upload":"Failed SDK batch still admits queued uploads",
+    "packreceipt-import":"Earlier modules shadow an approved installed wheel",
+    "handoffcut-audio":"Audio choice or terminal reason loses ownership",
+    "digitwitness-npy":"Mixed integer/float predicates select wrong NPY rows",
+    "packreceipt-elf":"Wheel tags hide an incorrect ELF machine",
+    "batchreceipt-pptx":"Slide XML is unchanged but navigation or notes drift",
+    "digitwitness-group":"Correct aggregates hide incorrect row membership",
+    "handoffcut":"AI token or score sequences silently lose/add records",
+    "ranklineage":"Ranking reversal depends on incompatible tie priorities",
+    "packreceipt-ownership":"Different selected wheels claim the same path",
+    "packreceipt":"Delivery is incomplete or loses required declarations",
+}
 MAX_ZIP=16*1024*1024
+
+
+def describe(name):
+    item=CATALOG[name]
+    repo=item.get("repository",name)
+    return {"trial":name,"problem":PROBLEMS[name],
+            "repository":repo,"commit":item["commit"],"archive_sha256":item["sha256"],
+            "archive_url":f"https://github.com/aevumworks/{repo}/archive/{item['commit']}.zip",
+            "command":["python","-S","-B","verify_trial.py",name,f"{repo}.zip"],
+            "runtime":"Python 3.10+; loopback TCP permitted" if name=="onsetwitness-voice-floor" else "Python 3.10+; PackReceipt full trial: SQLite 3.37+" if name=="packreceipt" else "Python 3.10+",
+            "automated_download":False,"executes_reviewed_code":True}
+
 
 
 def trial(name,path):
@@ -200,9 +247,20 @@ def trial(name,path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("trial",choices=CATALOG)
-    p.add_argument("archive",type=Path)
+    actions=p.add_mutually_exclusive_group()
+    actions.add_argument("--list",action="store_true",help="list known problems without downloading or executing code")
+    actions.add_argument("--describe",choices=CATALOG,help="print exact archive pin and command")
+    p.add_argument("trial",choices=CATALOG,nargs="?")
+    p.add_argument("archive",type=Path,nargs="?")
     a=p.parse_args()
+    if a.list or a.describe:
+        if a.trial is not None or a.archive is not None:p.error("discovery does not take positional arguments")
+        if a.describe:print(json.dumps(describe(a.describe),sort_keys=True))
+        else:
+            for name in CATALOG:print(f"{name:<28} {PROBLEMS[name]}")
+        return 0
+    if a.trial is None or a.archive is None:p.error("select a trial and the downloaded ZIP, or use --list")
+
     try:r=trial(a.trial,a.archive)
     except (OSError,ValueError,BadZipFile,subprocess.TimeoutExpired,RecursionError,TypeError):
         p.exit(2,"trial unavailable or exact archive pin mismatch\n")

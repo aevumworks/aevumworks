@@ -2,6 +2,9 @@ import hashlib
 import io
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
+import json
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -32,13 +35,36 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload"})
+        self.assertEqual(set(verify_trial.CATALOG),{"onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
             self.assertTrue(entry["args"])
             self.assertTrue(entry["expect"])
 
+
+    def test_discovery_is_explicit_and_read_only(self):
+        self.assertEqual(set(verify_trial.PROBLEMS),set(verify_trial.CATALOG))
+        with patch("verify_trial.subprocess.run") as run:
+            info=verify_trial.describe("onsetwitness-voice-floor")
+            self.assertFalse(info["automated_download"])
+            self.assertIn("loopback TCP",info["runtime"])
+            run.assert_not_called()
+        p=Path(verify_trial.__file__)
+        listed=subprocess.run([sys.executable,"-S","-B",str(p),"--list"],capture_output=True,text=True)
+        self.assertEqual(listed.returncode,0)
+        self.assertEqual(len(listed.stdout.splitlines()),len(verify_trial.CATALOG))
+        desc=subprocess.run([sys.executable,"-S","-B",str(p),"--describe","onsetwitness-voice-floor"],capture_output=True,text=True)
+        self.assertEqual(json.loads(desc.stdout),info)
+        ambiguous=subprocess.run([sys.executable,"-S","-B",str(p),"--list","handoffcut","x.zip"],capture_output=True,text=True)
+        self.assertEqual(ambiguous.returncode,2)
+
+    def test_voice_floor_pins_full_event_roster(self):
+        item=verify_trial.CATALOG["onsetwitness-voice-floor"]["expect"]
+        self.assertEqual(len(item["outcomes"]),13)
+        self.assertEqual(sum(x["verdict"]=="accepted" for x in item["outcomes"]),5)
+        self.assertEqual(item["completed_receipt"]["accepted_bytes"],192)
+        self.assertEqual(item["guarded_audio_admissions"],4)
 
     def test_judge_trial_pins_all_nine_verdicts(self):
         cases=verify_trial.CATALOG["ranklineage-judge"]["expect"]
