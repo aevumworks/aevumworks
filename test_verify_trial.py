@@ -32,13 +32,21 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group"})
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
             self.assertTrue(entry["args"])
             self.assertTrue(entry["expect"])
 
+
+    def test_presentation_trial_pins_sixteen_verdicts(self):
+        item=verify_trial.CATALOG["batchreceipt-pptx"]
+        cases=item["expect"]["cases"]
+        self.assertEqual(len(cases),16)
+        self.assertEqual(cases["internal_without_link_review"]["exit"],0)
+        self.assertEqual(cases["internal_required"]["exit"],1)
+        self.assertEqual(cases["bad_note_reciprocal"]["exit"],2)
 
     def test_group_trial_pins_all_eleven_ordered_verdicts(self):
         item=verify_trial.CATALOG["digitwitness-group"]

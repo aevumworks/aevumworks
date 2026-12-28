@@ -15,6 +15,22 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, BadZipFile
 
 CATALOG={
+    "batchreceipt-pptx":{
+        "repository":"batchreceipt",
+        "commit":"9afefb94858594f49aed073e52ad1adc10b718a9",
+        "sha256":"38ba8cce74b1142b21faa681fe68f677e1372954b7ddbf70e861984711345619",
+        "args":["-m","examples.try_pptx_review"],
+        "expect":{"checks":16,"originals_unchanged":True,"synthetic_declaration_fixtures_only":True,
+                  "cases":{name:{"exit":code,"matched":None if code==2 else code==0,"changed":count}
+                    for name,code,count in (
+                      ("exact",0,0),("reordered",1,0),("hidden",1,1),
+                      ("note_slide_only",0,0),("note_required",1,1),
+                      ("missing_note_slide_only",0,0),("missing_note_required",1,1),
+                      ("internal_without_link_review",0,0),("internal_required",1,1),
+                      ("external_without_link_review",0,0),("external_required",1,1),
+                      ("equivalent_internal_target_spelling",0,0),("bad_note_reciprocal",2,None),
+                      ("missing_jump",2,None),("duplicate_slide",2,None),("wrong_approval_pin",2,None))}},
+    },
     "digitwitness-group": {
         "repository":"digitwitness",
         "commit":"43b699887b62d4ce5288867e1ab57a6a77b223a5",
