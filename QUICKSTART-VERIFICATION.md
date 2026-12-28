@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| A finite source read degenerates into one-byte micro-progress or repeated pages | [CueTax read budget ZIP](https://github.com/aevumworks/cuetax/archive/ea9f2e56f351890b2c4e6503a6a3602e0e1272aa.zip) | `python -S -B verify_trial.py cuetax-read-budget cuetax.zip` |
 | GGUF overlapping, unaligned or out-of-file tensor ranges | [PackReceipt GGUF ZIP](https://github.com/aevumworks/packreceipt/archive/f2a6683b0accfe4eb876e2f587c8e9bf491e1099.zip) | `python -S -B verify_trial.py packreceipt-gguf packreceipt.zip` |
 | Old audio or terminal envelopes survive a speaker interruption | [OnsetWitness receiver trial ZIP](https://github.com/aevumworks/onsetwitness/archive/c04455fd7c01da30e8493fc88923da3799ba0949.zip) | `python -S -B verify_trial.py onsetwitness-voice-floor onsetwitness.zip` |
 | Evaluation input drops the question, or numeric scoring falsely passes | [RankLineage judge audit ZIP](https://github.com/aevumworks/ranklineage/archive/8fd57eb7f2c6cef64ea7732bb7437d7616e0f3aa.zip) | `python -S -B verify_trial.py ranklineage-judge ranklineage.zip` |

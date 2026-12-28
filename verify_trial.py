@@ -64,6 +64,21 @@ with TemporaryDirectory(prefix="gguf-trial-") as td:
 '''
 
 CATALOG={
+    "cuetax-read-budget":{
+        "repository":"cuetax",
+        "commit":"ea9f2e56f351890b2c4e6503a6a3602e0e1272aa",
+        "sha256":"e22f910f346c81a66111357fe515c7d9d6881376e38712bafc14e7ea3bed4164",
+        "args":["-c","import runpy,sys,io,contextlib,json; sys.path.insert(0,'pilots/read-progress'); buf=io.StringIO(); cm=contextlib.redirect_stdout(buf); cm.__enter__(); runpy.run_path('pilots/read-progress/admission-replay.py',run_name='__main__'); cm.__exit__(None,None,None); print(json.dumps({'cases':json.loads(buf.getvalue())}))"],
+        "expect":{"cases":[
+            {"case":name,"status":{"calls":calls,"complete":complete,"covered_bytes":covered,
+               "requests":requests,"required_bytes":256,"returned_bytes":returned},"verdicts":verdicts}
+            for name,calls,complete,covered,requests,returned,verdicts in (
+              ("pages",4,True,256,4,256,["admitted"]*4),
+              ("micro_progress",8,False,8,12,8,["admitted"]*8+["call_budget"]*4+["request_budget"]*4),
+              ("repeat_then_recover",6,True,256,7,384,["admitted"]*3+["no_progress_budget"]+["admitted"]*3),
+              ("byte_budget",2,True,256,3,512,["admitted","admitted","return_byte_budget"]),
+              ("outside",1,True,256,2,256,["outside_range","admitted"]))]},
+    },
     "packreceipt-gguf": {
         "repository":"packreceipt",
         "commit":"f2a6683b0accfe4eb876e2f587c8e9bf491e1099",
@@ -230,6 +245,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "cuetax-read-budget":"An agent reads a byte at a time or repeats a finite file range",
     "packreceipt-gguf":"GGUF model headers hide mixed quantization or overlapping tensor extents",
     "onsetwitness-voice-floor":"Late audio or terminal events after a speaker interruption",
     "ranklineage-judge":"Wrong answers pass, or a judge request loses its question",
