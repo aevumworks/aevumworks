@@ -1,0 +1,19 @@
+{
+  "schema": "packreceipt.manifest.v1",
+  "tool_version": "0.1.1.dev0",
+  "algorithm": "sha256",
+  "created_at": "2026-12-28T14:46:00+00:00",
+  "label": "fictional launcher",
+  "files": [
+    {
+      "path": "data.txt",
+      "size": 15,
+      "sha256": "3609ca2e4c0d8934f3bde2d97c2f9d9af8e6a78cf08a74ad84d07cb74bf7945a"
+    },
+    {
+      "path": "launch.sh",
+      "size": 32,
+      "sha256": "7dfa6db94c265e31e910edd896afae736a649f9c33499e29a1f59b55b83d6b64"
+    }
+  ]
+}

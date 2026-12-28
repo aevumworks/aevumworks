@@ -1,2 +1,4 @@
 examples/packreceipt-action/approved.json text eol=lf
 examples/packreceipt-action/contract.json text eol=lf
+examples/packreceipt-mode-action/approved.json text eol=lf
+examples/packreceipt-mode-action/mode-contract.json text eol=lf
