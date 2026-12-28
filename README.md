@@ -7,7 +7,7 @@
 
 ### Local tools and reproducible research · 开源工具与实验
 
-[**Try one independently verified source ZIP**](./QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验) — seven local demos, fixed SHA-256 and selected output assertions; no download automation, SDK or paid API.
+[**Try one independently verified source ZIP**](./QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验) — eight local demos, fixed SHA-256 and selected output assertions; no download automation, SDK or paid API.
 
 - [**AI action-chain receipt**](https://github.com/aevumworks/focusreach/blob/623f67174bf43dbe63b854c5e57729aa0bc1620c/README.md#reuse-the-combined-receipt-on-your-own-local-observations) — check form intent, selected tool ownership, exact parsed arguments and request association in one local command. One source checkout, only jsonschema; no SDK, provider call or dispatch.
 - [**HandoffCut**](https://github.com/aevumworks/handoffcut) — distinguish a completed AI stream from a settled receiver effect. [Download the tested nine-case source ZIP](https://github.com/aevumworks/handoffcut/archive/2eef11ba5e9fa6485e84ad0612afcc1236a764db.zip), extract, run `python -S -B examples/try-stream-settlement.py` (Python + Node; no installation, API or network; [CI](https://github.com/aevumworks/handoffcut/actions/runs/52159618064)). [Try tool handoff (Python only)](https://github.com/aevumworks/handoffcut/archive/9226b5cebac7be081c92ba9322e9ea5b1227e49a.zip) · `python -S -B examples/try-tool-handoff.py` (nine verified verdicts; no SDK). [Responses three-layer trial ZIP](https://github.com/aevumworks/handoffcut/archive/6220bd8f7307d96892436fd0d4965135616dca94.zip) · `python -S -B examples/try-responses-handoff.py` (19 CLI verdicts, no SDK).

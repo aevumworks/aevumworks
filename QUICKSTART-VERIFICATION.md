@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 | Missing files, wrong dependency/exports or model geometry | [PackReceipt ZIP](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip) | `python -S -B verify_trial.py packreceipt packreceipt.zip` |
 | Independent valid wheels claim the same installed library file | [PackReceipt ownership ZIP](https://github.com/aevumworks/packreceipt/archive/f2be272eeefa2763f1a0e00a81ccf735224fc04e.zip) | `python -S -B verify_trial.py packreceipt-ownership packreceipt.zip` |
 | Compatible wheel tags hide incorrect Linux ELF machine headers | [PackReceipt ELF ZIP](https://github.com/aevumworks/packreceipt/archive/4f0e2cd6b63fc32eacbd8a517a5b4d12f2d5b11e.zip) | `python -S -B verify_trial.py packreceipt-elf packreceipt.zip` |
+| Mixed int64 / float64 predicates select the wrong original NPY rows | [DigitWitness NPY trial ZIP](https://github.com/aevumworks/digitwitness/archive/d28b82ff04736040176c8ad82bc6a7099da9a73f.zip) | `python -S -B verify_trial.py digitwitness-npy digitwitness.zip` |
 | Correct group totals hide wrong row membership | [DigitWitness grouped trial ZIP](https://github.com/aevumworks/digitwitness/archive/43b699887b62d4ce5288867e1ab57a6a77b223a5.zip) | `python -S -B verify_trial.py digitwitness-group digitwitness.zip` |
 | Identical slide XML hides changed presentation navigation or notes | [BatchReceipt PPTX ZIP](https://github.com/aevumworks/batchreceipt/archive/9afefb94858594f49aed073e52ad1adc10b718a9.zip) | `python -S -B verify_trial.py batchreceipt-pptx batchreceipt.zip` |
 
@@ -102,3 +103,18 @@ exact public ZIPs on December 28, 2026. The ELF trial's required
 passed; the broader Ubuntu integration job was still running at the
 time of this check. Substituting the wheel ownership ZIP for the ELF
 ZIP was refused before execution.
+
+
+The eighth catalog entry is a 10,000-row NPY membership trial. Exact numeric
+equality selects 20 rows; a deliberately rounded candidate selects 5,012.
+The independent read-only stdlib verifier finds all 4,992 extra selections,
+detects a wrong equal-count mask and rejects invalid mask/approval evidence.
+All six ordered verdicts and original-array preservation are pinned.
+[Required Linux and Windows CI](https://github.com/aevumworks/digitwitness/actions/runs/52230924304)
+passed. The illustrative rounded producer is distinct from the actual NumPy
+2.5.5 native replay in the same project. No installation, data upload or
+conversion of original integer identifiers is required.
+
+All eight exact source ZIPs were freshly downloaded and independently
+replayed on December 28, 2026. Every selected assertion matched; substituting
+the grouped CSV archive for the new NPY archive was refused before execution.

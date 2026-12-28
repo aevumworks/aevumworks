@@ -32,7 +32,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf"})
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -63,6 +63,16 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(len(cases)*2,item["expect"]["verdict_count"])
         self.assertTrue(all(c["prior_self_check_exit"]==0 for c in cases))
         self.assertEqual([c["elf_review_exit"] for c in cases],[0,0,1,1,1,1,1,2])
+
+    def test_npy_trial_pins_all_six_exact_verdicts(self):
+        item=verify_trial.CATALOG["digitwitness-npy"]
+        self.assertEqual(item["repository"],"digitwitness")
+        expected=item["expect"]
+        self.assertEqual(expected["rows"],10000)
+        self.assertEqual(expected["rounded_matches"]-expected["exact_matches"],4992)
+        self.assertEqual([c["exit"] for c in expected["cases"]],[0,1,1,2,2,2])
+        self.assertEqual(expected["cases"][2]["false_positives"],1)
+        self.assertEqual(expected["cases"][2]["false_negatives"],1)
 
     def test_alias_requires_actual_repository_prefix(self):
         with tempfile.TemporaryDirectory() as d:

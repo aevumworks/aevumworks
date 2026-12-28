@@ -15,6 +15,18 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, BadZipFile
 
 CATALOG={
+    "digitwitness-npy": {
+        "repository":"digitwitness",
+        "commit":"d28b82ff04736040176c8ad82bc6a7099da9a73f",
+        "sha256":"dc0fce3dfef47d2c7198a30614bd74d1b7c63f0c4db29b4bb19dcf60e9b3f2c2",
+        "args":["try_npy_membership.py","--json"],
+        "expect":{"rows":10000,"lookup_rows":20,"exact_matches":20,"rounded_matches":5012,
+                  "source_arrays_unchanged":True,
+                  "cases":[{"case":name,"exit":code,"false_positives":fp,"false_negatives":fn}
+                    for name,code,fp,fn in (("exact",0,0,0),("rounded",1,4992,0),
+                      ("equal_count_wrong_rows",1,1,1),("short_mask",2,None,None),
+                      ("noncanonical_boolean",2,None,None),("wrong_source_pin",2,None,None))]},
+    },
     "packreceipt-elf": {
         "repository":"packreceipt",
         "commit":"4f0e2cd6b63fc32eacbd8a517a5b4d12f2d5b11e",
