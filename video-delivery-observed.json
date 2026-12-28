@@ -1,0 +1,1 @@
+{"independent_sources_unchanged": true, "initial_inventory_exit": 1, "initial_video_slots": {"differs": ["002"], "matches": ["001"], "unverified": ["003"]}, "recipient_exact_exit": 0, "recipient_replaced_exit": 1, "repaired_inventory_exit": 0, "repaired_video_slots": {"differs": [], "matches": ["001", "002", "003"], "unverified": []}, "synthetic_only": true}
