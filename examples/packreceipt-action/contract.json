@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "inputs": [
+    {"id": "metadata", "artifacts": [{"path": ".index", "kind": "nonempty"}]},
+    {"id": "document", "artifacts": [{"path": "result.txt", "kind": "nonempty"}]}
+  ]
+}

@@ -1,4 +1,4 @@
-name: PackReceipt cross-repository consumer
+name: BatchReceipt and PackReceipt cross-repository consumer
 on:
   push:
     paths:
@@ -30,6 +30,28 @@ jobs:
       - name: Create independent fictional recipient folders
         shell: bash
         run: python -B examples/packreceipt-action/prepare.py
+      - id: batch-exact
+        uses: aevumworks/batchreceipt@9d4e40588a89e84be26860b34285e22100ce66a9
+        with:
+          contract: examples/packreceipt-action/contract.json
+          contract-sha256: 221d00e2fafa141e99a79a272b5bee3deaa320c5018f34e3eb859afd1adf3e11
+          stage: pack-demo/exact
+          report: pack-demo/reports/batch-exact.json
+      - id: batch-missing
+        continue-on-error: true
+        uses: aevumworks/batchreceipt@9d4e40588a89e84be26860b34285e22100ce66a9
+        with:
+          contract: examples/packreceipt-action/contract.json
+          contract-sha256: 221d00e2fafa141e99a79a272b5bee3deaa320c5018f34e3eb859afd1adf3e11
+          stage: pack-demo/missing
+          report: pack-demo/reports/batch-missing.json
+      - id: batch-changed
+        uses: aevumworks/batchreceipt@9d4e40588a89e84be26860b34285e22100ce66a9
+        with:
+          contract: examples/packreceipt-action/contract.json
+          contract-sha256: 221d00e2fafa141e99a79a272b5bee3deaa320c5018f34e3eb859afd1adf3e11
+          stage: pack-demo/changed
+          report: pack-demo/reports/batch-changed.json
       - id: exact
         uses: aevumworks/packreceipt@95c8897171a5acb6fd7b579123445d597aa9a280
         with:
@@ -47,9 +69,24 @@ jobs:
           folder: pack-demo/missing
           html: pack-demo/reports/missing.html
           json: pack-demo/reports/missing.json
+      - id: changed
+        continue-on-error: true
+        uses: aevumworks/packreceipt@95c8897171a5acb6fd7b579123445d597aa9a280
+        with:
+          manifest: examples/packreceipt-action/approved.json
+          manifest-sha256: 6fef030cabc3e42f80aaf08542f0af4de88d2f314317554b57e90cc2743662a8
+          folder: pack-demo/changed
+          html: pack-demo/reports/changed.html
+          json: pack-demo/reports/changed.json
       - name: Require remote action result and unchanged manifest
         shell: bash
         env:
+          BATCH_EXACT: ${{ steps.batch-exact.outputs.exit-code }}
+          BATCH_MISSING: ${{ steps.batch-missing.outputs.exit-code }}
+          BATCH_MISSING_OUTCOME: ${{ steps.batch-missing.outcome }}
+          BATCH_CHANGED: ${{ steps.batch-changed.outputs.exit-code }}
+          CHANGED_CODE: ${{ steps.changed.outputs.exit-code }}
+          CHANGED_OUTCOME: ${{ steps.changed.outcome }}
           EXACT_CODE: ${{ steps.exact.outputs.exit-code }}
           EXACT_VERDICT: ${{ steps.exact.outputs.verdict }}
           MISSING_CODE: ${{ steps.missing.outputs.exit-code }}

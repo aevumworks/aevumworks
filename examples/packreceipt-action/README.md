@@ -31,3 +31,26 @@ The consumer fixture has a hidden required file: the exact recipient passes,
 while a missing hidden member must fail even though the other file is
 unchanged. The approval manifest is committed before workflow execution,
 not generated from the candidate.
+
+## Combine per-input acceptance and exact delivery identity
+
+The same workflow now invokes a second pinned action,
+`aevumworks/batchreceipt@9d4e40588a89e84be26860b34285e22100ce66a9`, using
+an independently committed [per-input contract](contract.json). The two
+checks assert different properties.
+
+| Recipient | Batch nonempty / exact inventory | Pack approved bytes |
+| --- | --- | --- |
+| Exact | Match | Match |
+| Missing hidden metadata | Differs; candidate input `metadata` | Differs |
+| Same-size changed document | Match | Differs |
+
+The third control deliberately changes bytes without changing file length.
+It is not a BatchReceipt false positive: the declared contract checks
+nonempty artifacts, not their exact bytes. PackReceipt supplies the
+independent stronger identity check. Neither action automatically reruns a
+producer. A production release should require both gates to pass, rather
+than use the demo's `continue-on-error` for negative controls.
+
+The example uses only fictional files, approved contract/manifest hashes
+committed independently, and quiet stage directories.
