@@ -1,0 +1,43 @@
+import hashlib
+import io
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+import verify_trial
+
+
+class TrialTests(unittest.TestCase):
+    def test_wrong_pin_never_executes(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"wrong.zip";p.write_bytes(b"not a source snapshot")
+            with patch("verify_trial.subprocess.run") as run:
+                with self.assertRaises(ValueError):
+                    verify_trial.trial("handoffcut",p)
+                run.assert_not_called()
+
+    def test_unsupported_archive_never_executes_even_if_pinned(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"unsafe.zip"
+            buffer=io.BytesIO()
+            with ZipFile(buffer,"w") as z:
+                z.writestr("handoffcut-test/../not-contained","fixture")
+            raw=buffer.getvalue();p.write_bytes(raw)
+            fake={"commit":"test","sha256":hashlib.sha256(raw).hexdigest(),"args":[],"expect":{}}
+            with patch.dict(verify_trial.CATALOG,{"handoffcut":fake}):
+                with patch("verify_trial.subprocess.run") as run:
+                    with self.assertRaises(ValueError):
+                        verify_trial.trial("handoffcut",p)
+                    run.assert_not_called()
+
+    def test_catalog_is_explicit(self):
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt"})
+        for entry in verify_trial.CATALOG.values():
+            self.assertRegex(entry["commit"],"[a-f0-9]{40}")
+            self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
+            self.assertTrue(entry["args"])
+            self.assertTrue(entry["expect"])
+
+
+if __name__=="__main__":unittest.main()

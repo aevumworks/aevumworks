@@ -45,3 +45,41 @@ We independently compared the JSON statuses, expected pair mapping,
 CSV record count and PDF page count. All three fixture checks passed their
 declared expectations; this is not a claim of drawing or semantic accuracy.
 
+
+## Verified ZIP entry points · 固定源码一键复验
+
+Pick one problem, download its pinned development source ZIP and
+[verify_trial.py](verify_trial.py), then run the following in a local
+terminal (Python 3.10+). No installation, account, SDK or automatic
+downloads. The runner checks the exact ZIP hash **before execution**,
+extracts the known snapshot into temporary space, executes its
+documented local trial, and checks independent selected output
+assertions. It is not a sandbox. Run only code you trust; the
+pin identifies exact reviewed bytes, not general code safety.
+The projects are development source, not new released packages.
+
+| Problem | Pinned ZIP | Run with the downloaded archive path |
+| --- | --- | --- |
+| AI token/score sequence loses or adds records | [HandoffCut ZIP](https://github.com/aevumworks/handoffcut/archive/3c8ac80ce95403bf8f2fd301bfca64eb93d85015.zip) | `python -S -B verify_trial.py handoffcut handoffcut.zip` |
+| Ranking reversals under shared tie priorities | [RankLineage ZIP](https://github.com/aevumworks/ranklineage/archive/2806c338f1f76b54b2c37e4dba1863de4cf9a2e8.zip) | `python -S -B verify_trial.py ranklineage ranklineage.zip` |
+| Missing files, wrong dependency/exports or model geometry | [PackReceipt ZIP](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip) | `python -S -B verify_trial.py packreceipt packreceipt.zip` |
+
+Use actual filenames if you did not rename the ZIPs. Exit 0 means
+the selected assertions match, 1 means a discrepancy, 2 means
+unavailable, wrong archive hash or a partial trial (PackReceipt
+requires bundled SQLite 3.37+ for all 17 verdicts). ZIP transport
+may be repackaged by the host, in which case the hash must be
+requalified rather than silently changed. The runner never updates
+its pins or executes unrecognized archives.
+
+Independent Linux source-ZIP runs on December 28, 2026:
+HandoffCut 10,000 records → 775-byte sequence approval;
+RankLineage 30 comparisons, 5 false reversals under incompatible
+tie orders; PackReceipt all 17 verdicts; cross-archive substitution
+refused before execution. The [catalog](verify_trial.py) preserves the
+exact archive hashes and checked assertions. This is not fresh
+external user adoption or general model performance.
+
+Additional local trial: [DigitWitness 10,000-event timezone delivery](https://github.com/aevumworks/digitwitness/blob/a710c14f33579cef59f018b59ba8e2bf774134ac/README.md#one-command-event-delivery-acceptance-trial)
+requires IANA timezone data and is intentionally not in the
+dependency-free catalog. Native Linux/Windows CI passed.

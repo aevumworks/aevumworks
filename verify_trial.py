@@ -1,0 +1,88 @@
+"""Run one explicitly selected, exact pinned Aevum source ZIP trial locally.
+
+Does not download anything. Only reviewed fixed source snapshots are
+accepted. Python flags do not make execution a sandbox.
+"""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path, PurePosixPath
+import stat
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile, BadZipFile
+
+CATALOG={
+    "handoffcut":{
+        "commit":"3c8ac80ce95403bf8f2fd301bfca64eb93d85015",
+        "sha256":"32a606c760aa9d8036dc3b1b55ea330e70aa39e554689a87f1c3a39af8e00212",
+        "args":["examples/try-logprob-contract.py","--json"],
+        "expect":{"records":10000,"contract_bytes":775,"wrong_pin_exit":2,"originals_preserved":True},
+    },
+    "ranklineage":{
+        "commit":"2806c338f1f76b54b2c37e4dba1863de4cf9a2e8",
+        "sha256":"857808a7414fa499ca8c4342cc6d021098efae6cdc1f18960752aef120796827",
+        "args":["try_paired_topk_priority.py","--json"],
+        "expect":{"all_match_recorded_native_results":True,"comparisons":30,"false_reversals_separate_bounds":5,"model_fits_this_run":0},
+    },
+    "packreceipt":{
+        "commit":"369622d8e7e48cf8b57bb6914da1acf786f7a1de",
+        "sha256":"37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
+        "args":["-m","examples.try_receipts"],
+        "expect":{"trial_ok":True,"all_receipts_exercised":True,"verdict_count":17,"skipped":{}},
+    },
+}
+MAX_ZIP=16*1024*1024
+
+
+def trial(name,path):
+    item=CATALOG[name]
+    with path.open("rb") as f:raw=f.read(MAX_ZIP+1)
+    if len(raw)>MAX_ZIP or hashlib.sha256(raw).hexdigest()!=item["sha256"]:
+        raise ValueError("archive bytes do not match selected pinned source")
+    prefix=name+"-"+item["commit"]
+    with TemporaryDirectory(prefix="aevum-trial-") as tmp:
+        root=Path(tmp)
+        with ZipFile(io.BytesIO(raw)) as archive:
+            members=archive.infolist()
+            if len(members)>4096 or sum(i.file_size for i in members)>128*1024*1024:
+                raise ValueError("archive expansion budget")
+            seen=set()
+            for i in members:
+                p=PurePosixPath(i.filename)
+                if (p.is_absolute() or not p.parts or p.parts[0]!=prefix
+                    or any(v in ("..",".") or ":" in v or "\\" in v for v in p.parts)
+                    or i.filename.casefold() in seen or stat.S_ISLNK(i.external_attr>>16)):
+                    raise ValueError("unsupported archive member")
+                seen.add(i.filename.casefold())
+            archive.extractall(root)
+        q=subprocess.run([sys.executable,"-E","-S","-B",*item["args"]],
+                         cwd=root/prefix,capture_output=True,timeout=120)
+        if q.returncode!=0 or len(q.stdout)>4*1024*1024:
+            raise ValueError("trial execution unavailable")
+        result=json.loads(q.stdout)
+        if not isinstance(result,dict):raise ValueError("unexpected trial output")
+        # Older SQLite remains a distinct explicit incomplete outcome.
+        if name=="packreceipt" and result.get("trial_ok") is True and result.get("all_receipts_exercised") is False and result.get("verdict_count")==14 and set(result.get("skipped",{}))=={"sqlite_fk"}:
+            return {"trial":name,"commit":item["commit"],"archive_sha256":item["sha256"],
+                    "status":"partial","matched":None,"executed_verdicts":14,"skipped":["sqlite_fk"]}
+        matched=all(type(result.get(k)) is type(v) and result.get(k)==v for k,v in item["expect"].items())
+        return {"trial":name,"commit":item["commit"],"archive_sha256":item["sha256"],
+                "status":"match" if matched else "different","matched":matched,
+                "observed":{k:result.get(k) for k in item["expect"]}}
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("trial",choices=CATALOG)
+    p.add_argument("archive",type=Path)
+    a=p.parse_args()
+    try:r=trial(a.trial,a.archive)
+    except (OSError,ValueError,BadZipFile,subprocess.TimeoutExpired,RecursionError,TypeError):
+        p.exit(2,"trial unavailable or exact archive pin mismatch\n")
+    print(json.dumps(r,sort_keys=True))
+    return 2 if r["matched"] is None else int(not r["matched"])
+
+if __name__=="__main__":raise SystemExit(main())
