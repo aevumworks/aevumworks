@@ -40,3 +40,8 @@ compatibility, detect arbitrary extra payload, or certify runtime
 imports. For ordinary purelib packages use a fresh target, retain the
 full independently approved set, and verify all packages before
 selecting it. No independent third-party adoption is claimed.
+
+The checked-in approval JSON uses a Git LF checkout rule. The first hosted
+Windows run refused the approval pin before installation. Local
+checkout simulation with CRLF reproduces the difference; the LF rule
+keeps the exact approved bytes rather than normalizing mismatches.

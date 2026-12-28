@@ -2,10 +2,12 @@ name: Pinned Python target delivery consumer
 on:
   push:
     paths:
+      - ".gitattributes"
       - ".github/workflows/pip-target-delivery.yml"
       - "examples/pip-target-delivery/**"
   pull_request:
     paths:
+      - ".gitattributes"
       - ".github/workflows/pip-target-delivery.yml"
       - "examples/pip-target-delivery/**"
   workflow_dispatch:
