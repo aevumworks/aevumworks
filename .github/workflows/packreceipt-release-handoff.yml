@@ -1,0 +1,64 @@
+name: Independent release artifact consumer
+on:
+  push:
+    paths:
+      - ".github/workflows/packreceipt-release-handoff.yml"
+      - "examples/packreceipt-release-handoff/**"
+  pull_request:
+    paths:
+      - ".github/workflows/packreceipt-release-handoff.yml"
+      - "examples/packreceipt-release-handoff/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  producer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install setuptools==84.2.1 wheel==0.48.0
+      - name: Fetch independently fixed source
+        run: curl -fsSL --max-time 45 https://codeload.github.com/aevumworks/packreceipt/zip/507fc9a5982d78fdd30cce5f28b1d00a2aa096d7 -o approved.zip
+      - name: Build real release and fictional metadata controls
+        run: python -B examples/packreceipt-release-handoff/replay.py prepare approved.zip artifacts
+      - name: Upload all three candidates and transport receipt
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-fixture
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 1
+  receiver:
+    needs: producer
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download exact producer artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-fixture
+          path: received
+          digest-mismatch: error
+      - name: Independently fetch approved source
+        run: curl.exe -fsSL --max-time 45 https://codeload.github.com/aevumworks/packreceipt/zip/507fc9a5982d78fdd30cce5f28b1d00a2aa096d7 -o approved.zip
+        if: runner.os == 'Windows'
+      - name: Independently fetch approved source
+        run: curl -fsSL --max-time 45 https://codeload.github.com/aevumworks/packreceipt/zip/507fc9a5982d78fdd30cce5f28b1d00a2aa096d7 -o approved.zip
+        if: runner.os != 'Windows'
+      - name: Require producer-byte match plus independently scoped release verdict
+        run: python -B examples/packreceipt-release-handoff/replay.py verify approved.zip received
