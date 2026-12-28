@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "install_exit": 0,
+      "metadata_roster_matched": true,
+      "receipt_exit": 0,
+      "stage": "initial_pair",
+      "wheelhouse_matched": true,
+      "wheels": {
+        "google-auth": {
+          "matched": true,
+          "missing_payload": 0
+        },
+        "google-genai": {
+          "matched": true,
+          "missing_payload": 0
+        }
+      }
+    },
+    {
+      "install_exit": 0,
+      "metadata_roster_matched": true,
+      "receipt_exit": 1,
+      "stage": "auth_only_reinstall",
+      "wheelhouse_matched": true,
+      "wheels": {
+        "google-auth": {
+          "matched": true,
+          "missing_payload": 0
+        },
+        "google-genai": {
+          "matched": false,
+          "missing_payload": 731
+        }
+      }
+    },
+    {
+      "install_exit": 0,
+      "metadata_roster_matched": true,
+      "receipt_exit": 0,
+      "stage": "rebuilt_pair",
+      "wheelhouse_matched": true,
+      "wheels": {
+        "google-auth": {
+          "matched": true,
+          "missing_payload": 0
+        },
+        "google-genai": {
+          "matched": true,
+          "missing_payload": 0
+        }
+      }
+    }
+  ],
+  "contract_sha256": "0242bfff91fd94482d3304374be83334c3637575571975a2f620af063f48c29a",
+  "pip": "26.3",
+  "source_commit": "b7ef20ad61682213e9c4eba91a31e765646c844a"
+}
