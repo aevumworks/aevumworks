@@ -1,0 +1,19 @@
+{
+  "schema": "packreceipt.manifest.v1",
+  "tool_version": "0.1.1.dev0",
+  "algorithm": "sha256",
+  "created_at": "2026-12-28T14:01:27+00:00",
+  "label": "fixture",
+  "files": [
+    {
+      "path": ".index",
+      "size": 18,
+      "sha256": "81d4719570ec308e6281ddc9f1f0cadac77ea8ac14c01ec26be54caf58ddbb5f"
+    },
+    {
+      "path": "result.txt",
+      "size": 17,
+      "sha256": "434ae9343e41d30c17229b2395098dda1d6a6e2c9d04d327d612c6e798ffdcd5"
+    }
+  ]
+}

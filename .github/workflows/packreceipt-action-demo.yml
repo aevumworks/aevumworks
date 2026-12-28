@@ -1,0 +1,58 @@
+name: PackReceipt cross-repository consumer
+on:
+  push:
+    paths:
+      - ".github/workflows/packreceipt-action-demo.yml"
+      - "examples/packreceipt-action/**"
+      - ".gitattributes"
+  pull_request:
+    paths:
+      - ".github/workflows/packreceipt-action-demo.yml"
+      - "examples/packreceipt-action/**"
+      - ".gitattributes"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consume:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Create independent fictional recipient folders
+        shell: bash
+        run: python -B examples/packreceipt-action/prepare.py
+      - id: exact
+        uses: aevumworks/packreceipt@95c8897171a5acb6fd7b579123445d597aa9a280
+        with:
+          manifest: examples/packreceipt-action/approved.json
+          manifest-sha256: 6fef030cabc3e42f80aaf08542f0af4de88d2f314317554b57e90cc2743662a8
+          folder: pack-demo/exact
+          html: pack-demo/reports/exact.html
+          json: pack-demo/reports/exact.json
+      - id: missing
+        continue-on-error: true
+        uses: aevumworks/packreceipt@95c8897171a5acb6fd7b579123445d597aa9a280
+        with:
+          manifest: examples/packreceipt-action/approved.json
+          manifest-sha256: 6fef030cabc3e42f80aaf08542f0af4de88d2f314317554b57e90cc2743662a8
+          folder: pack-demo/missing
+          html: pack-demo/reports/missing.html
+          json: pack-demo/reports/missing.json
+      - name: Require remote action result and unchanged manifest
+        shell: bash
+        env:
+          EXACT_CODE: ${{ steps.exact.outputs.exit-code }}
+          EXACT_VERDICT: ${{ steps.exact.outputs.verdict }}
+          MISSING_CODE: ${{ steps.missing.outputs.exit-code }}
+          MISSING_VERDICT: ${{ steps.missing.outputs.verdict }}
+          MISSING_OUTCOME: ${{ steps.missing.outcome }}
+        run: python -B examples/packreceipt-action/check.py
