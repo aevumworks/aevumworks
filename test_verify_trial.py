@@ -32,12 +32,24 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt"})
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut","ranklineage","packreceipt","packreceipt-ownership"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
             self.assertTrue(entry["args"])
             self.assertTrue(entry["expect"])
+
+
+    def test_alias_requires_actual_repository_prefix(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"trial.zip"
+            buffer=io.BytesIO()
+            with ZipFile(buffer,"w") as z:
+                z.writestr("packreceipt-test/demo.py", "import json; print(json.dumps(dict(ok=True)))")
+            raw=buffer.getvalue();p.write_bytes(raw)
+            fake={"repository":"packreceipt","commit":"test","sha256":hashlib.sha256(raw).hexdigest(),"args":["demo.py"],"expect":{"ok":True}}
+            with patch.dict(verify_trial.CATALOG,{"packreceipt-ownership":fake}):
+                self.assertTrue(verify_trial.trial("packreceipt-ownership",p)["matched"])
 
 
 if __name__=="__main__":unittest.main()

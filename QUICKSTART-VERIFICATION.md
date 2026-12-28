@@ -63,6 +63,7 @@ The projects are development source, not new released packages.
 | AI token/score sequence loses or adds records | [HandoffCut ZIP](https://github.com/aevumworks/handoffcut/archive/3c8ac80ce95403bf8f2fd301bfca64eb93d85015.zip) | `python -S -B verify_trial.py handoffcut handoffcut.zip` |
 | Ranking reversals under shared tie priorities | [RankLineage ZIP](https://github.com/aevumworks/ranklineage/archive/2806c338f1f76b54b2c37e4dba1863de4cf9a2e8.zip) | `python -S -B verify_trial.py ranklineage ranklineage.zip` |
 | Missing files, wrong dependency/exports or model geometry | [PackReceipt ZIP](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip) | `python -S -B verify_trial.py packreceipt packreceipt.zip` |
+| Independent valid wheels claim the same installed library file | [PackReceipt ownership ZIP](https://github.com/aevumworks/packreceipt/archive/f2be272eeefa2763f1a0e00a81ccf735224fc04e.zip) | `python -S -B verify_trial.py packreceipt-ownership packreceipt.zip` |
 
 Use actual filenames if you did not rename the ZIPs. Exit 0 means
 the selected assertions match, 1 means a discrepancy, 2 means
@@ -83,3 +84,5 @@ external user adoption or general model performance.
 Additional local trial: [DigitWitness 10,000-event timezone delivery](https://github.com/aevumworks/digitwitness/blob/a710c14f33579cef59f018b59ba8e2bf774134ac/README.md#one-command-event-delivery-acceptance-trial)
 requires IANA timezone data and is intentionally not in the
 dependency-free catalog. Native Linux/Windows CI passed.
+
+The additional PackReceipt ownership trial was independently replayed from its exact public source ZIP on December 28, 2026: 18 CLI verdicts, distinct path passes, same-byte and different-byte collision fails, unqualified delivery or wrong pin rejected. It uses fictional plan evidence without pip or network. The separate [actual OpenCV wheels and offline pip report](https://github.com/aevumworks/packreceipt/blob/276d6ea3fd46f47ce0f5d60939f35ca1ab15aa73/examples/WHEEL-SPREAD-REVIEW.md#combine-exact-pip-planning-artifact-delivery-and-shared-path-checks) show a valid selected pair and exact downloaded bytes can still claim 41 overlapping files.

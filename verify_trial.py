@@ -27,6 +27,18 @@ CATALOG={
         "args":["try_paired_topk_priority.py","--json"],
         "expect":{"all_match_recorded_native_results":True,"comparisons":30,"false_reversals_separate_bounds":5,"model_fits_this_run":0},
     },
+    "packreceipt-ownership":{
+        "repository":"packreceipt",
+        "commit":"f2be272eeefa2763f1a0e00a81ccf735224fc04e",
+        "sha256":"b5e1079ad6b9cb0e1443b8cbd3f5be30a8d8f701bf779f159bcdbf01ebeb0a66",
+        "args":["-m","examples.try_wheel_ownership"],
+        "expect":{"trial_ok":True,"verdict_count":18,"fictional_plan_evidence":True,
+                  "cases":{"distinct":{"individual":True,"plan":True,"wheelhouse":True,"library":True,"collisions":0},
+                           "different":{"individual":True,"plan":True,"wheelhouse":True,"library":False,"collisions":1},
+                           "identical":{"individual":True,"plan":True,"wheelhouse":True,"library":False,"collisions":1}},
+                  "substituted_wheel_exit":1,"missing_approval_pin_exit":2,"wrong_approval_pin_exit":2,
+                  "pip_install_or_resolver_invoked":False,"network_used":False},
+    },
     "packreceipt":{
         "commit":"369622d8e7e48cf8b57bb6914da1acf786f7a1de",
         "sha256":"37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
@@ -42,7 +54,7 @@ def trial(name,path):
     with path.open("rb") as f:raw=f.read(MAX_ZIP+1)
     if len(raw)>MAX_ZIP or hashlib.sha256(raw).hexdigest()!=item["sha256"]:
         raise ValueError("archive bytes do not match selected pinned source")
-    prefix=name+"-"+item["commit"]
+    prefix=item.get("repository",name)+"-"+item["commit"]
     with TemporaryDirectory(prefix="aevum-trial-") as tmp:
         root=Path(tmp)
         with ZipFile(io.BytesIO(raw)) as archive:
