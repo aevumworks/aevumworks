@@ -1,6 +1,10 @@
 # Open-source contributions
 
-A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Last updated December 25, 2026.
+A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Release-credit examples were last reviewed December 25, 2026. New issue report checked December 29, 2026.
+
+## Newly reported (not merged)
+
+- **OpenAI MLE-Bench [#185](https://github.com/openai/mle-bench/issues/185)** — the shared binary RLE decoder accepted incomplete and out-of-bounds runs. On the actual pinned main checkout, 10 of 15 focused tests failed before the two proposed structural guards; all 15 passed afterward. The source-pinned [independent replay](https://github.com/aevumworks/ranklineage/blob/31311b0b0eafeaa3f664e860b65632355640d257/SALT-RLE-REPLAY.md) passed six hosted CI jobs. Issue open with no maintainer response at the December 29 05:01 Beijing check; no upstream merge claimed.
 
 ## Shipped and credited
 
