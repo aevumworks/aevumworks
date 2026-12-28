@@ -1,0 +1,38 @@
+name: Pinned agent task-delivery gate
+on:
+  push:
+    paths:
+      - ".github/workflows/agent-task-delivery.yml"
+      - "examples/agent-task-delivery/**"
+  pull_request:
+    paths:
+      - ".github/workflows/agent-task-delivery.yml"
+      - "examples/agent-task-delivery/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - name: Download exact independently pinned source archives
+        shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/batchreceipt/zip/e4578d28fd94b1450baedabc3699272048d4879f -o batchreceipt.zip
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/handoffcut/zip/a043601edbebaa5158c8a873c87333369a18b8d7 -o handoffcut.zip
+      - name: Verify receiver artifacts and revision-bound local close
+        shell: bash
+        run: |
+          python -S -B examples/agent-task-delivery/check.py batchreceipt.zip handoffcut.zip > actual.json
+          python -S -B -c "import json; a=json.load(open('actual.json',encoding='utf-8')); b=json.load(open('examples/agent-task-delivery/observed.json',encoding='utf-8')); raise SystemExit(0 if a==b else 1)"

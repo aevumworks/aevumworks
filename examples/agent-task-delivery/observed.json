@@ -1,0 +1,153 @@
+{
+  "artifact_verifications": 24,
+  "closed_count": 2,
+  "commit_attempts": 6,
+  "producer_executed": false,
+  "results": [
+    {
+      "case": "exact",
+      "closed": true,
+      "final_verification": 0,
+      "first_verification": 0,
+      "graph_commit": 0,
+      "optimized": false,
+      "settled_revision": 1
+    },
+    {
+      "case": "missing",
+      "closed": false,
+      "final_verification": null,
+      "first_verification": 1,
+      "graph_commit": null,
+      "optimized": false,
+      "settled_revision": 0
+    },
+    {
+      "case": "wrong_bytes",
+      "closed": false,
+      "final_verification": null,
+      "first_verification": 1,
+      "graph_commit": null,
+      "optimized": false,
+      "settled_revision": 0
+    },
+    {
+      "case": "extra",
+      "closed": false,
+      "final_verification": null,
+      "first_verification": 1,
+      "graph_commit": null,
+      "optimized": false,
+      "settled_revision": 0
+    },
+    {
+      "case": "wrong_contract_pin",
+      "closed": false,
+      "final_verification": null,
+      "first_verification": 2,
+      "graph_commit": null,
+      "optimized": false,
+      "settled_revision": 0
+    },
+    {
+      "case": "changed_after_first_check",
+      "closed": false,
+      "final_verification": 1,
+      "first_verification": 0,
+      "graph_commit": null,
+      "optimized": false,
+      "settled_revision": 0
+    },
+    {
+      "case": "stale_graph_revision",
+      "closed": false,
+      "final_verification": 0,
+      "first_verification": 0,
+      "graph_commit": 1,
+      "optimized": false,
+      "settled_revision": 1
+    },
+    {
+      "case": "wrong_store",
+      "closed": false,
+      "final_verification": 0,
+      "first_verification": 0,
+      "graph_commit": 1,
+      "optimized": false,
+      "settled_revision": 0
+    },
+    {
+      "case": "exact",
+      "closed": true,
+      "final_verification": 0,
+      "first_verification": 0,
+      "graph_commit": 0,
+      "optimized": true,
+      "settled_revision": 1
+    },
+    {
+      "case": "missing",
+      "closed": false,
+      "final_verification": null,
+      "first_verification": 1,
+      "graph_commit": null,
+      "optimized": true,
+      "settled_revision": 0
+    },
+    {
+      "case": "wrong_bytes",
+      "closed": false,
+      "final_verification": null,
+      "first_verification": 1,
+      "graph_commit": null,
+      "optimized": true,
+      "settled_revision": 0
+    },
+    {
+      "case": "extra",
+      "closed": false,
+      "final_verification": null,
+      "first_verification": 1,
+      "graph_commit": null,
+      "optimized": true,
+      "settled_revision": 0
+    },
+    {
+      "case": "wrong_contract_pin",
+      "closed": false,
+      "final_verification": null,
+      "first_verification": 2,
+      "graph_commit": null,
+      "optimized": true,
+      "settled_revision": 0
+    },
+    {
+      "case": "changed_after_first_check",
+      "closed": false,
+      "final_verification": 1,
+      "first_verification": 0,
+      "graph_commit": null,
+      "optimized": true,
+      "settled_revision": 0
+    },
+    {
+      "case": "stale_graph_revision",
+      "closed": false,
+      "final_verification": 0,
+      "first_verification": 0,
+      "graph_commit": 1,
+      "optimized": true,
+      "settled_revision": 1
+    },
+    {
+      "case": "wrong_store",
+      "closed": false,
+      "final_verification": 0,
+      "first_verification": 0,
+      "graph_commit": 1,
+      "optimized": true,
+      "settled_revision": 0
+    }
+  ],
+  "stage_bytes_unchanged_by_gate": true
+}
