@@ -136,6 +136,17 @@ with TemporaryDirectory(prefix="batch-roster-trial-") as td:
 '''
 
 CATALOG={
+    "handoffcut-multipart-scope":{
+        "repository":"handoffcut",
+        "commit":"4b9e583322f5aa4d185c6a2a6da038cfae99c20d",
+        "sha256":"f47c33441011fc0a3bea6dbb64dff5d8e115989b9ed6632bbb131570fa80e491",
+        "args":["examples/try-multipart-file-range.py"],
+        "expect":{"source_bytes":27,"selected_offset":13,"selected_bytes":14,
+                  "source_and_contract_unchanged":True,"synthetic_mime_only":True,
+                  "verdicts":{"approved_remaining":0,"unexpected_whole":1,"same_length_wrong_slice":1,
+                              "duplicate_selected":1,"missing_file":1,"wrong_purpose":1,
+                              "out_of_bounds":2,"wrong_contract_pin":2}},
+    },
     "batchreceipt-jsonl-roster":{
         "repository":"batchreceipt",
         "commit":"609564bcba45bdf89cd0a8b0ed6e1fcced7b016d",
@@ -370,6 +381,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "handoffcut-multipart-scope":"A file upload succeeds but its actual byte range differs from approval",
     "batchreceipt-jsonl-roster":"Fifty thousand JSONL rows hide a missing ID and a duplicate",
     "ranklineage-paired":"Shared benchmark starts versus independent draws change exact rank intervals",
     "handoffcut-first-action":"A correction arrives after the first tool, or the action differs from approved raw arguments",

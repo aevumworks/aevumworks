@@ -6,12 +6,14 @@ on:
       - "verify_trial.py"
       - "test_verify_trial.py"
       - "quickstart-batch-roster-replay.json"
+      - "quickstart-multipart-scope-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
       - "verify_trial.py"
       - "test_verify_trial.py"
       - "quickstart-batch-roster-replay.json"
+      - "quickstart-multipart-scope-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,3 +39,9 @@ jobs:
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/batchreceipt/zip/609564bcba45bdf89cd0a8b0ed6e1fcced7b016d -o batchreceipt-reviewed.zip
           python -S -B verify_trial.py batchreceipt-jsonl-roster batchreceipt-reviewed.zip > actual.json
           python -c "import json; assert json.load(open('actual.json', encoding='utf-8-sig')) == json.load(open('quickstart-batch-roster-replay.json'))"
+      - name: Verify explicit multipart scope ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/handoffcut/zip/4b9e583322f5aa4d185c6a2a6da038cfae99c20d -o handoffcut-reviewed.zip
+          python -S -B verify_trial.py handoffcut-multipart-scope handoffcut-reviewed.zip > multipart.json
+          python -c "import json; assert json.load(open('multipart.json', encoding='utf-8-sig')) == json.load(open('quickstart-multipart-scope-replay.json'))"

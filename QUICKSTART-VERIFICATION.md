@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Multipart upload succeeds but sends the wrong byte range | [HandoffCut byte-range ZIP](https://github.com/aevumworks/handoffcut/archive/4b9e583322f5aa4d185c6a2a6da038cfae99c20d.zip) | `python -S -B verify_trial.py handoffcut-multipart-scope handoffcut.zip` |
 | 50,000 valid JSONL rows can still hide an omitted and repeated identity | [BatchReceipt exact roster ZIP](https://github.com/aevumworks/batchreceipt/archive/609564bcba45bdf89cd0a8b0ed6e1fcced7b016d.zip) | `python -S -B verify_trial.py batchreceipt-jsonl-roster batchreceipt.zip` |
 | Shared benchmark starts versus independent draws change exact rank intervals | [RankLineage exact rank ZIP](https://github.com/aevumworks/ranklineage/archive/586221cfeacf22a2a1cbabb2ba0b4c8d63f4f7ef.zip) | `python -S -B verify_trial.py ranklineage-paired ranklineage.zip` |
 | A finite source read degenerates into one-byte micro-progress or repeated pages | [CueTax read budget ZIP](https://github.com/aevumworks/cuetax/archive/ea9f2e56f351890b2c4e6503a6a3602e0e1272aa.zip) | `python -S -B verify_trial.py cuetax-read-budget cuetax.zip` |
@@ -221,3 +222,18 @@ agrees; the approved contract and stage artifacts remain unchanged.
 No producer, provider, account, SDK or API is executed. This is a
 development-source trial, not a released CLI package.
 [Verified receipt](quickstart-batch-roster-replay.json).
+
+
+### Twentieth entry: explicit upload byte range
+
+Try a fictional 27-byte source with an approved 14-byte remainder.
+The exact pinned program independently parses synthetic MIME bodies
+and runs the actual compiler and receiver CLIs. Eight verdicts:
+approved remainder matches, same-length wrong slice, entire file,
+duplicate/missing file parts and wrong purpose differ; out-of-bounds
+intent and wrong contract pin are unavailable. Source and approved
+contract remain unchanged. No SDK, actual HTTP, account or paid API.
+[Verified source ZIP receipt](quickstart-multipart-scope-replay.json).
+The separate [native SDK evidence](https://github.com/aevumworks/handoffcut/blob/4b9e583322f5aa4d185c6a2a6da038cfae99c20d/examples/OPENAI-MULTIPART-FILE-RANGE.md)
+observes actual request bytes from 20 offline SDK calls; this local
+trial is a teaching fixture, not a claim of actual provider storage.

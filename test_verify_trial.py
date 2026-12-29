@@ -35,7 +35,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -64,6 +64,19 @@ class TrialTests(unittest.TestCase):
         self.assertFalse(verify_trial.same_value([{"count":1.0}],[{"count":1}]))
         self.assertFalse(verify_trial.same_value({"a":None},{}))
         self.assertTrue(verify_trial.same_value({"x":[False,1,None],"y":"abc"},{"y":"abc","x":[False,1,None]}))
+
+    def test_multipart_scope_pins_exact_verdicts(self):
+        item=verify_trial.CATALOG["handoffcut-multipart-scope"]
+        expect=item["expect"]
+        self.assertEqual(item["repository"],"handoffcut")
+        self.assertEqual((expect["source_bytes"],expect["selected_offset"],expect["selected_bytes"]),(27,13,14))
+        self.assertEqual(set(expect["verdicts"]),{"approved_remaining","unexpected_whole","same_length_wrong_slice","duplicate_selected","missing_file","wrong_purpose","out_of_bounds","wrong_contract_pin"})
+        self.assertEqual(expect["verdicts"]["approved_remaining"],0)
+        self.assertEqual(expect["verdicts"]["same_length_wrong_slice"],1)
+        self.assertEqual(expect["verdicts"]["out_of_bounds"],2)
+        self.assertTrue(expect["source_and_contract_unchanged"])
+        fake=dict(expect["verdicts"],approved_remaining=False)
+        self.assertFalse(verify_trial.same_value(fake,expect["verdicts"]))
 
     def test_batch_roster_trial_pins_count_and_identity_verdicts(self):
         item=verify_trial.CATALOG["batchreceipt-jsonl-roster"]["expect"]
