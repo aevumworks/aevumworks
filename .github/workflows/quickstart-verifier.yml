@@ -8,6 +8,7 @@ on:
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
+      - "quickstart-statistical-evidence-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -16,6 +17,7 @@ on:
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
+      - "quickstart-statistical-evidence-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,3 +55,9 @@ jobs:
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/ranklineage/zip/5c8ba571b627c9cae2e9bd736671d5886b7f6170 -o ranklineage-reviewed.zip
           python -S -B verify_trial.py ranklineage-qdq ranklineage-reviewed.zip > qdq.json
           python -c "import json; assert json.load(open('qdq.json', encoding='utf-8-sig')) == json.load(open('quickstart-qdq-replay.json'))"
+      - name: Verify captured statistical evidence ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/ranklineage/zip/690bb5cf0fba523d8363ce9aa88dd14b703b0519 -o ranklineage-statistics.zip
+          python -S -B verify_trial.py ranklineage-statistical-evidence ranklineage-statistics.zip > statistics.json
+          python -c "import json; assert json.load(open('statistics.json', encoding='utf-8-sig')) == json.load(open('quickstart-statistical-evidence-replay.json'))"

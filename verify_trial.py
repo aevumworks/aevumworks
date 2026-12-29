@@ -136,6 +136,17 @@ with TemporaryDirectory(prefix="batch-roster-trial-") as td:
 '''
 
 CATALOG={
+    "ranklineage-statistical-evidence":{
+        "repository":"ranklineage",
+        "commit":"690bb5cf0fba523d8363ce9aa88dd14b703b0519",
+        "sha256":"72f3527261ba197ff763e0f07f59afffa4c433c62fc0a06796fa83135ad53b20",
+        "args":["try_statistical_evidence.py"],
+        "expect":{"scope":"captured_native_no_install_acceptance_trial","large_csv":False,"cli_invocations":5,
+                  "cases":[{"case":case,"exit":code,"verdict":verdict} for case,code,verdict in (
+                      ("native_grouped_undersized",1,"reject"),("native_scalar_control",0,"pass"),
+                      ("native_range_contiguous",0,"pass"),("native_range_halves",1,"reject"),
+                      ("native_range_interleaved",0,"pass"))]},
+    },
     "ranklineage-qdq":{
         "repository":"ranklineage",
         "commit":"5c8ba571b627c9cae2e9bd736671d5886b7f6170",
@@ -396,6 +407,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "ranklineage-statistical-evidence":"A successful aggregate ignores minimum evidence or overflows on chunks",
     "ranklineage-qdq":"Correct quantization changes selected IDs or their order",
     "handoffcut-multipart-scope":"A file upload succeeds but its actual byte range differs from approval",
     "batchreceipt-jsonl-roster":"Fifty thousand JSONL rows hide a missing ID and a duplicate",

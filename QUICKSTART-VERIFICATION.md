@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| An aggregate succeeds but ignores minimum valid count or overflows on chunks | [RankLineage statistics ZIP](https://github.com/aevumworks/ranklineage/archive/690bb5cf0fba523d8363ce9aa88dd14b703b0519.zip) | `python -S -B verify_trial.py ranklineage-statistical-evidence ranklineage.zip` |
 | Correct quantization changes which IDs are selected or their order | [RankLineage QDQ ZIP](https://github.com/aevumworks/ranklineage/archive/5c8ba571b627c9cae2e9bd736671d5886b7f6170.zip) | `python -S -B verify_trial.py ranklineage-qdq ranklineage.zip` |
 | Multipart upload succeeds but sends the wrong byte range | [HandoffCut byte-range ZIP](https://github.com/aevumworks/handoffcut/archive/4b9e583322f5aa4d185c6a2a6da038cfae99c20d.zip) | `python -S -B verify_trial.py handoffcut-multipart-scope handoffcut.zip` |
 | 50,000 valid JSONL rows can still hide an omitted and repeated identity | [BatchReceipt exact roster ZIP](https://github.com/aevumworks/batchreceipt/archive/609564bcba45bdf89cd0a8b0ed6e1fcced7b016d.zip) | `python -S -B verify_trial.py batchreceipt-jsonl-roster batchreceipt.zip` |
@@ -255,3 +256,20 @@ The separate [actual native ONNX experiment](https://github.com/aevumworks/rankl
 observed 19,683 boundary-heavy decisions per engine, zero conformance
 failures, 5,887 membership changes and 4,112 order-only changes. These
 are constructed cases, not real-model accuracy rates.
+
+
+### Twenty-second entry: statistical evidence
+
+A captured native grouped aggregate gives a value despite too few valid
+samples. A second captured result reports impossible population excess
+kurtosis when the same integer values are split into two chunks.
+The independently downloaded fixed source ZIP executes the actual
+minimum-count and kurtosis receipt CLIs against five captured native
+observations: reject, pass, pass, reject, pass. No Arrow, NumPy,
+provider, account or API is used by the trial.
+[Verified receipt](quickstart-statistical-evidence-replay.json).
+
+An optional `python -S -B try_statistical_evidence.py --large-csv`
+inside the extracted pinned RankLineage ZIP reproduces the same
+2,097,152-row fictional CSV and three further receipt checks, not a new
+native Arrow run. [Full source trial and native evidence](https://github.com/aevumworks/ranklineage/blob/690bb5cf0fba523d8363ce9aa88dd14b703b0519/STATISTICAL-EVIDENCE-TRIAL.md).
