@@ -30,10 +30,20 @@ jobs:
       - name: Create independent fictional recipient folders
         shell: bash
         run: python -B examples/packreceipt-action/prepare.py
+      - name: Replay a CRLF checkout with and without approval attributes
+        run: python -B examples/packreceipt-action/prepare-checkout.py
+      - id: batch-unavailable
+        continue-on-error: true
+        uses: aevumworks/batchreceipt@9d4e40588a89e84be26860b34285e22100ce66a9
+        with:
+          contract: pack-demo/approval-checkout/plain/contract.json
+          contract-sha256: 221d00e2fafa141e99a79a272b5bee3deaa320c5018f34e3eb859afd1adf3e11
+          stage: pack-demo/exact
+          report: pack-demo/reports/batch-unavailable.json
       - id: batch-exact
         uses: aevumworks/batchreceipt@9d4e40588a89e84be26860b34285e22100ce66a9
         with:
-          contract: examples/packreceipt-action/contract.json
+          contract: pack-demo/approval-checkout/preserved/contract.json
           contract-sha256: 221d00e2fafa141e99a79a272b5bee3deaa320c5018f34e3eb859afd1adf3e11
           stage: pack-demo/exact
           report: pack-demo/reports/batch-exact.json
@@ -52,10 +62,19 @@ jobs:
           contract-sha256: 221d00e2fafa141e99a79a272b5bee3deaa320c5018f34e3eb859afd1adf3e11
           stage: pack-demo/changed
           report: pack-demo/reports/batch-changed.json
+      - id: pack-unavailable
+        continue-on-error: true
+        uses: aevumworks/packreceipt@95c8897171a5acb6fd7b579123445d597aa9a280
+        with:
+          manifest: pack-demo/approval-checkout/plain/manifest.json
+          manifest-sha256: 6fef030cabc3e42f80aaf08542f0af4de88d2f314317554b57e90cc2743662a8
+          folder: pack-demo/exact
+          html: pack-demo/reports/unavailable.html
+          json: pack-demo/reports/unavailable.json
       - id: exact
         uses: aevumworks/packreceipt@95c8897171a5acb6fd7b579123445d597aa9a280
         with:
-          manifest: examples/packreceipt-action/approved.json
+          manifest: pack-demo/approval-checkout/preserved/manifest.json
           manifest-sha256: 6fef030cabc3e42f80aaf08542f0af4de88d2f314317554b57e90cc2743662a8
           folder: pack-demo/exact
           html: pack-demo/reports/exact.html
@@ -81,6 +100,12 @@ jobs:
       - name: Require remote action result and unchanged manifest
         shell: bash
         env:
+          BATCH_UNAVAILABLE: ${{ steps.batch-unavailable.outputs.exit-code }}
+          BATCH_UNAVAILABLE_VERDICT: ${{ steps.batch-unavailable.outputs.verdict }}
+          BATCH_UNAVAILABLE_OUTCOME: ${{ steps.batch-unavailable.outcome }}
+          PACK_UNAVAILABLE: ${{ steps.pack-unavailable.outputs.exit-code }}
+          PACK_UNAVAILABLE_VERDICT: ${{ steps.pack-unavailable.outputs.verdict }}
+          PACK_UNAVAILABLE_OUTCOME: ${{ steps.pack-unavailable.outcome }}
           BATCH_EXACT: ${{ steps.batch-exact.outputs.exit-code }}
           BATCH_MISSING: ${{ steps.batch-missing.outputs.exit-code }}
           BATCH_MISSING_OUTCOME: ${{ steps.batch-missing.outcome }}
