@@ -9,6 +9,7 @@ on:
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
       - "quickstart-statistical-evidence-replay.json"
+      - "quickstart-context-proposal-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -18,6 +19,7 @@ on:
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
       - "quickstart-statistical-evidence-replay.json"
+      - "quickstart-context-proposal-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -61,3 +63,9 @@ jobs:
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/ranklineage/zip/690bb5cf0fba523d8363ce9aa88dd14b703b0519 -o ranklineage-statistics.zip
           python -S -B verify_trial.py ranklineage-statistical-evidence ranklineage-statistics.zip > statistics.json
           python -c "import json; assert json.load(open('statistics.json', encoding='utf-8-sig')) == json.load(open('quickstart-statistical-evidence-replay.json'))"
+      - name: Verify exact context proposal ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/handoffcut/zip/a29ac258455c46727ddadd8f1e96253f3ad9f02e -o handoffcut-context.zip
+          python -S -B verify_trial.py handoffcut-context-proposal handoffcut-context.zip > context.json
+          python -c "import json; assert json.load(open('context.json', encoding='utf-8-sig')) == json.load(open('quickstart-context-proposal-replay.json'))"

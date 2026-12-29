@@ -35,7 +35,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -64,6 +64,16 @@ class TrialTests(unittest.TestCase):
         self.assertFalse(verify_trial.same_value([{"count":1.0}],[{"count":1}]))
         self.assertFalse(verify_trial.same_value({"a":None},{}))
         self.assertTrue(verify_trial.same_value({"x":[False,1,None],"y":"abc"},{"y":"abc","x":[False,1,None]}))
+
+    def test_context_proposal_pins_explicit_approval_boundary(self):
+        expected=verify_trial.CATALOG["handoffcut-context-proposal"]["expect"]
+        self.assertEqual([c["exit"] for c in expected["cases"]],[0,2,2,2,0,2,0,0,1])
+        self.assertTrue(expected["old_proposal_preserved"])
+        self.assertTrue(expected["explicit_new_approval_required"])
+        self.assertFalse(expected["execution_authorized"])
+        self.assertNotEqual(expected["old_proposal_sha256"],expected["new_proposal_sha256"])
+        changed=dict(expected,execution_authorized=0)
+        self.assertFalse(verify_trial.same_value(changed,expected))
 
     def test_statistical_evidence_trial_pins_actual_capture_verdicts(self):
         item=verify_trial.CATALOG["ranklineage-statistical-evidence"]

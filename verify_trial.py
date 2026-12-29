@@ -136,6 +136,18 @@ with TemporaryDirectory(prefix="batch-roster-trial-") as td:
 '''
 
 CATALOG={
+    "handoffcut-context-proposal":{
+        "repository":"handoffcut",
+        "commit":"a29ac258455c46727ddadd8f1e96253f3ad9f02e",
+        "sha256":"cc4902ea398e471674246b94159c0cd0f0eb007c83b33da204ad9724e7eee332",
+        "args":["examples/try-context-proposal.py"],
+        "expect":{"old_proposal_sha256":"0a59a84ca01d6096e503d1f5686b85b226f8923fcf76fb4a49432889e04f7ef3","new_proposal_sha256":"2185aa721573e324376f3a17f622bf602604f5b6933a83bce4bc59639e74e2e3",
+                  "old_proposal_preserved":True,"explicit_new_approval_required":True,"execution_authorized":False,
+                  "cases":[{"case":case,"exit":code} for case,code in (
+                    ("propose",0),("proposal_cannot_overwrite",2),("missing_approval",2),("stale_source",2),
+                    ("new_proposal",0),("old_approval_does_not_apply",2),("explicit_new_approval",0),
+                    ("independent_verification",0),("old_roster_refused",1))]},
+    },
     "ranklineage-statistical-evidence":{
         "repository":"ranklineage",
         "commit":"690bb5cf0fba523d8363ce9aa88dd14b703b0519",
@@ -407,6 +419,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "handoffcut-context-proposal":"A changed context source must not silently inherit an older approval",
     "ranklineage-statistical-evidence":"A successful aggregate ignores minimum evidence or overflows on chunks",
     "ranklineage-qdq":"Correct quantization changes selected IDs or their order",
     "handoffcut-multipart-scope":"A file upload succeeds but its actual byte range differs from approval",

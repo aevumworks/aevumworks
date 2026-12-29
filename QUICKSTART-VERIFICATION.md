@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| A changed context source must not silently inherit an older approval | [HandoffCut context ZIP](https://github.com/aevumworks/handoffcut/archive/a29ac258455c46727ddadd8f1e96253f3ad9f02e.zip) | `python -S -B verify_trial.py handoffcut-context-proposal handoffcut.zip` |
 | An aggregate succeeds but ignores minimum valid count or overflows on chunks | [RankLineage statistics ZIP](https://github.com/aevumworks/ranklineage/archive/690bb5cf0fba523d8363ce9aa88dd14b703b0519.zip) | `python -S -B verify_trial.py ranklineage-statistical-evidence ranklineage.zip` |
 | Correct quantization changes which IDs are selected or their order | [RankLineage QDQ ZIP](https://github.com/aevumworks/ranklineage/archive/5c8ba571b627c9cae2e9bd736671d5886b7f6170.zip) | `python -S -B verify_trial.py ranklineage-qdq ranklineage.zip` |
 | Multipart upload succeeds but sends the wrong byte range | [HandoffCut byte-range ZIP](https://github.com/aevumworks/handoffcut/archive/4b9e583322f5aa4d185c6a2a6da038cfae99c20d.zip) | `python -S -B verify_trial.py handoffcut-multipart-scope handoffcut.zip` |
@@ -273,3 +274,18 @@ An optional `python -S -B try_statistical_evidence.py --large-csv`
 inside the extracted pinned RankLineage ZIP reproduces the same
 2,097,152-row fictional CSV and three further receipt checks, not a new
 native Arrow run. [Full source trial and native evidence](https://github.com/aevumworks/ranklineage/blob/690bb5cf0fba523d8363ce9aa88dd14b703b0519/STATISTICAL-EVIDENCE-TRIAL.md).
+
+
+### Twenty-third entry: exact context approval
+
+An actual dependency-free local workflow proposes an ordered context
+roster, refuses an overwrite and missing approval, refuses a changed
+document with the old digest, and only compiles after a separately selected
+new approval digest. The earlier proposal remains unchanged. The
+receiver accepts the new bundle and refuses it against the old roster.
+Nine real CLI controls: 0, 2, 2, 2, 0, 2, 0, 0, 1.
+[Verified receipt](quickstart-context-proposal-replay.json).
+
+Only fictional files are created in a temporary directory. No model,
+agent task, network service or execution approval is requested.
+[Source workflow and practical usage](https://github.com/aevumworks/handoffcut/blob/a29ac258455c46727ddadd8f1e96253f3ad9f02e/examples/GEMINI-FLAT-MEMORY.md#propose-the-ordered-roster-without-manually-assembling-hashes).
