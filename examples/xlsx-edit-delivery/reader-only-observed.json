@@ -1,0 +1,158 @@
+{
+  "outcomes": [
+    {
+      "first": {
+        "cases": [
+          {
+            "b_checks": {
+              "cells": "match",
+              "edit-policy": "match",
+              "print-scope": "match"
+            },
+            "b_inventory": "present",
+            "case": "complete",
+            "exit": 0
+          },
+          {
+            "b_checks": {
+              "cells": "different",
+              "edit-policy": "different",
+              "print-scope": "match"
+            },
+            "b_inventory": "present",
+            "case": "changed",
+            "exit": 1
+          },
+          {
+            "b_checks": {
+              "cells": "not_run",
+              "edit-policy": "not_run",
+              "print-scope": "not_run"
+            },
+            "b_inventory": "missing",
+            "case": "missing",
+            "exit": 1
+          }
+        ],
+        "demo_ok": true,
+        "fixtures_unchanged": true,
+        "producer_executed": false
+      },
+      "optimized": false,
+      "second": {
+        "cases": [
+          {
+            "a": "unchanged_accepted",
+            "b": "recovered",
+            "case": "fixed_only",
+            "current_exit": 0,
+            "reconciliation_exit": 0
+          },
+          {
+            "a": "changed_still_matching",
+            "b": "recovered",
+            "case": "fixed_plus_metadata_change",
+            "current_exit": 0,
+            "reconciliation_exit": 1
+          },
+          {
+            "a": "unchanged_accepted",
+            "b": "unresolved",
+            "case": "missing_b",
+            "current_exit": 1,
+            "reconciliation_exit": 1
+          },
+          {
+            "a": "unavailable",
+            "b": "recovered",
+            "case": "unreadable_a",
+            "current_exit": 2,
+            "reconciliation_exit": 2
+          }
+        ],
+        "demo_ok": true,
+        "fixtures_unchanged": true,
+        "producer_executed": false
+      }
+    },
+    {
+      "first": {
+        "cases": [
+          {
+            "b_checks": {
+              "cells": "match",
+              "edit-policy": "match",
+              "print-scope": "match"
+            },
+            "b_inventory": "present",
+            "case": "complete",
+            "exit": 0
+          },
+          {
+            "b_checks": {
+              "cells": "different",
+              "edit-policy": "different",
+              "print-scope": "match"
+            },
+            "b_inventory": "present",
+            "case": "changed",
+            "exit": 1
+          },
+          {
+            "b_checks": {
+              "cells": "not_run",
+              "edit-policy": "not_run",
+              "print-scope": "not_run"
+            },
+            "b_inventory": "missing",
+            "case": "missing",
+            "exit": 1
+          }
+        ],
+        "demo_ok": true,
+        "fixtures_unchanged": true,
+        "producer_executed": false
+      },
+      "optimized": true,
+      "second": {
+        "cases": [
+          {
+            "a": "unchanged_accepted",
+            "b": "recovered",
+            "case": "fixed_only",
+            "current_exit": 0,
+            "reconciliation_exit": 0
+          },
+          {
+            "a": "changed_still_matching",
+            "b": "recovered",
+            "case": "fixed_plus_metadata_change",
+            "current_exit": 0,
+            "reconciliation_exit": 1
+          },
+          {
+            "a": "unchanged_accepted",
+            "b": "unresolved",
+            "case": "missing_b",
+            "current_exit": 1,
+            "reconciliation_exit": 1
+          },
+          {
+            "a": "unavailable",
+            "b": "recovered",
+            "case": "unreadable_a",
+            "current_exit": 2,
+            "reconciliation_exit": 2
+          }
+        ],
+        "demo_ok": true,
+        "fixtures_unchanged": true,
+        "producer_executed": false
+      }
+    }
+  ],
+  "pandas_installed": false,
+  "reader": "openpyxl==3.1.5",
+  "source_sha256": "510d27de6de946049a62967a7fe3c159d9bf496e6c8c086fe43fc2dc2e4ee029",
+  "writer_installed": false
+}

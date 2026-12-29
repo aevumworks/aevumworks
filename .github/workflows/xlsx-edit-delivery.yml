@@ -34,3 +34,26 @@ jobs:
         run: |
           python -B examples/xlsx-edit-delivery/check.py batch.zip > actual.json
           python -B -c "import json; a=json.load(open('actual.json',encoding='utf-8-sig')); b=json.load(open('examples/xlsx-edit-delivery/observed.json')); assert a==b"
+  reader-only:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.12"
+      - name: Qualify fixed ZIP with only the workbook reader
+        shell: bash
+        run: |
+          python -m venv .reader
+          if [ "$RUNNER_OS" = Windows ]; then py=.reader/Scripts/python.exe; else py=.reader/bin/python; fi
+          "$py" -m pip install openpyxl==3.1.5 et-xmlfile==2.0.0
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/batchreceipt/zip/770c7b471d6e91891cf0ea62857d205438cac3d7 -o batchreceipt.zip
+          "$py" -B examples/xlsx-edit-delivery/reader_only.py batchreceipt.zip > reader-only.json
+          "$py" -B -c "import json; a=json.load(open('reader-only.json',encoding='utf-8')); b=json.load(open('examples/xlsx-edit-delivery/reader-only-observed.json',encoding='utf-8')); raise SystemExit(0 if a==b else 1)"

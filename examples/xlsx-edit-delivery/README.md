@@ -45,3 +45,37 @@ This is a concrete local QA recipe (fictional reports only), not a generic
 spreadsheet security/permission enforcement audit, formula recalculation
 engine, or visual print review. No automatic repair, overwrite, retry,
 deletion, upload or other external action is authorized.
+
+## Start with included workbooks (reader-only)
+
+[Download this fixed BatchReceipt ZIP](https://github.com/aevumworks/batchreceipt/archive/770c7b471d6e91891cf0ea62857d205438cac3d7.zip),
+extract it, and from that folder use a fresh Python 3.12 virtual
+environment with only `openpyxl==3.1.5` (plus its dependency
+`et-xmlfile==2.0.0`). No XlsxWriter or pandas is needed.
+
+```sh
+python -m pip install openpyxl==3.1.5 et-xmlfile==2.0.0
+python -B -m examples.try_xlsx_batch
+python -B -m examples.try_xlsx_resubmission
+```
+
+The first command-line demo has three actual delivered-file cases. The
+second reviews four actual resubmissions: correct repair, repair plus
+a changed previously accepted workbook title, missing and unreadable
+files. Both are read-only against the included source fixtures. A
+single-round receipt can return exit 0 for the repair plus metadata
+change, while reconciliation returns 1 to ask for snapshot review.
+It does not claim the changed title damages selected cell intent.
+
+The independent downstream qualification requires a reader-only
+virtual environment, verifies the ZIP hash, runs both real tools in
+normal and optimized Python and checks the independently authored
+expected outcomes. From the profile source root and that reader-only
+environment:
+
+```sh
+python -B examples/xlsx-edit-delivery/reader_only.py batchreceipt.zip
+```
+
+[Recorded results](reader-only-observed.json) and the
+[Linux/Windows reader-only CI](../../.github/workflows/xlsx-edit-delivery.yml).
