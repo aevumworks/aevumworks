@@ -1,0 +1,39 @@
+name: Verify first-run source ZIP entry
+on:
+  push:
+    paths:
+      - ".github/workflows/quickstart-verifier.yml"
+      - "verify_trial.py"
+      - "test_verify_trial.py"
+      - "quickstart-batch-roster-replay.json"
+  pull_request:
+    paths:
+      - ".github/workflows/quickstart-verifier.yml"
+      - "verify_trial.py"
+      - "test_verify_trial.py"
+      - "quickstart-batch-roster-replay.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check verifier rules and catalog
+        run: python -S -B -m unittest test_verify_trial -v
+      - name: Retrieve reviewed source and verify its stated behavior
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/batchreceipt/zip/609564bcba45bdf89cd0a8b0ed6e1fcced7b016d -o batchreceipt-reviewed.zip
+          python -S -B verify_trial.py batchreceipt-jsonl-roster batchreceipt-reviewed.zip > actual.json
+          python -c "import json; assert json.load(open('actual.json', encoding='utf-8-sig')) == json.load(open('quickstart-batch-roster-replay.json'))"

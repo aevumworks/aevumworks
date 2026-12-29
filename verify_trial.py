@@ -87,7 +87,68 @@ print(json.dumps({"row_order_invariant":result==reversed_result,"oracle":oracle,
     "independent_denominator":result["independent_denominator"],"paired_denominator":result["paired_denominator"]}))
 '''
 
+BATCH_ROSTER_TRIAL_PROGRAM=r'''
+import csv,hashlib,json,subprocess,sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from collections import Counter
+
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def cli(*args):
+    return subprocess.run([sys.executable,"-E","-S","-B","batchreceipt.py",*map(str,args)],
+                          capture_output=True,timeout=30)
+with TemporaryDirectory(prefix="batch-roster-trial-") as td:
+    root=Path(td);table=root/"approved.csv";contract=root/"approved.json"
+    ids=[f"REQ-{i:05d}" for i in range(50000)]
+    roster=json.dumps(ids,separators=(",",":"))
+    with table.open("w",encoding="utf8",newline="") as stream:
+        writer=csv.writer(stream)
+        writer.writerow(["input_id","path","kind","jsonl_identity_key","expected_jsonl_ids_json"])
+        writer.writerow(["batch","results.jsonl","jsonl","custom_id",roster])
+    table_pin=sha(table)
+    refused=cli("--compile-contract",table,"--out",contract)
+    default_refused=refused.returncode==2 and not contract.exists()
+    compiled=cli("--compile-contract",table,"--out",contract,"--csv-field-limit",len(roster))
+    if compiled.returncode:raise RuntimeError("approved contract compilation failed")
+    pin=sha(contract)
+    compiled_exact=json.loads(contract.read_bytes())["inputs"][0]["artifacts"][0]["expected_jsonl_ids"]==ids
+    count_only=root/"count-only.json"
+    count_only.write_text(json.dumps({"version":1,"inputs":[{"id":"batch","artifacts":[
+        {"path":"results.jsonl","kind":"jsonl","expected_rows":len(ids)}]}]}),encoding="utf8")
+    cases=[]
+    for name,values in (("reordered",list(reversed(ids))),("missing_and_duplicate",ids[:-1]+[ids[0]])):
+        stage=root/name;stage.mkdir();artifact=stage/"results.jsonl"
+        with artifact.open("w",encoding="utf8",newline="\n") as stream:
+            for value in values:stream.write(json.dumps({"custom_id":value},separators=(",",":"))+"\n")
+        before=sha(artifact)
+        with artifact.open(encoding="utf8") as stream:observed=Counter(json.loads(line)["custom_id"] for line in stream)
+        oracle=observed==Counter(ids)
+        simple=cli("--verify-stage","--contract",count_only,"--stage",stage,"--require-contract-sha256",sha(count_only))
+        exact=cli("--verify-stage","--contract",contract,"--stage",stage,"--require-contract-sha256",pin)
+        d=json.loads(exact.stdout)
+        cases.append({"case":name,"count_only_exit":simple.returncode,"roster_exit":exact.returncode,
+                      "roster_status":d["inputs"][0]["artifacts"][0]["status"],
+                      "oracle_matched":oracle,"artifact_unchanged":sha(artifact)==before,
+                      "producer_executed":d["producer_executed"]})
+    print(json.dumps({"ids":len(ids),"field_characters":len(roster),"default_refused_without_output":default_refused,
+                      "compiled_exact":compiled_exact,"approval_unchanged":sha(table)==table_pin and sha(contract)==pin,
+                      "cases":cases}))
+'''
+
 CATALOG={
+    "batchreceipt-jsonl-roster":{
+        "repository":"batchreceipt",
+        "commit":"609564bcba45bdf89cd0a8b0ed6e1fcced7b016d",
+        "sha256":"1d05dd14e0c360a62c989876f594c61451f341555694d07094138d207a2ac1f2",
+        "args":["-c",BATCH_ROSTER_TRIAL_PROGRAM],
+        "expect":{"ids":50000,"field_characters":600001,"default_refused_without_output":True,
+                  "compiled_exact":True,"approval_unchanged":True,
+                  "cases":[
+                      {"case":"reordered","count_only_exit":0,"roster_exit":0,"roster_status":"ok",
+                       "oracle_matched":True,"artifact_unchanged":True,"producer_executed":False},
+                      {"case":"missing_and_duplicate","count_only_exit":0,"roster_exit":1,"roster_status":"wrong_jsonl_ids",
+                       "oracle_matched":False,"artifact_unchanged":True,"producer_executed":False}]},
+    },
     "ranklineage-paired":{
         "repository":"ranklineage",
         "commit":"586221cfeacf22a2a1cbabb2ba0b4c8d63f4f7ef",
@@ -309,6 +370,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "batchreceipt-jsonl-roster":"Fifty thousand JSONL rows hide a missing ID and a duplicate",
     "ranklineage-paired":"Shared benchmark starts versus independent draws change exact rank intervals",
     "handoffcut-first-action":"A correction arrives after the first tool, or the action differs from approved raw arguments",
     "handoffcut-turn-prefix":"An automatic tool continuation changes earlier conversation turns",

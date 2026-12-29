@@ -35,7 +35,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
+        self.assertEqual(set(verify_trial.CATALOG),{"batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -64,6 +64,16 @@ class TrialTests(unittest.TestCase):
         self.assertFalse(verify_trial.same_value([{"count":1.0}],[{"count":1}]))
         self.assertFalse(verify_trial.same_value({"a":None},{}))
         self.assertTrue(verify_trial.same_value({"x":[False,1,None],"y":"abc"},{"y":"abc","x":[False,1,None]}))
+
+    def test_batch_roster_trial_pins_count_and_identity_verdicts(self):
+        item=verify_trial.CATALOG["batchreceipt-jsonl-roster"]["expect"]
+        self.assertEqual(item["ids"],50000)
+        self.assertEqual(item["field_characters"],600001)
+        self.assertTrue(item["default_refused_without_output"])
+        self.assertEqual([v["count_only_exit"] for v in item["cases"]],[0,0])
+        self.assertEqual([v["roster_exit"] for v in item["cases"]],[0,1])
+        self.assertEqual([v["oracle_matched"] for v in item["cases"]],[True,False])
+        self.assertEqual([v["producer_executed"] for v in item["cases"]],[False,False])
 
     def test_paired_rank_trial_pins_exact_masses_and_design(self):
         item=verify_trial.CATALOG["ranklineage-paired"]["expect"]

@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| 50,000 valid JSONL rows can still hide an omitted and repeated identity | [BatchReceipt exact roster ZIP](https://github.com/aevumworks/batchreceipt/archive/609564bcba45bdf89cd0a8b0ed6e1fcced7b016d.zip) | `python -S -B verify_trial.py batchreceipt-jsonl-roster batchreceipt.zip` |
 | Shared benchmark starts versus independent draws change exact rank intervals | [RankLineage exact rank ZIP](https://github.com/aevumworks/ranklineage/archive/586221cfeacf22a2a1cbabb2ba0b4c8d63f4f7ef.zip) | `python -S -B verify_trial.py ranklineage-paired ranklineage.zip` |
 | A finite source read degenerates into one-byte micro-progress or repeated pages | [CueTax read budget ZIP](https://github.com/aevumworks/cuetax/archive/ea9f2e56f351890b2c4e6503a6a3602e0e1272aa.zip) | `python -S -B verify_trial.py cuetax-read-budget cuetax.zip` |
 | GGUF overlapping, unaligned or out-of-file tensor ranges | [PackReceipt GGUF ZIP](https://github.com/aevumworks/packreceipt/archive/f2a6683b0accfe4eb876e2f587c8e9bf491e1099.zip) | `python -S -B verify_trial.py packreceipt-gguf packreceipt.zip` |
@@ -207,3 +208,16 @@ design, not population confidence or universal model superiority.
 [Observed trial receipt](quickstart-rank-design-replay.json) (December 29,
 2026, Python 3.12.16). This is an additional pinned entry, not a repeat of the
 previous seventeen-source replay.
+
+
+The BatchReceipt 50,000-record roster ZIP was independently downloaded
+and replayed on December 29, 2026. A machine-generated CSV contains a
+600,001-character explicit approved ID array: the default compiler
+refuses it without creating output, and the explicit field budget
+compiles exactly those IDs. In a fresh read-only stage, reversed order
+passes and a same-row-count stream with one missing ID and one duplicate
+fails. Count-only checks pass both. A separate Python Counter oracle
+agrees; the approved contract and stage artifacts remain unchanged.
+No producer, provider, account, SDK or API is executed. This is a
+development-source trial, not a released CLI package.
+[Verified receipt](quickstart-batch-roster-replay.json).
