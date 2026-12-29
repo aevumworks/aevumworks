@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Shared benchmark starts versus independent draws change exact rank intervals | [RankLineage exact rank ZIP](https://github.com/aevumworks/ranklineage/archive/586221cfeacf22a2a1cbabb2ba0b4c8d63f4f7ef.zip) | `python -S -B verify_trial.py ranklineage-paired ranklineage.zip` |
 | A finite source read degenerates into one-byte micro-progress or repeated pages | [CueTax read budget ZIP](https://github.com/aevumworks/cuetax/archive/ea9f2e56f351890b2c4e6503a6a3602e0e1272aa.zip) | `python -S -B verify_trial.py cuetax-read-budget cuetax.zip` |
 | GGUF overlapping, unaligned or out-of-file tensor ranges | [PackReceipt GGUF ZIP](https://github.com/aevumworks/packreceipt/archive/f2a6683b0accfe4eb876e2f587c8e9bf491e1099.zip) | `python -S -B verify_trial.py packreceipt-gguf packreceipt.zip` |
 | Old audio or terminal envelopes survive a speaker interruption | [OnsetWitness receiver trial ZIP](https://github.com/aevumworks/onsetwitness/archive/c04455fd7c01da30e8493fc88923da3799ba0949.zip) | `python -S -B verify_trial.py onsetwitness-voice-floor onsetwitness.zip` |
@@ -191,3 +192,18 @@ The first-action entry independently checks twelve actual CLI verdicts (one matc
 ### Full catalog strict-type replay
 
 The verifier now recursively compares selected JSON values with exact types, so a nested `false` cannot stand in for an integer exit code 0 and a float 1.0 cannot stand in for an integer 1. On December 29, 2026 at 01:47 Beijing, all seventeen fixed source ZIPs were independently re-downloaded and replayed with the stricter verifier on Linux/Python 3.12.16. Every selected result matched, and all seventeen verifier tests passed. The [replay roster](quickstart-strict-replay.json) records each exact source and archive hash. No third-party package installation, provider calls or automatic dispatch was required for those catalog entries.
+
+
+### Eighteenth entry: exact rank designs
+
+A four-row fictional benchmark has model A scores 1 and 3, and model B scores
+0 and 2 at the same two starts. With aligned resampling A always ranks first,
+while independent resampling introduces rank uncertainty for both. The local
+ZIP trial checks exact integer masses against independent enumeration of all
+16 independent and 4 paired outcomes, and checks row-order invariance.
+Neither model nor game runs. This is about the chosen empirical resampling
+design, not population confidence or universal model superiority.
+
+[Observed trial receipt](quickstart-rank-design-replay.json) (December 29,
+2026, Python 3.12.16). This is an additional pinned entry, not a repeat of the
+previous seventeen-source replay.

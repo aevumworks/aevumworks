@@ -35,7 +35,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
+        self.assertEqual(set(verify_trial.CATALOG),{"ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -64,6 +64,18 @@ class TrialTests(unittest.TestCase):
         self.assertFalse(verify_trial.same_value([{"count":1.0}],[{"count":1}]))
         self.assertFalse(verify_trial.same_value({"a":None},{}))
         self.assertTrue(verify_trial.same_value({"x":[False,1,None],"y":"abc"},{"y":"abc","x":[False,1,None]}))
+
+    def test_paired_rank_trial_pins_exact_masses_and_design(self):
+        item=verify_trial.CATALOG["ranklineage-paired"]["expect"]
+        self.assertTrue(item["row_order_invariant"])
+        self.assertEqual(item["independent_denominator"],"16")
+        self.assertEqual(item["paired_denominator"],"4")
+        self.assertEqual(item["independent"]["A"]["rank_counts"],["15","1"])
+        self.assertEqual(item["paired"]["A"]["interval_90"],[1,1])
+        self.assertEqual(item["paired"]["B"]["interval_90"],[2,2])
+        for kind in ("independent","paired"):
+            self.assertEqual(item["oracle"][kind],
+                             {m:s["rank_counts"] for m,s in item[kind].items()})
 
     def test_first_action_pins_all_twelve_ordered_verdicts(self):
         entry=verify_trial.CATALOG["handoffcut-first-action"]

@@ -18,10 +18,10 @@ counterexamples instead of a successful exit code alone.
 | Check whether each batch job actually delivered the right report | [**BatchReceipt**](https://github.com/aevumworks/batchreceipt) · [Workbook demo ZIP](https://github.com/aevumworks/batchreceipt/archive/4db038b80242b545aa39bec1c12d09906420392b.zip): extract, install openpyxl 3.1.5, run `python -B -m examples.try_xlsx_batch`. Three real-file fixtures, no Office/API. |
 | Check whether an AI tool call really finished | [**HandoffCut**](https://github.com/aevumworks/handoffcut) · [Tool handoff ZIP](https://github.com/aevumworks/handoffcut/archive/9226b5cebac7be081c92ba9322e9ea5b1227e49a.zip): extract, run `python -S -B examples/try-tool-handoff.py`. Nine verdicts, Python only. [Artifact + task completion gate](examples/agent-task-delivery/README.md). |
 | Verify the package or files that reached a recipient | [**PackReceipt**](https://github.com/aevumworks/packreceipt) · [CI delivery gate example](examples/packreceipt-action/README.md) and [release handoff](examples/packreceipt-release-handoff/README.md). Transport and content acceptance are different checks. |
-| Audit a score or ranking before trusting a result | [**RankLineage**](https://github.com/aevumworks/ranklineage) · [Exact binary-mask scoring](https://github.com/aevumworks/ranklineage/blob/03a53171fcd567d9e1d37acb2fe68f1c92ab16b0/BINARY-MASK-SCORE.md): pinned truth, strict image IDs and streaming RLE. No model run. |
+| Audit a score or ranking before trusting a result | [**RankLineage**](https://github.com/aevumworks/ranklineage) · [Exact binary-mask scoring](https://github.com/aevumworks/ranklineage/blob/03a53171fcd567d9e1d37acb2fe68f1c92ab16b0/BINARY-MASK-SCORE.md): pinned truth, strict image IDs and streaming RLE. No model run. [Shared-start versus independent rank trial](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验). |
 
 这些是可直接复现的开发工具。先从一个问题开始，不必阅读全部实验。
-[**17 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
+[**18 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
 · [Complete tool catalog · 全部工具与实际复现](TOOL-CATALOG.md)
 · [Research evidence · 研究记录](RESEARCH.md).
 

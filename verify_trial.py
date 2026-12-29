@@ -63,7 +63,45 @@ with TemporaryDirectory(prefix="gguf-trial-") as td:
     print(json.dumps({"verdict_count":len(rows),"input_unchanged":before==after,"cases":rows}))
 '''
 
+RANK_DESIGN_TRIAL_PROGRAM=r'''import io,json,itertools
+from exact_rank_intervals import assess
+from rankdiff import load_rows
+# A exceeds B by one point at both shared starts.
+source="model,stage,phase,episode,warmup_ticks,score\nA,x,blind,r0,0,1\nA,x,blind,r1,1,3\nB,x,blind,r0,0,0\nB,x,blind,r1,1,2\n"
+rows=load_rows(io.StringIO(source))
+result=assess(rows)
+reversed_result=assess(dict(reversed(list(rows.items()))))
+a=[sum(x) for x in itertools.product([1,3],repeat=2)]
+b=[sum(x) for x in itertools.product([0,2],repeat=2)]
+def count(pairs):
+    out={"A":[0,0],"B":[0,0]}
+    for x,y in pairs:
+        out["A"][int(y>x)]+=1
+        out["B"][int(x>y)]+=1
+    return {m:[str(n) for n in ns] for m,ns in out.items()}
+oracle={"independent":count(itertools.product(a,b)),"paired":count(zip(a,b))}
+assert all({m:stats["rank_counts"] for m,stats in result[k].items()}==v for k,v in oracle.items())
+print(json.dumps({"row_order_invariant":result==reversed_result,"oracle":oracle,
+    "independent":result["independent"],"paired":result["paired"],
+    "ordered_draws_per_model":result["ordered_draws_per_model"],
+    "independent_denominator":result["independent_denominator"],"paired_denominator":result["paired_denominator"]}))
+'''
+
 CATALOG={
+    "ranklineage-paired":{
+        "repository":"ranklineage",
+        "commit":"586221cfeacf22a2a1cbabb2ba0b4c8d63f4f7ef",
+        "sha256":"28509b55c6e66db75ab0de7a92ab32e6bf32cd809dbc3db4ad94ef6d624512c3",
+        "args":["-c",RANK_DESIGN_TRIAL_PROGRAM],
+        "expect":{"row_order_invariant":True, "ordered_draws_per_model":4,
+                  "independent_denominator":"16","paired_denominator":"4",
+                  "oracle":{"independent":{"A":["15","1"],"B":["5","11"]},
+                            "paired":{"A":["4","0"],"B":["0","4"]}},
+                  "independent":{"A":{"interval_90":[1,2],"rank_counts":["15","1"]},
+                                 "B":{"interval_90":[1,2],"rank_counts":["5","11"]}},
+                  "paired":{"A":{"interval_90":[1,1],"rank_counts":["4","0"]},
+                            "B":{"interval_90":[2,2],"rank_counts":["0","4"]}}},
+    },
     "handoffcut-first-action":{
         "repository":"handoffcut",
         "commit":"e114e0e96857eeccf6a5d83e4e5f574948631acb",
@@ -271,6 +309,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "ranklineage-paired":"Shared benchmark starts versus independent draws change exact rank intervals",
     "handoffcut-first-action":"A correction arrives after the first tool, or the action differs from approved raw arguments",
     "handoffcut-turn-prefix":"An automatic tool continuation changes earlier conversation turns",
     "cuetax-read-budget":"An agent reads a byte at a time or repeats a finite file range",
