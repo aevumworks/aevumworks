@@ -1,0 +1,225 @@
+{
+  "blocked": 16,
+  "declaration_checks": 38,
+  "matched": 4,
+  "rows": [
+    {
+      "case": "sync-dict-approved",
+      "declaration_exits": [
+        0,
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": false,
+      "turn_exit": 1
+    },
+    {
+      "case": "async-dict-approved",
+      "declaration_exits": [
+        0,
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": false,
+      "turn_exit": 1
+    },
+    {
+      "case": "sync-dict-changed",
+      "declaration_exits": [
+        1,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": false,
+      "turn_exit": 1
+    },
+    {
+      "case": "async-dict-changed",
+      "declaration_exits": [
+        1,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": false,
+      "turn_exit": 1
+    },
+    {
+      "case": "sync-typed-approved",
+      "declaration_exits": [
+        0,
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": true,
+      "optimized": false,
+      "turn_exit": 0
+    },
+    {
+      "case": "async-typed-approved",
+      "declaration_exits": [
+        0,
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": true,
+      "optimized": false,
+      "turn_exit": 0
+    },
+    {
+      "case": "sync-typed-changed",
+      "declaration_exits": [
+        1,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": false,
+      "turn_exit": 0
+    },
+    {
+      "case": "async-typed-changed",
+      "declaration_exits": [
+        1,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": false,
+      "turn_exit": 0
+    },
+    {
+      "case": "synthetic_second_declaration_change",
+      "declaration_exits": [
+        0,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": false,
+      "turn_exit": 0
+    },
+    {
+      "case": "synthetic_missing_second_request",
+      "declaration_exits": [
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": false,
+      "turn_exit": 2
+    },
+    {
+      "case": "sync-dict-approved",
+      "declaration_exits": [
+        0,
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": true,
+      "turn_exit": 1
+    },
+    {
+      "case": "async-dict-approved",
+      "declaration_exits": [
+        0,
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": true,
+      "turn_exit": 1
+    },
+    {
+      "case": "sync-dict-changed",
+      "declaration_exits": [
+        1,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": true,
+      "turn_exit": 1
+    },
+    {
+      "case": "async-dict-changed",
+      "declaration_exits": [
+        1,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": true,
+      "turn_exit": 1
+    },
+    {
+      "case": "sync-typed-approved",
+      "declaration_exits": [
+        0,
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": true,
+      "optimized": true,
+      "turn_exit": 0
+    },
+    {
+      "case": "async-typed-approved",
+      "declaration_exits": [
+        0,
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": true,
+      "optimized": true,
+      "turn_exit": 0
+    },
+    {
+      "case": "sync-typed-changed",
+      "declaration_exits": [
+        1,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": true,
+      "turn_exit": 0
+    },
+    {
+      "case": "async-typed-changed",
+      "declaration_exits": [
+        1,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": true,
+      "turn_exit": 0
+    },
+    {
+      "case": "synthetic_second_declaration_change",
+      "declaration_exits": [
+        0,
+        1
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": true,
+      "turn_exit": 0
+    },
+    {
+      "case": "synthetic_missing_second_request",
+      "declaration_exits": [
+        0
+      ],
+      "dispatch_authorized": false,
+      "matched": false,
+      "optimized": true,
+      "turn_exit": 2
+    }
+  ]
+}
