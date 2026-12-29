@@ -136,6 +136,21 @@ with TemporaryDirectory(prefix="batch-roster-trial-") as td:
 '''
 
 CATALOG={
+    "ranklineage-qdq":{
+        "repository":"ranklineage",
+        "commit":"5c8ba571b627c9cae2e9bd736671d5886b7f6170",
+        "sha256":"2630544f64dfc83f934fe875077df2fc825c9390e8f705130b6d4a2a95d668e3",
+        "args":["try_qdq_topk.py"],
+        "expect":{"cli_invocations":12,"scope":"fictional_no_install_acceptance_trial","cases":[
+            {"case":"one_step_membership_change","conformant":True,
+             "verdicts":{"none":"pass","membership":"reject","order":"reject"}},
+            {"case":"same_membership_reordered","conformant":True,
+             "verdicts":{"none":"pass","membership":"pass","order":"reject"}},
+            {"case":"strict_gap_control","conformant":True,
+             "verdicts":{"none":"pass","membership":"pass","order":"pass"}},
+            {"case":"incorrect_engine_output","conformant":False,
+             "verdicts":{"none":"reject","membership":"reject","order":"reject"}}]},
+    },
     "handoffcut-multipart-scope":{
         "repository":"handoffcut",
         "commit":"4b9e583322f5aa4d185c6a2a6da038cfae99c20d",
@@ -381,6 +396,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "ranklineage-qdq":"Correct quantization changes selected IDs or their order",
     "handoffcut-multipart-scope":"A file upload succeeds but its actual byte range differs from approval",
     "batchreceipt-jsonl-roster":"Fifty thousand JSONL rows hide a missing ID and a duplicate",
     "ranklineage-paired":"Shared benchmark starts versus independent draws change exact rank intervals",

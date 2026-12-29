@@ -19,10 +19,10 @@ counterexamples instead of a successful exit code alone.
 | Convert CSV identifiers and literal text to Excel without silent data loss | [**Verified CSV→Excel trial**](CSV-EXCEL-TRIAL.md) · actual writer and separate reader-only acceptance; no Office or API. |
 | Check whether an AI tool call really finished | [**HandoffCut**](https://github.com/aevumworks/handoffcut) · [Tool handoff ZIP](https://github.com/aevumworks/handoffcut/archive/9226b5cebac7be081c92ba9322e9ea5b1227e49a.zip): extract, run `python -S -B examples/try-tool-handoff.py`. Nine verdicts, Python only. [Artifact + task completion gate](examples/agent-task-delivery/README.md). [Tool declaration + system instruction + turn continuity](examples/gemini-tool-turn-gate/README.md). [Explicit upload byte-range trial](QUICKSTART-VERIFICATION.md#twentieth-entry-explicit-upload-byte-range). |
 | Verify the package or files that reached a recipient | [**PackReceipt**](https://github.com/aevumworks/packreceipt) · [CI delivery gate example](examples/packreceipt-action/README.md) and [release handoff](examples/packreceipt-release-handoff/README.md). Transport and content acceptance are different checks. |
-| Audit a score or ranking before trusting a result | [**RankLineage**](https://github.com/aevumworks/ranklineage) · [Exact binary-mask scoring](https://github.com/aevumworks/ranklineage/blob/03a53171fcd567d9e1d37acb2fe68f1c92ab16b0/BINARY-MASK-SCORE.md): pinned truth, strict image IDs and streaming RLE. No model run. [Shared-start versus independent rank trial](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验). |
+| Audit a score or ranking before trusting a result | [**RankLineage**](https://github.com/aevumworks/ranklineage) · [Exact binary-mask scoring](https://github.com/aevumworks/ranklineage/blob/03a53171fcd567d9e1d37acb2fe68f1c92ab16b0/BINARY-MASK-SCORE.md): pinned truth, strict image IDs and streaming RLE. No model run. [Shared-start versus independent rank trial](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验). [Quantization selection trial](QUICKSTART-VERIFICATION.md#twenty-first-entry-quantized-ranking). |
 
 这些是可直接复现的开发工具。先从一个问题开始，不必阅读全部实验。
-[**20 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
+[**21 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
 · [Complete tool catalog · 全部工具与实际复现](TOOL-CATALOG.md)
 · [Research evidence · 研究记录](RESEARCH.md).
 

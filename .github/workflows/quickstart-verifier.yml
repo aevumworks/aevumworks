@@ -7,6 +7,7 @@ on:
       - "test_verify_trial.py"
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
+      - "quickstart-qdq-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -14,6 +15,7 @@ on:
       - "test_verify_trial.py"
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
+      - "quickstart-qdq-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,3 +47,9 @@ jobs:
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/handoffcut/zip/4b9e583322f5aa4d185c6a2a6da038cfae99c20d -o handoffcut-reviewed.zip
           python -S -B verify_trial.py handoffcut-multipart-scope handoffcut-reviewed.zip > multipart.json
           python -c "import json; assert json.load(open('multipart.json', encoding='utf-8-sig')) == json.load(open('quickstart-multipart-scope-replay.json'))"
+      - name: Verify quantized ranking selection ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/ranklineage/zip/5c8ba571b627c9cae2e9bd736671d5886b7f6170 -o ranklineage-reviewed.zip
+          python -S -B verify_trial.py ranklineage-qdq ranklineage-reviewed.zip > qdq.json
+          python -c "import json; assert json.load(open('qdq.json', encoding='utf-8-sig')) == json.load(open('quickstart-qdq-replay.json'))"

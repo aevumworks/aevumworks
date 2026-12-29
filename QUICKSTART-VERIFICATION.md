@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Correct quantization changes which IDs are selected or their order | [RankLineage QDQ ZIP](https://github.com/aevumworks/ranklineage/archive/5c8ba571b627c9cae2e9bd736671d5886b7f6170.zip) | `python -S -B verify_trial.py ranklineage-qdq ranklineage.zip` |
 | Multipart upload succeeds but sends the wrong byte range | [HandoffCut byte-range ZIP](https://github.com/aevumworks/handoffcut/archive/4b9e583322f5aa4d185c6a2a6da038cfae99c20d.zip) | `python -S -B verify_trial.py handoffcut-multipart-scope handoffcut.zip` |
 | 50,000 valid JSONL rows can still hide an omitted and repeated identity | [BatchReceipt exact roster ZIP](https://github.com/aevumworks/batchreceipt/archive/609564bcba45bdf89cd0a8b0ed6e1fcced7b016d.zip) | `python -S -B verify_trial.py batchreceipt-jsonl-roster batchreceipt.zip` |
 | Shared benchmark starts versus independent draws change exact rank intervals | [RankLineage exact rank ZIP](https://github.com/aevumworks/ranklineage/archive/586221cfeacf22a2a1cbabb2ba0b4c8d63f4f7ef.zip) | `python -S -B verify_trial.py ranklineage-paired ranklineage.zip` |
@@ -237,3 +238,20 @@ contract remain unchanged. No SDK, actual HTTP, account or paid API.
 The separate [native SDK evidence](https://github.com/aevumworks/handoffcut/blob/4b9e583322f5aa4d185c6a2a6da038cfae99c20d/examples/OPENAI-MULTIPART-FILE-RANGE.md)
 observes actual request bytes from 20 offline SDK calls; this local
 trial is a teaching fixture, not a claim of actual provider storage.
+
+
+### Twenty-first entry: quantized ranking
+
+A fictional four-score decision separates representation-specific
+conformance, original membership and original order. Four literal
+controls (one-step cutoff tie, within-Top-K order reversal, strict-gap
+control and incorrect engine observation) run the actual receipt CLI
+under all three policies. Six verdicts pass and six reject.
+The fixed source ZIP was independently downloaded, checked and replayed
+on December 29, 2026, Beijing. No packages, model execution or provider
+requests. [Verified receipt](quickstart-qdq-replay.json).
+
+The separate [actual native ONNX experiment](https://github.com/aevumworks/ranklineage/blob/d9de7748bf373d303d110a4e9de2ebe9e08e780b/QDQ-TOPK-RECEIPT.md)
+observed 19,683 boundary-heavy decisions per engine, zero conformance
+failures, 5,887 membership changes and 4,112 order-only changes. These
+are constructed cases, not real-model accuracy rates.
