@@ -1,4 +1,4 @@
-name: Pinned Gemini tool and turn gate
+name: Pinned Gemini declaration, instruction and turn gate
 on:
   push:
     paths:
@@ -29,9 +29,9 @@ jobs:
       - name: Download independent pinned source archives
         shell: bash
         run: |
-          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/cuetax/zip/689e0432de4667fb57440134fdef66f677dfe43b -o cuetax.zip
+          curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/cuetax/zip/7aaee9c06cda7049a5965754c3bbdb6ebddadbcc -o cuetax.zip
           curl -fsSL --retry 2 --max-time 45 --max-filesize 33554432 https://codeload.github.com/aevumworks/handoffcut/zip/f813ad241fa6bf9fa019244509aa32ae50c028c3 -o handoffcut.zip
-      - name: Verify both receipts in normal and optimized isolated Python
+      - name: Verify three receipts in normal and optimized isolated Python
         shell: bash
         run: |
           python -S -B examples/gemini-tool-turn-gate/check.py cuetax.zip handoffcut.zip > actual.json

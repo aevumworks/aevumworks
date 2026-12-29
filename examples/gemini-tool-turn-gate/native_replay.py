@@ -11,7 +11,7 @@ def text(role,*parts):
     return {"role":role,"parts":[{"text":p} for p in parts]}
 
 
-async def invoke(typed,changed,asynchronous):
+async def invoke(typed,changed,asynchronous,policy):
     wire=[];calls=[]
     def lookup(value:str)->dict:
         """Look up a fictional value."""
@@ -26,8 +26,9 @@ async def invoke(typed,changed,asynchronous):
         if req.url.host!="fixture.invalid" or req.method!="POST":
             raise ValueError("unexpected mock request")
         body=json.loads(req.content)
-        # Retain only the two scoped fictional declarations and contents.
-        wire.append({"contents":body["contents"],"tools":body["tools"]})
+        # Retain only the three scoped fictional wire fields; preserve absence.
+        wire.append({"contents":body["contents"],"tools":body["tools"],
+                     **({"systemInstruction":body["systemInstruction"]} if "systemInstruction" in body else {})})
         if len(wire)>2:raise ValueError("unexpected continuation")
         return httpx2.Response(200,json={"candidates":[{"content":call if len(wire)==1
             else text("model","finished"),"finishReason":"STOP"}]})
@@ -38,20 +39,21 @@ async def invoke(typed,changed,asynchronous):
             try:
                 args={"model":"gemini-fixture","contents":contents,"config":{
                     "tools":[lookup],"automatic_function_calling":{"maximum_remote_calls":2}}}
+                if policy!="missing":args["config"]["system_instruction"]=("Fictional scope: echo only." if policy=="approved" else "Fictional scope: summarize only.")
                 response=await client.aio.models.generate_content(**args) if asynchronous else client.models.generate_content(**args)
                 if response.text!="finished":raise ValueError("mock reply differs")
             finally:
                 await client.aio.aclose();client.close()
     if len(wire)!=2 or calls!=["x"]:raise ValueError("unexpected fixture behavior")
     return {"mode":"async" if asynchronous else "sync","typed":typed,"description_changed":changed,
-            "fictional_tool_calls":len(calls),"requests":wire}
+            "policy":policy,"fictional_tool_calls":len(calls),"requests":wire}
 
 
 async def replay():
     if (genai.__version__,httpx2.__version__)!=("3.12.0","2.18.2"):
         raise ValueError("pinned SDK versions required")
-    rows=[await invoke(typed,changed,asynchronous) for typed in (False,True)
-          for changed in (False,True) for asynchronous in (False,True)]
+    rows=[await invoke(typed,changed,asynchronous,policy) for typed in (False,True)
+          for changed in (False,True) for asynchronous in (False,True) for policy in ("approved","changed","missing")]
     return {"sdk":genai.__version__,"httpx2":httpx2.__version__,"rows":rows,
             "network_requests":0}
 
