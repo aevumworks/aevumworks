@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Normalized search hits may not map to full original UTF-8 spans | [ByteBoundary normalization ZIP](https://github.com/aevumworks/byteboundary/archive/f38f149872a9c1303b70e572eca8e4b6e842ed69.zip) | `python -S -B verify_trial.py byteboundary-normalization-span byteboundary.zip` |
 | PCM audio is too long, has changed samples, or is missing | [CadenceWitness WAV ZIP](https://github.com/aevumworks/cadencewitness/archive/fd27f271ed94c49c5f24dad707e8e343dfb4ed21.zip) | `python -S -B verify_trial.py cadencewitness-wav-delivery cadencewitness.zip` |
 | A changed context source must not silently inherit an older approval | [HandoffCut context ZIP](https://github.com/aevumworks/handoffcut/archive/a29ac258455c46727ddadd8f1e96253f3ad9f02e.zip) | `python -S -B verify_trial.py handoffcut-context-proposal handoffcut.zip` |
 | An aggregate succeeds but ignores minimum valid count or overflows on chunks | [RankLineage statistics ZIP](https://github.com/aevumworks/ranklineage/archive/690bb5cf0fba523d8363ce9aa88dd14b703b0519.zip) | `python -S -B verify_trial.py ranklineage-statistical-evidence ranklineage.zip` |
@@ -306,3 +307,8 @@ The source ZIP was independently downloaded and checked on December 30, 2026
 (Beijing). No audio files outside the temporary diagnostic trial, packages,
 FFmpeg or remote service are needed. [Source trial and native MoviePy
 experiments](https://github.com/aevumworks/cadencewitness/blob/fd27f271ed94c49c5f24dad707e8e343dfb4ed21/AUDIO-CHANNEL-REPLAY.md#a-mono-array-can-have-twice-the-intended-sample-count).
+
+
+### Twenty-fifth entry: normalized search spans
+
+Five actual CLI controls on an independently downloaded and hash-pinned ByteBoundary source ZIP distinguish separable original byte spans from whole-text normalization hits. The partial ligature and reordered combining mark each produce a normalized hit that cannot be mapped to a complete separable source span. The composed/decomposed whole match succeeds, an isolated scalar that disappears under NFC yields zero hits, and a wrong source digest is refused. Four valid reports and one unavailable control; input bytes unchanged. [Verified receipt](quickstart-normalization-span-replay.json). No packages, editor mutation, model/API, or private files are needed. This is an original synthetic research diagnostic, not edit authorization. [Full source research](https://github.com/aevumworks/byteboundary/blob/f38f149872a9c1303b70e572eca8e4b6e842ed69/README.md#a-normalized-search-result-is-not-automatically-an-editable-original-span).

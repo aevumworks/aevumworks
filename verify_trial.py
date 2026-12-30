@@ -135,7 +135,42 @@ with TemporaryDirectory(prefix="batch-roster-trial-") as td:
                       "cases":cases}))
 '''
 
+NORMALIZATION_SPAN_TRIAL_PROGRAM = r'''import hashlib,json,subprocess,sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+with TemporaryDirectory(prefix="normalization-trial-") as td:
+    d=Path(td);source=d/"original.txt";query=d/"query.txt";rows=[]
+    cases=[("compatibility_partial","ﬃ fi ffi","fi","NFKC"),
+           ("canonical_reorder","a\u0315\u0300 a\u0300\u0315","à","NFC"),
+           ("whole_composed","e\u0301 é","é","NFC"),
+           ("isolated_scalar_not_whole_text","e\u0301","e","NFC"),
+           ("wrong_source_pin","ﬃ fi ffi","fi","NFKC")]
+    unchanged=True
+    for name,text,q,form in cases:
+        s=text.encode();v=q.encode();source.write_bytes(s);query.write_bytes(v)
+        pin=hashlib.sha256(s).hexdigest() if name!="wrong_source_pin" else "0"*64
+        p=subprocess.run([sys.executable,"-E","-S","-B","normalization_span_receipt.py",str(source),str(query),"--form",form,"--require-source-sha256",pin],capture_output=True,timeout=10)
+        r=json.loads(p.stdout) if p.returncode==0 else None
+        rows.append({"case":name,"exit":p.returncode,"spans":r["spans"] if r else None,"normalized_hits":r["normalized_hits"] if r else None,"unmapped_hits":r["unmapped_hits"] if r else None})
+        unchanged=unchanged and source.read_bytes()==s and query.read_bytes()==v
+    print(json.dumps({"case_count":len(rows),"input_unchanged":unchanged,"cases":rows}))
+'''
+
 CATALOG={
+    "byteboundary-normalization-span":{
+        "repository":"byteboundary",
+        "commit":"f38f149872a9c1303b70e572eca8e4b6e842ed69",
+        "sha256":"b3db0de4f8fb504f03fd223989d8de81174150bbde1434425016ff367a3d20e8",
+        "args":["-c",NORMALIZATION_SPAN_TRIAL_PROGRAM],
+        "expect":{"case_count":5,"input_unchanged":True,"cases":[
+            {"case":name,"exit":code,"spans":spans,"normalized_hits":hits,"unmapped_hits":unmapped}
+            for name,code,spans,hits,unmapped in (
+                ("compatibility_partial",0,[[4,6],[8,10]],3,1),
+                ("canonical_reorder",0,[[6,9]],2,1),
+                ("whole_composed",0,[[0,3],[4,6]],2,0),
+                ("isolated_scalar_not_whole_text",0,[],0,0),
+                ("wrong_source_pin",2,None,None,None))]},
+    },
     "cadencewitness-wav-delivery":{
         "repository":"cadencewitness",
         "commit":"fd27f271ed94c49c5f24dad707e8e343dfb4ed21",
@@ -436,6 +471,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "byteboundary-normalization-span":"A normalized text search hit has no complete original UTF-8 span",
     "cadencewitness-wav-delivery":"PCM audio is too long, has changed samples, or is missing",
     "handoffcut-context-proposal":"A changed context source must not silently inherit an older approval",
     "ranklineage-statistical-evidence":"A successful aggregate ignores minimum evidence or overflows on chunks",
