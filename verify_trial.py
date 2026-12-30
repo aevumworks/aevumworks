@@ -9,6 +9,7 @@ import io
 import json
 from pathlib import Path, PurePosixPath
 import stat
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -175,6 +176,18 @@ with TemporaryDirectory(prefix="enum-trial-") as td:
 '''
 
 CATALOG={
+    "handoffcut-joint-components":{
+        "repository":"handoffcut",
+        "commit":"b2e6ecb8865e51be87c8bd22f7adaa27d79911db",
+        "sha256":"1f6c275b590cf35ff667c19a47a409ee40fdc32a892103fbbc07d7ba490ae2ad",
+        "runtime":"node",
+        "args":["examples/try-joint-components.mjs"],
+        "expect":{"trial_ok":True,"verdict_count":5,"connected_refusal":2,
+                  "rows":[{"domains":n,"trial_count":2*n,"evidence_retained":retain,
+                           "expected_optimum":2*n if retain else n,"actual_optimum":2*n if retain else n,
+                           "independent_policy_correct":2*n if retain else n,"cli_exit":0 if retain else 1}
+                          for n in (32,2048) for retain in (False,True)]},
+    },
     "digitwitness-json-enum":{
         "repository":"digitwitness",
         "commit":"e93481ec21228fc415d332f03dd144b4f6ca141e",
@@ -501,6 +514,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "handoffcut-joint-components":"Exact ceiling for independent review domains and a separately retained evidence field",
     "digitwitness-json-enum":"Nested JSON declaration arrays keep their length but numeric values or types change",
     "byteboundary-normalization-span":"A normalized text search hit has no complete original UTF-8 span",
     "cadencewitness-wav-delivery":"PCM audio is too long, has changed samples, or is missing",
@@ -538,7 +552,7 @@ def describe(name):
             "repository":repo,"commit":item["commit"],"archive_sha256":item["sha256"],
             "archive_url":f"https://github.com/aevumworks/{repo}/archive/{item['commit']}.zip",
             "command":["python","-S","-B","verify_trial.py",name,f"{repo}.zip"],
-            "runtime":"Python 3.10+; loopback TCP permitted" if name=="onsetwitness-voice-floor" else "Python 3.10+; PackReceipt full trial: SQLite 3.37+" if name=="packreceipt" else "Python 3.10+",
+            "runtime":"Python 3.10+ and local Node.js 20+" if item.get("runtime")=="node" else "Python 3.10+; loopback TCP permitted" if name=="onsetwitness-voice-floor" else "Python 3.10+; PackReceipt full trial: SQLite 3.37+" if name=="packreceipt" else "Python 3.10+",
             "automated_download":False,"executes_reviewed_code":True}
 
 
@@ -574,7 +588,14 @@ def trial(name,path):
                     raise ValueError("unsupported archive member")
                 seen.add(i.filename.casefold())
             archive.extractall(root)
-        q=subprocess.run([sys.executable,"-E","-S","-B",*item["args"]],
+        if item.get("runtime")=="node":
+            node=shutil.which("node")
+            if not node:
+                raise ValueError("this reviewed trial requires local Node.js 20+")
+            command=[node,*item["args"]]
+        else:
+            command=[sys.executable,"-E","-S","-B",*item["args"]]
+        q=subprocess.run(command,
                          cwd=root/prefix,capture_output=True,timeout=120)
         if q.returncode!=0 or len(q.stdout)>4*1024*1024:
             raise ValueError("trial execution unavailable")

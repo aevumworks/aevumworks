@@ -11,6 +11,7 @@ on:
       - "quickstart-statistical-evidence-replay.json"
       - "quickstart-context-proposal-replay.json"
       - "quickstart-wav-delivery-replay.json"
+      - "quickstart-joint-components-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -22,6 +23,7 @@ on:
       - "quickstart-statistical-evidence-replay.json"
       - "quickstart-context-proposal-replay.json"
       - "quickstart-wav-delivery-replay.json"
+      - "quickstart-joint-components-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +41,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - name: Check verifier rules and catalog
         run: python -S -B -m unittest test_verify_trial -v
       - name: Retrieve reviewed source and verify its stated behavior
@@ -86,3 +91,11 @@ jobs:
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/e93481ec21228fc415d332f03dd144b4f6ca141e -o digitwitness-enum.zip
           python -S -B verify_trial.py digitwitness-json-enum digitwitness-enum.zip > enum.json
           python -c "import json; assert json.load(open('enum.json', encoding='utf-8-sig')) == json.load(open('quickstart-json-enum-replay.json'))"
+
+
+      - name: Verify independent context-domain ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/handoffcut/zip/b2e6ecb8865e51be87c8bd22f7adaa27d79911db -o handoffcut-components.zip
+          python -S -B verify_trial.py handoffcut-joint-components handoffcut-components.zip > components.json
+          python -c "import json; assert json.load(open('components.json', encoding='utf-8-sig')) == json.load(open('quickstart-joint-components-replay.json'))"

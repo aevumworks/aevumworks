@@ -35,7 +35,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"digitwitness-json-enum","byteboundary-normalization-span","cadencewitness-wav-delivery","handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
+        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut-joint-components","digitwitness-json-enum","byteboundary-normalization-span","cadencewitness-wav-delivery","handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -64,6 +64,33 @@ class TrialTests(unittest.TestCase):
         self.assertFalse(verify_trial.same_value([{"count":1.0}],[{"count":1}]))
         self.assertFalse(verify_trial.same_value({"a":None},{}))
         self.assertTrue(verify_trial.same_value({"x":[False,1,None],"y":"abc"},{"y":"abc","x":[False,1,None]}))
+
+    def test_joint_component_trial_declares_runtime_and_exact_coverage(self):
+        item=verify_trial.CATALOG["handoffcut-joint-components"]
+        self.assertIn("Node.js 20+",verify_trial.describe("handoffcut-joint-components")["runtime"])
+        self.assertEqual(item["runtime"],"node")
+        self.assertEqual(item["args"],["examples/try-joint-components.mjs"])
+        expected=item["expect"]
+        self.assertEqual([c["actual_optimum"] for c in expected["rows"]],[32,64,2048,4096])
+        self.assertEqual([c["cli_exit"] for c in expected["rows"]],[1,0,1,0])
+        self.assertEqual(expected["connected_refusal"],2)
+        self.assertFalse(verify_trial.same_value(dict(expected,connected_refusal=2.0),expected))
+
+    def test_node_runtime_unavailable_is_not_a_success(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"fixture.zip"
+            buffer=io.BytesIO()
+            with ZipFile(buffer,"w") as z:
+                z.writestr("handoffcut-local/demo.mjs","console.log('fixture')")
+            raw=buffer.getvalue()
+            path.write_bytes(raw)
+            entry={"repository":"handoffcut","commit":"local","sha256":hashlib.sha256(raw).hexdigest(),
+                   "runtime":"node","args":["demo.mjs"],"expect":{}}
+            with patch.dict(verify_trial.CATALOG,{"handoffcut-joint-components":entry}):
+                with patch("verify_trial.shutil.which",return_value=None),patch("verify_trial.subprocess.run") as run:
+                    with self.assertRaisesRegex(ValueError,"requires local Node"):
+                        verify_trial.trial("handoffcut-joint-components",path)
+                    run.assert_not_called()
 
     def test_normalization_span_pins_mapped_and_unmapped_hits(self):
         expected=verify_trial.CATALOG["byteboundary-normalization-span"]["expect"]

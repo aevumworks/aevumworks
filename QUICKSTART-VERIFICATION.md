@@ -55,7 +55,7 @@ or executes a trial.
 
 Pick one problem, download its pinned development source ZIP and
 [verify_trial.py](verify_trial.py), then run the following in a local
-terminal (Python 3.10+). No installation, account, SDK or automatic
+terminal (Python 3.10+; the independent context-domain trial also requires local Node.js 20+). No package installation, account, SDK or automatic
 downloads. The runner checks the exact ZIP hash **before execution**,
 extracts the known snapshot into temporary space, executes its
 documented local trial, and checks independent selected output
@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Many independent review domains exceed a single exact-search bound | [HandoffCut component ZIP](https://github.com/aevumworks/handoffcut/archive/b2e6ecb8865e51be87c8bd22f7adaa27d79911db.zip) | `python -S -B verify_trial.py handoffcut-joint-components handoffcut.zip` (Node.js 20+) |
 | Nested JSON scalar arrays retain their shape but change values | [DigitWitness enum ZIP](https://github.com/aevumworks/digitwitness/archive/e93481ec21228fc415d332f03dd144b4f6ca141e.zip) | `python -S -B verify_trial.py digitwitness-json-enum digitwitness.zip` |
 | Normalized search hits may not map to full original UTF-8 spans | [ByteBoundary normalization ZIP](https://github.com/aevumworks/byteboundary/archive/f38f149872a9c1303b70e572eca8e4b6e842ed69.zip) | `python -S -B verify_trial.py byteboundary-normalization-span byteboundary.zip` |
 | PCM audio is too long, has changed samples, or is missing | [CadenceWitness WAV ZIP](https://github.com/aevumworks/cadencewitness/archive/fd27f271ed94c49c5f24dad707e8e343dfb4ed21.zip) | `python -S -B verify_trial.py cadencewitness-wav-delivery cadencewitness.zip` |
@@ -326,3 +327,16 @@ is required; no Node, provider, API or tool call. The separate
 [native Node study](https://github.com/aevumworks/digitwitness/blob/e93481ec21228fc415d332f03dd144b4f6ca141e/JSON-ENUM-RECEIPT.md)
 observes six changed entries of sixteen; the ZIP trial is a separate
 data-only check. [Verified receipt](quickstart-json-enum-replay.json).
+
+
+### Twenty-seventh entry: independent context domains
+
+A fixed HandoffCut source ZIP executes the actual ceiling CLI on 64 and
+4,096 invented review trials. With no evidence field, the exact optima
+are 32 and 2,048; with the field, 64 and 4,096. A genuinely connected
+domain beyond the explicit 16-trial component limit is refused.
+Five verdicts (1, 0, 1, 0, 2), and each returned policy is checked
+against the original trial labels. This is a finite deterministic
+ceiling, not AI accuracy or an executed review action.
+Python 3.10+ with local Node.js 20+; no package installation or account.
+[Verified receipt](quickstart-joint-components-replay.json).
