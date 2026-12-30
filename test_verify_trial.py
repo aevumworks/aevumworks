@@ -12,6 +12,41 @@ import verify_trial
 
 
 class TrialTests(unittest.TestCase):
+    def test_identify_is_byte_based_and_never_opens_or_executes_archive(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"下载 archive.zip"
+            raw=b"fixture bytes"
+            p.write_bytes(raw)
+            fake=dict(verify_trial.CATALOG["handoffcut"],sha256=hashlib.sha256(raw).hexdigest())
+            with patch.dict(verify_trial.CATALOG,{"handoffcut":fake}), patch("verify_trial.ZipFile") as unzip, patch("verify_trial.subprocess.run") as run:
+                r=verify_trial.identify(p)
+                self.assertEqual(r["status"],"identified")
+                self.assertEqual(r["archive_bytes"],len(raw))
+                self.assertEqual(r["matches"],[verify_trial.describe("handoffcut")])
+                p.write_bytes(raw+b"x")
+                self.assertEqual(verify_trial.identify(p)["status"],"unrecognized")
+                unzip.assert_not_called()
+                run.assert_not_called()
+
+    def test_identify_budget_and_read_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"archive.zip"
+            p.write_bytes(b"012345")
+            with patch.object(verify_trial,"MAX_ZIP",5):
+                self.assertEqual(verify_trial.identify(p),{"status":"unavailable","reason":"archive_budget","matches":[]})
+            with self.assertRaises(OSError):
+                verify_trial.identify(Path(d)/"missing.zip")
+
+    def test_identify_cli_unrecognized_and_missing(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"archive.zip"
+            p.write_bytes(b"not a reviewed snapshot")
+            for path,status in ((p,"unrecognized"),(Path(d)/"absent.zip","unavailable")):
+                q=subprocess.run([sys.executable,"-S","-B",str(Path(verify_trial.__file__)), "--identify",str(path)],capture_output=True)
+                self.assertEqual(q.returncode,2)
+                self.assertEqual(json.loads(q.stdout)["status"],status)
+                self.assertEqual(json.loads(q.stdout)["matches"],[])
+
     def test_wrong_pin_never_executes(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"wrong.zip";p.write_bytes(b"not a source snapshot")

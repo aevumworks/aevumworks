@@ -50,7 +50,10 @@ jobs:
         shell: bash
         run: |
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/batchreceipt/zip/609564bcba45bdf89cd0a8b0ed6e1fcced7b016d -o batchreceipt-reviewed.zip
-          python -S -B verify_trial.py batchreceipt-jsonl-roster batchreceipt-reviewed.zip > actual.json
+          mv batchreceipt-reviewed.zip "downloaded source.zip"
+          python -S -B verify_trial.py --identify "downloaded source.zip" > identified.json
+          python -c "import json; r=json.load(open('identified.json', encoding='utf-8-sig')); assert r['status']=='identified' and [m['trial'] for m in r['matches']]==['batchreceipt-jsonl-roster']"
+          python -S -B verify_trial.py batchreceipt-jsonl-roster "downloaded source.zip" > actual.json
           python -c "import json; assert json.load(open('actual.json', encoding='utf-8-sig')) == json.load(open('quickstart-batch-roster-replay.json'))"
       - name: Verify explicit multipart scope ZIP
         shell: bash

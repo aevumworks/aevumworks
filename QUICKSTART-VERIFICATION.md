@@ -53,6 +53,26 @@ Run `python -S -B verify_trial.py --list` to see the available problems, or
 archive URL, SHA-256, runtime and command. Neither discovery action downloads
 or executes a trial.
 
+Already downloaded a ZIP but unsure which trial it belongs to (several
+projects have multiple development snapshots)? Run:
+
+```sh
+python -S -B verify_trial.py --identify "my downloaded archive.zip"
+```
+
+This reads at most the existing archive-size budget plus one bounded chunk
+and matches the exact SHA-256 to the catalog. It prints the matching
+trial description, runtime and command; filenames are irrelevant. Exit 0
+means identified, 2 means unrecognized or unavailable. It does not extract,
+execute, install, or download anything. To execute, explicitly choose the
+reported trial and supply your actual local filename. Identification is
+not a code-safety assessment.
+
+On December 31, 2026 (Beijing), all 27 independently downloaded public
+ZIPs (13,641,822 bytes total) were renamed to paths containing spaces and
+Chinese characters; all 27 identified exactly their own catalog entry.
+The identification trial did not execute those archives.
+
 Pick one problem, download its pinned development source ZIP and
 [verify_trial.py](verify_trial.py), then run the following in a local
 terminal (Python 3.10+; the independent context-domain trial also requires local Node.js 20+). No package installation, account, SDK or automatic
