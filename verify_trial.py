@@ -156,7 +156,37 @@ with TemporaryDirectory(prefix="normalization-trial-") as td:
     print(json.dumps({"case_count":len(rows),"input_unchanged":unchanged,"cases":rows}))
 '''
 
+JSON_ENUM_TRIAL_PROGRAM = r'''import hashlib,json,subprocess,sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+source=b'{"properties":{"a/b":{"enum":[9007199254740993,1e-400,42.00,true]}}}'
+variants=[("exact",source),("equivalent",source.replace(b"42.00",b"4.2e1")),
+          ("rounded",source.replace(b"9007199254740993",b"9007199254740992").replace(b"1e-400",b"0")),
+          ("boolean_to_number",source.replace(b"true",b"1")),("missing",b"{}"),("wrong_pin",source)]
+with TemporaryDirectory(prefix="enum-trial-") as td:
+    root=Path(td);a=root/"approved.json";b=root/"received.json";a.write_bytes(source)
+    pin=hashlib.sha256(source).hexdigest();cases=[]
+    for label,raw in variants:
+        b.write_bytes(raw)
+        p=subprocess.run([sys.executable,"-E","-S","-B","json_enum_receipt.py",str(a),str(b),"--require-approved-sha256",pin if label!="wrong_pin" else "0"*64,"--pointer","/properties/a~1b/enum"],capture_output=True,timeout=10)
+        r=json.loads(p.stdout)["arrays"][0] if p.returncode in (0,1) else None
+        cases.append({"case":label,"exit":p.returncode,"status":r["status"] if r else None,"changed_indices":r.get("changed_indices") if r else None,"unchanged":a.read_bytes()==source and b.read_bytes()==raw})
+    print(json.dumps({"cases":cases}))
+'''
+
 CATALOG={
+    "digitwitness-json-enum":{
+        "repository":"digitwitness",
+        "commit":"e93481ec21228fc415d332f03dd144b4f6ca141e",
+        "sha256":"2311a8ca94e62e1eaffd59e4772cb5bc4b3ae36d51bd6d083080fb75c3e46723",
+        "args":["-c",JSON_ENUM_TRIAL_PROGRAM],
+        "expect":{"cases":[{"case":name,"exit":code,"status":status,"changed_indices":indices,"unchanged":True}
+                            for name,code,status,indices in (
+                                ("exact",0,"match",[]),("equivalent",0,"match",[]),
+                                ("rounded",1,"different",[0,1]),("boolean_to_number",1,"different",[3]),
+                                ("missing",1,"unavailable",None),("wrong_pin",2,None,None))]},
+    },
+
     "byteboundary-normalization-span":{
         "repository":"byteboundary",
         "commit":"f38f149872a9c1303b70e572eca8e4b6e842ed69",
@@ -471,6 +501,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "digitwitness-json-enum":"Nested JSON declaration arrays keep their length but numeric values or types change",
     "byteboundary-normalization-span":"A normalized text search hit has no complete original UTF-8 span",
     "cadencewitness-wav-delivery":"PCM audio is too long, has changed samples, or is missing",
     "handoffcut-context-proposal":"A changed context source must not silently inherit an older approval",

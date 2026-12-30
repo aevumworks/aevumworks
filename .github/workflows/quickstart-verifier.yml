@@ -78,3 +78,11 @@ jobs:
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/cadencewitness/zip/fd27f271ed94c49c5f24dad707e8e343dfb4ed21 -o cadencewitness-wav.zip
           python -S -B verify_trial.py cadencewitness-wav-delivery cadencewitness-wav.zip > wav.json
           python -c "import json; assert json.load(open('wav.json', encoding='utf-8-sig')) == json.load(open('quickstart-wav-delivery-replay.json'))"
+
+
+      - name: Verify exact JSON array ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/e93481ec21228fc415d332f03dd144b4f6ca141e -o digitwitness-enum.zip
+          python -S -B verify_trial.py digitwitness-json-enum digitwitness-enum.zip > enum.json
+          python -c "import json; assert json.load(open('enum.json', encoding='utf-8-sig')) == json.load(open('quickstart-json-enum-replay.json'))"

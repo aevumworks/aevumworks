@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Nested JSON scalar arrays retain their shape but change values | [DigitWitness enum ZIP](https://github.com/aevumworks/digitwitness/archive/e93481ec21228fc415d332f03dd144b4f6ca141e.zip) | `python -S -B verify_trial.py digitwitness-json-enum digitwitness.zip` |
 | Normalized search hits may not map to full original UTF-8 spans | [ByteBoundary normalization ZIP](https://github.com/aevumworks/byteboundary/archive/f38f149872a9c1303b70e572eca8e4b6e842ed69.zip) | `python -S -B verify_trial.py byteboundary-normalization-span byteboundary.zip` |
 | PCM audio is too long, has changed samples, or is missing | [CadenceWitness WAV ZIP](https://github.com/aevumworks/cadencewitness/archive/fd27f271ed94c49c5f24dad707e8e343dfb4ed21.zip) | `python -S -B verify_trial.py cadencewitness-wav-delivery cadencewitness.zip` |
 | A changed context source must not silently inherit an older approval | [HandoffCut context ZIP](https://github.com/aevumworks/handoffcut/archive/a29ac258455c46727ddadd8f1e96253f3ad9f02e.zip) | `python -S -B verify_trial.py handoffcut-context-proposal handoffcut.zip` |
@@ -312,3 +313,16 @@ experiments](https://github.com/aevumworks/cadencewitness/blob/fd27f271ed94c49c5
 ### Twenty-fifth entry: normalized search spans
 
 Five actual CLI controls on an independently downloaded and hash-pinned ByteBoundary source ZIP distinguish separable original byte spans from whole-text normalization hits. The partial ligature and reordered combining mark each produce a normalized hit that cannot be mapped to a complete separable source span. The composed/decomposed whole match succeeds, an isolated scalar that disappears under NFC yields zero hits, and a wrong source digest is refused. Four valid reports and one unavailable control; input bytes unchanged. [Verified receipt](quickstart-normalization-span-replay.json). No packages, editor mutation, model/API, or private files are needed. This is an original synthetic research diagnostic, not edit authorization. [Full source research](https://github.com/aevumworks/byteboundary/blob/f38f149872a9c1303b70e572eca8e4b6e842ed69/README.md#a-normalized-search-result-is-not-automatically-an-editable-original-span).
+
+
+### Twenty-sixth entry: exact JSON scalar arrays
+
+A fixed DigitWitness source ZIP runs its actual read-only receipt CLI
+against six original synthetic controls. Exact and equivalent numeric
+spellings match; rounded integer and underflow, boolean-to-number,
+and a missing array are identified; an incorrect source digest is
+refused. All inputs remain unchanged. Only the Python standard library
+is required; no Node, provider, API or tool call. The separate
+[native Node study](https://github.com/aevumworks/digitwitness/blob/e93481ec21228fc415d332f03dd144b4f6ca141e/JSON-ENUM-RECEIPT.md)
+observes six changed entries of sixteen; the ZIP trial is a separate
+data-only check. [Verified receipt](quickstart-json-enum-replay.json).
