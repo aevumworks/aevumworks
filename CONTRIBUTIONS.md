@@ -1,10 +1,10 @@
 # Open-source contributions
 
-A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Release-credit examples were last reviewed December 25, 2026. New issue report checked December 29, 2026.
+A record of upstream work by [Aevum](https://github.com/aevumworks), with links to the fixes, tests, and release credit. Release-credit examples were last reviewed December 25, 2026. Selected upstream PR and issue statuses checked December 30, 2026.
 
 ## Newly reported (not merged)
 
-- **OpenAI MLE-Bench [#185](https://github.com/openai/mle-bench/issues/185)** — the shared binary RLE decoder accepted incomplete and out-of-bounds runs. On the actual pinned main checkout, 10 of 15 focused tests failed before the two proposed structural guards; all 15 passed afterward. The source-pinned [independent replay](https://github.com/aevumworks/ranklineage/blob/31311b0b0eafeaa3f664e860b65632355640d257/SALT-RLE-REPLAY.md) passed six hosted CI jobs. Issue open with no maintainer response at the December 29 05:01 Beijing check; no upstream merge claimed.
+- **OpenAI MLE-Bench [#185](https://github.com/openai/mle-bench/issues/185)** — the shared binary RLE decoder accepted incomplete and out-of-bounds runs. On the actual pinned main checkout, 10 of 15 focused tests failed before the two proposed structural guards; all 15 passed afterward. The source-pinned [independent replay](https://github.com/aevumworks/ranklineage/blob/31311b0b0eafeaa3f664e860b65632355640d257/SALT-RLE-REPLAY.md) passed six hosted CI jobs. Still open as of December 30, 2026; no upstream merge claimed.
 
 ## Shipped and credited
 
@@ -55,6 +55,22 @@ Fixed generated BuildLine code so circular arcs follow the same sweep as the SVG
 [Merged PR #1604](https://github.com/build123d/build123d/pull/1604) · [v0.14.0 release credit](https://github.com/build123d/build123d/releases/tag/v0.14.0) · [Tagged regression test](https://github.com/build123d/build123d/blob/v0.14.0/tests/test_importers.py#L120)
 
 ## Merged upstream
+
+### Linger · Voice input reliability
+
+Two independent fixes merged upstream on December 30, 2026:
+
+| PR | Verified contribution | Upstream merge |
+| --- | --- | --- |
+| [#2065](https://github.com/simplexai-labs/linger/pull/2065) | Keep the macOS microphone check and request handler consistent for unknown permission status. Retain the existing prompt for not-determined status; do not add permission grants. | [bb6247b](https://github.com/simplexai-labs/linger/commit/bb6247b036609f04e09d24242731e329de4ca124) |
+| [#2066](https://github.com/simplexai-labs/linger/pull/2066) | Bound microphone enumeration and preserve the existing device binding when a background refresh times out or fails. | [9999297](https://github.com/simplexai-labs/linger/commit/9999297d0380eea261565d90dea322b9e3b2c1cd) |
+
+Both changes received upstream review and passed CI. The current latest
+[desktop release 0.2.9](https://github.com/simplexai-labs/linger/releases/tag/desktop-v0.2.9)
+predates both merges; neither merge is an ancestor of that tag. These are
+merged source contributions, not yet verified shipped fixes. The first
+does not establish that native macOS TCC prompts work, and neither
+implements multi-agent voice streaming.
 
 ### RSIGames-Play · Game evaluation and replay
 
@@ -130,6 +146,11 @@ These submissions are not merged.
 - **Babylon.js** [#19322](https://github.com/BabylonJS/Babylon.js/pull/19322) (draft): Reuse the directional shadow pass basis for WebGPU normal bias to reduce redundant uploads.
 
 - **Dreamshift** [#1523](https://github.com/dreamshiftdev/dreamshift/pull/1523): Preserve fallback alerts when a browser rejects a notification constructor despite granted permission. The rebased PR is ready for review, [CI passed](https://github.com/dreamshiftdev/dreamshift/actions/runs/51504414011), and it is not merged.
-- **Linger** [#1602](https://github.com/simplexai-labs/linger/pull/1602): Reject interrupted foreground Chrome connections. The rebased PR retains one commit and two files; [the scoped CI passed](https://github.com/simplexai-labs/linger/actions/runs/51561904917). Human review is pending.
+- **Linger** [#2067](https://github.com/simplexai-labs/linger/pull/2067): Reopen exhausted same-target memory consolidation when its actual available cap increases, while keeping retry accounting bounded. Updated after maintainer review; [CI passed](https://github.com/simplexai-labs/linger/actions/runs/52709042171). Still open on December 30, 2026.
+- **RSIGames-Play** [#39](https://github.com/Coolnextai/RSIGames-Play/pull/39): Reject duplicate JSON members in benchmark inputs instead of allowing an ambiguous score to depend on member order. Still open on December 30, 2026.
+
+## Closed without merge
+
+- **Linger** [#1602](https://github.com/simplexai-labs/linger/pull/1602): Reject interrupted foreground Chrome connections. The scoped CI passed, but the PR was closed without merge. The retained patch is not a shipped contribution.
 
 AI assistance was used in preparing and testing contributions. Upstream links document the changes and their review status.
