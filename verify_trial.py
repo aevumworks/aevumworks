@@ -136,6 +136,23 @@ with TemporaryDirectory(prefix="batch-roster-trial-") as td:
 '''
 
 CATALOG={
+    "cadencewitness-wav-delivery":{
+        "repository":"cadencewitness",
+        "commit":"fd27f271ed94c49c5f24dad707e8e343dfb4ed21",
+        "sha256":"1665ef2d73d9dcb36bc0d8464697ba9ab7d0fca155ce22dad200b7ebd12a0f50",
+        "args":["try_wav_delivery.py"],
+        "expect":{"trial_ok":True,"case_count":8,"cases":[
+            {"case":name,"exit":code,"matched":matched,"exact_mono_sample_repeat":repeat}
+            for name,code,matched,repeat in (
+                ("correct_delivery",0,True,False),
+                ("twice_each_mono_sample",1,False,True),
+                ("same_duration_changed_sample",1,False,False),
+                ("same_samples_wrong_rate",1,False,False),
+                ("two_channels_not_mono",1,False,False),
+                ("truncated_pcm",2,None,None),
+                ("missing_delivery",2,None,None),
+                ("wrong_reference_approval",2,None,None))]},
+    },
     "handoffcut-context-proposal":{
         "repository":"handoffcut",
         "commit":"a29ac258455c46727ddadd8f1e96253f3ad9f02e",
@@ -419,6 +436,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "cadencewitness-wav-delivery":"PCM audio is too long, has changed samples, or is missing",
     "handoffcut-context-proposal":"A changed context source must not silently inherit an older approval",
     "ranklineage-statistical-evidence":"A successful aggregate ignores minimum evidence or overflows on chunks",
     "ranklineage-qdq":"Correct quantization changes selected IDs or their order",

@@ -65,6 +65,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| PCM audio is too long, has changed samples, or is missing | [CadenceWitness WAV ZIP](https://github.com/aevumworks/cadencewitness/archive/fd27f271ed94c49c5f24dad707e8e343dfb4ed21.zip) | `python -S -B verify_trial.py cadencewitness-wav-delivery cadencewitness.zip` |
 | A changed context source must not silently inherit an older approval | [HandoffCut context ZIP](https://github.com/aevumworks/handoffcut/archive/a29ac258455c46727ddadd8f1e96253f3ad9f02e.zip) | `python -S -B verify_trial.py handoffcut-context-proposal handoffcut.zip` |
 | An aggregate succeeds but ignores minimum valid count or overflows on chunks | [RankLineage statistics ZIP](https://github.com/aevumworks/ranklineage/archive/690bb5cf0fba523d8363ce9aa88dd14b703b0519.zip) | `python -S -B verify_trial.py ranklineage-statistical-evidence ranklineage.zip` |
 | Correct quantization changes which IDs are selected or their order | [RankLineage QDQ ZIP](https://github.com/aevumworks/ranklineage/archive/5c8ba571b627c9cae2e9bd736671d5886b7f6170.zip) | `python -S -B verify_trial.py ranklineage-qdq ranklineage.zip` |
@@ -289,3 +290,19 @@ Nine real CLI controls: 0, 2, 2, 2, 0, 2, 0, 0, 1.
 Only fictional files are created in a temporary directory. No model,
 agent task, network service or execution approval is requested.
 [Source workflow and practical usage](https://github.com/aevumworks/handoffcut/blob/a29ac258455c46727ddadd8f1e96253f3ad9f02e/examples/GEMINI-FLAT-MEMORY.md#propose-the-ordered-roster-without-manually-assembling-hashes).
+
+
+### Twenty-fourth entry: WAV audio delivery
+
+The reviewed source ZIP executes eight actual dependency-free PCM WAV
+acceptance checks: one correct delivery, four mismatches and three
+unavailable/invalid controls. In the repeated-mono case, each source sample
+appears exactly twice at the same rate. A same-length sample change,
+wrong sample rate and unexpected stereo are also rejected. Missing,
+truncated and wrong-reference-pin inputs are refused.
+[Verified receipt](quickstart-wav-delivery-replay.json).
+
+The source ZIP was independently downloaded and checked on December 30, 2026
+(Beijing). No audio files outside the temporary diagnostic trial, packages,
+FFmpeg or remote service are needed. [Source trial and native MoviePy
+experiments](https://github.com/aevumworks/cadencewitness/blob/fd27f271ed94c49c5f24dad707e8e343dfb4ed21/AUDIO-CHANNEL-REPLAY.md#a-mono-array-can-have-twice-the-intended-sample-count).

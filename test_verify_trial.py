@@ -35,7 +35,7 @@ class TrialTests(unittest.TestCase):
                     run.assert_not_called()
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
+        self.assertEqual(set(verify_trial.CATALOG),{"cadencewitness-wav-delivery","handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
@@ -64,6 +64,20 @@ class TrialTests(unittest.TestCase):
         self.assertFalse(verify_trial.same_value([{"count":1.0}],[{"count":1}]))
         self.assertFalse(verify_trial.same_value({"a":None},{}))
         self.assertTrue(verify_trial.same_value({"x":[False,1,None],"y":"abc"},{"y":"abc","x":[False,1,None]}))
+
+    def test_wav_delivery_pins_all_eight_cli_verdicts(self):
+        item=verify_trial.CATALOG["cadencewitness-wav-delivery"]
+        self.assertEqual(item["repository"],"cadencewitness")
+        self.assertEqual(item["args"],["try_wav_delivery.py"])
+        expected=item["expect"]
+        self.assertTrue(expected["trial_ok"])
+        self.assertEqual(expected["case_count"],8)
+        self.assertEqual([c["exit"] for c in expected["cases"]],[0,1,1,1,1,2,2,2])
+        self.assertEqual([c["matched"] for c in expected["cases"]],[True,False,False,False,False,None,None,None])
+        self.assertEqual(sum(c["exact_mono_sample_repeat"] is True for c in expected["cases"]),1)
+        changed=[dict(c) for c in expected["cases"]]
+        changed[1]["exact_mono_sample_repeat"]=1
+        self.assertFalse(verify_trial.same_value(changed,expected["cases"]))
 
     def test_context_proposal_pins_explicit_approval_boundary(self):
         expected=verify_trial.CATALOG["handoffcut-context-proposal"]["expect"]

@@ -10,6 +10,7 @@ on:
       - "quickstart-qdq-replay.json"
       - "quickstart-statistical-evidence-replay.json"
       - "quickstart-context-proposal-replay.json"
+      - "quickstart-wav-delivery-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -20,6 +21,7 @@ on:
       - "quickstart-qdq-replay.json"
       - "quickstart-statistical-evidence-replay.json"
       - "quickstart-context-proposal-replay.json"
+      - "quickstart-wav-delivery-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -69,3 +71,10 @@ jobs:
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/handoffcut/zip/a29ac258455c46727ddadd8f1e96253f3ad9f02e -o handoffcut-context.zip
           python -S -B verify_trial.py handoffcut-context-proposal handoffcut-context.zip > context.json
           python -c "import json; assert json.load(open('context.json', encoding='utf-8-sig')) == json.load(open('quickstart-context-proposal-replay.json'))"
+
+      - name: Verify PCM WAV delivery ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/cadencewitness/zip/fd27f271ed94c49c5f24dad707e8e343dfb4ed21 -o cadencewitness-wav.zip
+          python -S -B verify_trial.py cadencewitness-wav-delivery cadencewitness-wav.zip > wav.json
+          python -c "import json; assert json.load(open('wav.json', encoding='utf-8-sig')) == json.load(open('quickstart-wav-delivery-replay.json'))"
