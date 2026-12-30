@@ -65,12 +65,12 @@ Two independent fixes merged upstream on December 30, 2026:
 | [#2065](https://github.com/simplexai-labs/linger/pull/2065) | Keep the macOS microphone check and request handler consistent for unknown permission status. Retain the existing prompt for not-determined status; do not add permission grants. | [bb6247b](https://github.com/simplexai-labs/linger/commit/bb6247b036609f04e09d24242731e329de4ca124) |
 | [#2066](https://github.com/simplexai-labs/linger/pull/2066) | Bound microphone enumeration and preserve the existing device binding when a background refresh times out or fails. | [9999297](https://github.com/simplexai-labs/linger/commit/9999297d0380eea261565d90dea322b9e3b2c1cd) |
 
-Both changes received upstream review and passed CI. The current latest
-[desktop release 0.2.9](https://github.com/simplexai-labs/linger/releases/tag/desktop-v0.2.9)
-predates both merges; neither merge is an ancestor of that tag. These are
-merged source contributions, not yet verified shipped fixes. The first
-does not establish that native macOS TCC prompts work, and neither
-implements multi-agent voice streaming.
+Both changes received upstream review and passed CI. [Desktop 0.2.10 Beta](https://github.com/simplexai-labs/linger/releases/tag/desktop-v0.2.10), published December 30, 2026, includes both merges in its release tag. The tagged Web microphone files match the #2066 merge byte for byte; the tagged desktop microphone code retains the #2065 change, with only unrelated additions to that file. The official release notes also identify the macOS microphone permission status fix.
+
+The published Web update archive matches the official manifest SHA-256
+`de26b971f64a127df0edcd45a5257bb48fa202d7646a0f968ca300aac998a0e7`.
+Its compiled microphone module contains the bounded enumeration wait and timeout cleanup.
+The macOS shell binary and physical microphone behavior have not been independently retested for this release. Neither change implements multi-agent voice streaming.
 
 ### RSIGames-Play · Game evaluation and replay
 

@@ -35,7 +35,7 @@ Selected fixes with official release credit:
 [PixiJS #12462](https://github.com/pixijs/pixijs/pull/12462),
 [OpenType.js #886](https://github.com/opentypejs/opentype.js/pull/886),
 [Linger Desktop 0.2.4 Beta](https://github.com/simplexai-labs/linger/releases/tag/desktop-v0.2.4).
-Newly merged December 30: **Linger microphone reliability** [#2065](https://github.com/simplexai-labs/linger/pull/2065) and [#2066](https://github.com/simplexai-labs/linger/pull/2066) (source merged; new release not yet verified).
+Newly merged December 30: **Linger microphone reliability** [#2065](https://github.com/simplexai-labs/linger/pull/2065) and [#2066](https://github.com/simplexai-labs/linger/pull/2066) (included in [Desktop 0.2.10 Beta](https://github.com/simplexai-labs/linger/releases/tag/desktop-v0.2.10); Web update bundle verified; native hardware retest pending).
 New [MLE-Bench #185](https://github.com/openai/mle-bench/issues/185) is a
 reported, reproducible issue, not an accepted patch.
 [**Contribution portfolio · 已合并、已发布与待审记录**](CONTRIBUTIONS.md).
