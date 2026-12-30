@@ -70,7 +70,9 @@ Both changes received upstream review and passed CI. [Desktop 0.2.10 Beta](https
 The published Web update archive matches the official manifest SHA-256
 `de26b971f64a127df0edcd45a5257bb48fa202d7646a0f968ca300aac998a0e7`.
 Its compiled microphone module contains the bounded enumeration wait and timeout cleanup.
-The macOS shell binary and physical microphone behavior have not been independently retested for this release. Neither change implements multi-agent voice streaming.
+The macOS Apple-silicon app archive also matches the official manifest SHA-256
+`b9069eb430f27c0350aa566e06320f322041f60c7bc4ceaf085ef9c8e921992c` (380,536,602 bytes).
+Its Info.plist reports 0.2.10, and its packaged Electron main JavaScript contains the #2065 status-consistency change. This is read-only artifact inspection, not execution on macOS, code-signature verification, or a physical microphone test. Neither change implements multi-agent voice streaming.
 
 ### RSIGames-Play · Game evaluation and replay
 
