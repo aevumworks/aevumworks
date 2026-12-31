@@ -85,6 +85,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Identical captured model predictions select different winners under percentage metrics | [RankLineage percentage-error ZIP](https://github.com/aevumworks/ranklineage/archive/dfe2208d44647afd3232616c36fccaa5cf584de5.zip) | `python -S -B verify_trial.py ranklineage-percentage-error ranklineage.zip` |
 | Many independent review domains exceed a single exact-search bound | [HandoffCut component ZIP](https://github.com/aevumworks/handoffcut/archive/b2e6ecb8865e51be87c8bd22f7adaa27d79911db.zip) | `python -S -B verify_trial.py handoffcut-joint-components handoffcut.zip` (Node.js 20+) |
 | Nested JSON scalar arrays retain their shape but change values | [DigitWitness enum ZIP](https://github.com/aevumworks/digitwitness/archive/e93481ec21228fc415d332f03dd144b4f6ca141e.zip) | `python -S -B verify_trial.py digitwitness-json-enum digitwitness.zip` |
 | Normalized search hits may not map to full original UTF-8 spans | [ByteBoundary normalization ZIP](https://github.com/aevumworks/byteboundary/archive/f38f149872a9c1303b70e572eca8e4b6e842ed69.zip) | `python -S -B verify_trial.py byteboundary-normalization-span byteboundary.zip` |
@@ -360,3 +361,11 @@ against the original trial labels. This is a finite deterministic
 ceiling, not AI accuracy or an executed review action.
 Python 3.10+ with local Node.js 20+; no package installation or account.
 [Verified receipt](quickstart-joint-components-replay.json).
+
+### Twenty-eighth entry: percentage-error ranking
+
+The independent source ZIP trial replays 111 captured actual held-out
+predictions per model and six verdicts without sklearn or model fitting.
+The nonzero MAPE winner is kNN, WAPE winner Ridge, reordered IDs
+remain equivalent, missing rows and wrong approval pin are unavailable.
+[Verified receipt](quickstart-percentage-error-replay.json).

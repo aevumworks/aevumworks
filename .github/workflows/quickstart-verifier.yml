@@ -12,6 +12,7 @@ on:
       - "quickstart-context-proposal-replay.json"
       - "quickstart-wav-delivery-replay.json"
       - "quickstart-joint-components-replay.json"
+      - "quickstart-percentage-error-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -24,6 +25,7 @@ on:
       - "quickstart-context-proposal-replay.json"
       - "quickstart-wav-delivery-replay.json"
       - "quickstart-joint-components-replay.json"
+      - "quickstart-percentage-error-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -102,3 +104,11 @@ jobs:
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/handoffcut/zip/b2e6ecb8865e51be87c8bd22f7adaa27d79911db -o handoffcut-components.zip
           python -S -B verify_trial.py handoffcut-joint-components handoffcut-components.zip > components.json
           python -c "import json; assert json.load(open('components.json', encoding='utf-8-sig')) == json.load(open('quickstart-joint-components-replay.json'))"
+
+      - name: Verify captured percentage-error ranking ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/ranklineage/zip/dfe2208d44647afd3232616c36fccaa5cf584de5 -o ranklineage-percentage.zip
+          python -S -B verify_trial.py --identify ranklineage-percentage.zip > percentage-id.json
+          python -S -B verify_trial.py ranklineage-percentage-error ranklineage-percentage.zip > percentage.json
+          python -c "import json; assert json.load(open('percentage.json', encoding='utf-8-sig')) == json.load(open('quickstart-percentage-error-replay.json'))"

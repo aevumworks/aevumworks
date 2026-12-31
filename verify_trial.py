@@ -176,6 +176,15 @@ with TemporaryDirectory(prefix="enum-trial-") as td:
 '''
 
 CATALOG={
+    "ranklineage-percentage-error":{
+        "repository":"ranklineage",
+        "commit":"dfe2208d44647afd3232616c36fccaa5cf584de5",
+        "sha256":"8f3b9c26ec6e69a801e3c488aeaa7a9bdbb89cf6dfacad6c4d1e48bbe6bbdcfa",
+        "args":["try_percentage_error.py"],
+        "expect":{"captured_seed":3,"rows":111,"models":3,"files_unchanged":True,"model_fits_this_run":0,
+                  "cases":[{"case":name,"exit":code,"winners":winners} for name,code,winners in (
+                      ("mape",0,["knn"]),("wape",0,["ridge"]),("floor",0,["knn"]),("reordered",0,["ridge"]),("missing",2,None),("wrong_pin",2,None))]},
+    },
     "handoffcut-joint-components":{
         "repository":"handoffcut",
         "commit":"b2e6ecb8865e51be87c8bd22f7adaa27d79911db",
@@ -514,6 +523,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "ranklineage-percentage-error":"The same real regression predictions select different winners under MAPE and WAPE",
     "handoffcut-joint-components":"Exact ceiling for independent review domains and a separately retained evidence field",
     "digitwitness-json-enum":"Nested JSON declaration arrays keep their length but numeric values or types change",
     "byteboundary-normalization-span":"A normalized text search hit has no complete original UTF-8 span",
