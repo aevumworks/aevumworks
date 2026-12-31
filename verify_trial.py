@@ -228,6 +228,20 @@ CATALOG={
                            ("literal_backref",0,[]),("backref_error",2,None),("ordinary_insensitive",0,[]),
                            ("reordered",0,[]),("missing",1,[]),("wrong_pin",2,None))]},
     },
+    "digitwitness-duration-unit":{
+        "repository":"digitwitness","commit":"66eada9c99e4501965db853febb9de3cc0521b5b",
+        "sha256":"c84c1e22ae153bcc3da774d10fa8030e1d2375caee03d089a2ca4ebb479d57fd",
+        "args":["try_duration_unit.py"],
+        "expect":{"versions":2,"native_serializations_this_run":0,"inputs_unchanged":True,
+                  "cases":[{"pydantic":version,"case":name,"exit":code,"different":changed}
+                           for version in ("2.13.4","2.14.4") for name,code,changed in (
+                           ("seconds-builtin-adapter",0,[]),("seconds-builtin-model",0,[]),
+                           ("seconds-subclass-adapter",0,[]),("seconds-subclass-model",0,[]),
+                           ("milliseconds-builtin-adapter",0,[]),("milliseconds-builtin-model",0,[]),
+                           ("milliseconds-subclass-adapter",1,[str(i) for i in range(1,12)]),
+                           ("milliseconds-subclass-model",1,[str(i) for i in range(1,12)]),
+                           ("missing",1,[]),("reordered",1,[]),("duplicate-row",2,None),("wrong-pin",2,None))]},
+    },
     "ranklineage-exact-endpoint":{
         "repository":"ranklineage","commit":"88d5071947c203d49f72884125a6bbe1d2ee5312",
         "sha256":"846a9c9798d107fcc671fe9dee5604ffb1be0896fad7f2d296d6651c5800c523",
@@ -675,6 +689,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "digitwitness-duration-unit":"The same two-hour duration becomes 7.2 rather than 7200000 milliseconds",
     "ranklineage-exact-endpoint":"An orthogonal residual alone accepts incorrect full least-squares predictions",
     "byteboundary-token-ids":"Tokenizer declarations stay intact but query encoding IDs or order change",
     "cadencewitness-staged-pcm":"A cancelled streamed audio response overwrites the last complete WAV",

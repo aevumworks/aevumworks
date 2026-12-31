@@ -106,6 +106,7 @@ The projects are development source, not new released packages.
 | Histogram counts agree but stacked bars move or invert | [DigitWitness stacked-histogram ZIP](https://github.com/aevumworks/digitwitness/archive/3e00d081789c6874d192313fce87d521cb05a65b.zip) | `python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness.zip` |
 | Feature units change fitted rank or held-out predictions | [RankLineage unit-invariance ZIP](https://github.com/aevumworks/ranklineage/archive/8f0855f93b63091a23bfb33db691764c2fd322a4.zip) | `python -S -B verify_trial.py ranklineage-unit-invariance ranklineage.zip` |
 | Literal replacement changes unapproved text or interprets backslashes | [DigitWitness literal-replace ZIP](https://github.com/aevumworks/digitwitness/archive/97eceacc6e555345db25cb7955f1a7c1b81e916e.zip) | `python -S -B verify_trial.py digitwitness-literal-replace digitwitness.zip` |
+| Duration JSON silently changes milliseconds by a factor of one million | [DigitWitness duration ZIP](https://github.com/aevumworks/digitwitness/archive/66eada9c99e4501965db853febb9de3cc0521b5b.zip) | `python -S -B verify_trial.py digitwitness-duration-unit digitwitness.zip` |
 | An orthogonal residual alone accepts incorrect full OLS predictions | [RankLineage exact endpoint ZIP](https://github.com/aevumworks/ranklineage/archive/88d5071947c203d49f72884125a6bbe1d2ee5312.zip) | `python -S -B verify_trial.py ranklineage-exact-endpoint ranklineage.zip` |
 | Token declarations stay intact but query encoding IDs or order change | [ByteBoundary token-ID ZIP](https://github.com/aevumworks/byteboundary/archive/5201a5c0f510997fb176c6fa12dd60439a886d9b.zip) | `python -S -B verify_trial.py byteboundary-token-ids byteboundary.zip` |
 | Delivered Word files lose editable controls or match the wrong template | [BatchReceipt DOCX controls ZIP](https://github.com/aevumworks/batchreceipt/archive/7b5e81f06f6cba4de9abcb1a3003e3076ba66fb6.zip) | `python -S -B verify_trial.py batchreceipt-docx-controls batchreceipt.zip` |
@@ -498,3 +499,16 @@ source pin, and rank deficiency. The exact engine uses small binary64
 rational designs; all inputs remain unchanged. No NumPy, producer model
 or training execution in this trial. [Verified receipt](quickstart-exact-endpoint-replay.json).
 [Native and exact-rational study](https://github.com/aevumworks/ranklineage/blob/88d5071947c203d49f72884125a6bbe1d2ee5312/LARS-ENDPOINT-RECEIPT.md).
+
+
+### Fortieth entry: ordinary duration JSON unit acceptance
+
+Twenty-four no-install receiver controls retain actual numeric lexemes
+from Pydantic 2.13.4 and 2.14.4. Two-hour milliseconds become 7.2
+rather than 7200000 on the subclass route. Exact builtin results pass;
+each subclass millisecond batch reports eleven different rows, while
+missing/reordered rows differ and duplicate IDs or the wrong approval
+pin are unavailable. The trial performs no native serialization and
+does not modify source files.
+[Verified receipt](quickstart-duration-unit-replay.json).
+[Native study and receiver CLI](https://github.com/aevumworks/digitwitness/blob/66eada9c99e4501965db853febb9de3cc0521b5b/DURATION-UNIT-RECEIPT.md).
