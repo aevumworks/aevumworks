@@ -15,6 +15,7 @@ on:
       - "quickstart-percentage-error-replay.json"
       - "quickstart-group-join-replay.json"
       - "quickstart-literal-replace-replay.json"
+      - "quickstart-unit-invariance-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -30,6 +31,7 @@ on:
       - "quickstart-percentage-error-replay.json"
       - "quickstart-group-join-replay.json"
       - "quickstart-literal-replace-replay.json"
+      - "quickstart-unit-invariance-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -131,3 +133,11 @@ jobs:
           python -S -B verify_trial.py --identify digitwitness-literal.zip > literal-id.json
           python -S -B verify_trial.py digitwitness-literal-replace digitwitness-literal.zip > literal.json
           python -c "import json; assert json.load(open('literal.json', encoding='utf-8-sig')) == json.load(open('quickstart-literal-replace-replay.json'))"
+
+      - name: Verify captured feature-unit invariance ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/ranklineage/zip/8f0855f93b63091a23bfb33db691764c2fd322a4 -o ranklineage-units.zip
+          python -S -B verify_trial.py --identify ranklineage-units.zip > units-id.json
+          python -S -B verify_trial.py ranklineage-unit-invariance ranklineage-units.zip > units.json
+          python -c "import json; assert json.load(open('units.json', encoding='utf-8-sig')) == json.load(open('quickstart-unit-invariance-replay.json'))"

@@ -176,6 +176,20 @@ with TemporaryDirectory(prefix="enum-trial-") as td:
 '''
 
 CATALOG={
+    "ranklineage-unit-invariance":{
+        "repository":"ranklineage","commit":"8f0855f93b63091a23bfb33db691764c2fd322a4",
+        "sha256":"b6f1f4e51d64fd97877f34face2d58b864affcd3202d428b30ab2d9f508d5000",
+        "args":["try_unit_invariance.py"],
+        "expect":{"versions":2,"model_fits_this_run":0,"files_unchanged":True,
+                  "cases":[{"sklearn":version,"case":name,"exit":code,"rank_matches":rank,"changed_ids":changed}
+                           for version in ("1.8.0","1.9.1") for name,code,rank,changed in (
+                           ("axis0_0_default",0,True,[]),
+                           ("axis0_7_default",int(version=="1.9.1"),version=="1.8.0",["0","1","2"] if version=="1.9.1" else []),
+                           ("axis0_7_low_tol",0,True,[]),
+                           ("axis1_7_default",int(version=="1.9.1"),version=="1.8.0",["0","1","3"] if version=="1.9.1" else []),
+                           ("axis1_7_explicit_units",0,True,[]),
+                           ("reordered",0,True,[]),("missing",1,True,[]),("rank_only",1,False,[]),("wrong_pin",2,None,None))]},
+    },
     "digitwitness-literal-replace":{
         "repository":"digitwitness","commit":"97eceacc6e555345db25cb7955f1a7c1b81e916e",
         "sha256":"fa993cd4aab674fdde2c84036f1ac8856d295084eee8de15796944add3ac7a8f",
@@ -544,6 +558,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "ranklineage-unit-invariance":"Changing feature units silently changes effective rank and held-out predictions",
     "digitwitness-literal-replace":"Literal replacement at zero limit changes unapproved text / treats backslashes as regex syntax",
     "digitwitness-group-join":"A grouped null-key pandas join assigns the total to a different row",
     "ranklineage-percentage-error":"The same real regression predictions select different winners under MAPE and WAPE",

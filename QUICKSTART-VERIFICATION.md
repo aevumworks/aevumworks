@@ -91,6 +91,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Feature units change fitted rank or held-out predictions | [RankLineage unit-invariance ZIP](https://github.com/aevumworks/ranklineage/archive/8f0855f93b63091a23bfb33db691764c2fd322a4.zip) | `python -S -B verify_trial.py ranklineage-unit-invariance ranklineage.zip` |
 | Literal replacement changes unapproved text or interprets backslashes | [DigitWitness literal-replace ZIP](https://github.com/aevumworks/digitwitness/archive/97eceacc6e555345db25cb7955f1a7c1b81e916e.zip) | `python -S -B verify_trial.py digitwitness-literal-replace digitwitness.zip` |
 | A null-key grouped join silently assigns a total to the wrong row | [DigitWitness group-join ZIP](https://github.com/aevumworks/digitwitness/archive/a72df612bfbc9d75a5357326ad5925ae883aac2d.zip) | `python -S -B verify_trial.py digitwitness-group-join digitwitness.zip` |
 | Identical captured model predictions select different winners under percentage metrics | [RankLineage percentage-error ZIP](https://github.com/aevumworks/ranklineage/archive/dfe2208d44647afd3232616c36fccaa5cf584de5.zip) | `python -S -B verify_trial.py ranklineage-percentage-error ranklineage.zip` |
@@ -394,3 +395,13 @@ rows; sensitive controls agree. A native backreference error is unavailable,
 not a fabricated receiver output. Reorder, missing row and wrong approval pin
 are independently tested. No pandas rerun, private data or network required.
 [Verified receipt](quickstart-literal-replace-replay.json).
+
+### Thirty-first entry: prediction unit invariance
+
+Eighteen dependency-free CLI verdicts from two pinned actual scikit-learn
+fit captures. The newer default fit changes effective rank and three
+held-out predictions for each scaled axis, while explicit original units
+and low-tolerance controls match the synthetic ground truth. Reordered,
+missing, rank-only and wrong-pin controls preserve distinct outcomes.
+No sklearn, NumPy or model fitting in the replay.
+[Verified receipt](quickstart-unit-invariance-replay.json).
