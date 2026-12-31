@@ -176,6 +176,18 @@ with TemporaryDirectory(prefix="enum-trial-") as td:
 '''
 
 CATALOG={
+    "digitwitness-literal-replace":{
+        "repository":"digitwitness","commit":"97eceacc6e555345db25cb7955f1a7c1b81e916e",
+        "sha256":"fa993cd4aab674fdde2c84036f1ac8856d295084eee8de15796944add3ac7a8f",
+        "args":["try_literal_replace.py"],
+        "expect":{"versions":2,"native_dataframes_this_run":0,"files_unchanged":True,
+                  "cases":[{"pandas":version,"case":name,"exit":code,"changed_ids":changed}
+                           for version in ("2.2.3","3.1.2") for name,code,changed in (
+                           ("zero_sensitive",0,[]),("zero_insensitive",1,["0","1","11","2","3","4","5","8","9"]),
+                           ("escaped_newline",1,["0","1","11","2","3","4","5","8","9"]),
+                           ("literal_backref",0,[]),("backref_error",2,None),("ordinary_insensitive",0,[]),
+                           ("reordered",0,[]),("missing",1,[]),("wrong_pin",2,None))]},
+    },
     "digitwitness-group-join":{
         "repository":"digitwitness","commit":"a72df612bfbc9d75a5357326ad5925ae883aac2d",
         "sha256":"51f347fd09680c6baec2e734705e39c816af7f29c24356ba44a413c001941944",
@@ -532,6 +544,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "digitwitness-literal-replace":"Literal replacement at zero limit changes unapproved text / treats backslashes as regex syntax",
     "digitwitness-group-join":"A grouped null-key pandas join assigns the total to a different row",
     "ranklineage-percentage-error":"The same real regression predictions select different winners under MAPE and WAPE",
     "handoffcut-joint-components":"Exact ceiling for independent review domains and a separately retained evidence field",

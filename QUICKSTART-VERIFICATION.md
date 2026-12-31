@@ -91,6 +91,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Literal replacement changes unapproved text or interprets backslashes | [DigitWitness literal-replace ZIP](https://github.com/aevumworks/digitwitness/archive/97eceacc6e555345db25cb7955f1a7c1b81e916e.zip) | `python -S -B verify_trial.py digitwitness-literal-replace digitwitness.zip` |
 | A null-key grouped join silently assigns a total to the wrong row | [DigitWitness group-join ZIP](https://github.com/aevumworks/digitwitness/archive/a72df612bfbc9d75a5357326ad5925ae883aac2d.zip) | `python -S -B verify_trial.py digitwitness-group-join digitwitness.zip` |
 | Identical captured model predictions select different winners under percentage metrics | [RankLineage percentage-error ZIP](https://github.com/aevumworks/ranklineage/archive/dfe2208d44647afd3232616c36fccaa5cf584de5.zip) | `python -S -B verify_trial.py ranklineage-percentage-error ranklineage.zip` |
 | Many independent review domains exceed a single exact-search bound | [HandoffCut component ZIP](https://github.com/aevumworks/handoffcut/archive/b2e6ecb8865e51be87c8bd22f7adaa27d79911db.zip) | `python -S -B verify_trial.py handoffcut-joint-components handoffcut.zip` (Node.js 20+) |
@@ -384,3 +385,12 @@ Ten dependency-free verdicts on actual captured native pandas 2.2.3 and
 unknown-key row; explicit merge control passes. Missing row, reorder
 and incorrect approval pin are tested independently.
 [Verified receipt](quickstart-group-join-replay.json).
+
+### Thirtieth entry: literal replacement
+
+Eighteen dependency-free CLI verdicts across two pinned actual pandas
+captures. Zero insensitive replacement and escaped newline each change nine
+rows; sensitive controls agree. A native backreference error is unavailable,
+not a fabricated receiver output. Reorder, missing row and wrong approval pin
+are independently tested. No pandas rerun, private data or network required.
+[Verified receipt](quickstart-literal-replace-replay.json).

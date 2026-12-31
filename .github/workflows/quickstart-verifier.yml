@@ -14,6 +14,7 @@ on:
       - "quickstart-joint-components-replay.json"
       - "quickstart-percentage-error-replay.json"
       - "quickstart-group-join-replay.json"
+      - "quickstart-literal-replace-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -28,6 +29,7 @@ on:
       - "quickstart-joint-components-replay.json"
       - "quickstart-percentage-error-replay.json"
       - "quickstart-group-join-replay.json"
+      - "quickstart-literal-replace-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -121,3 +123,11 @@ jobs:
           curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/a72df612bfbc9d75a5357326ad5925ae883aac2d -o digitwitness-group-join.zip
           python -S -B verify_trial.py digitwitness-group-join digitwitness-group-join.zip > grouped.json
           python -c "import json; assert json.load(open('grouped.json', encoding='utf-8-sig')) == json.load(open('quickstart-group-join-replay.json'))"
+
+      - name: Verify captured literal replacement ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/97eceacc6e555345db25cb7955f1a7c1b81e916e -o digitwitness-literal.zip
+          python -S -B verify_trial.py --identify digitwitness-literal.zip > literal-id.json
+          python -S -B verify_trial.py digitwitness-literal-replace digitwitness-literal.zip > literal.json
+          python -c "import json; assert json.load(open('literal.json', encoding='utf-8-sig')) == json.load(open('quickstart-literal-replace-replay.json'))"
