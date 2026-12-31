@@ -518,19 +518,20 @@ does not modify source files.
 
 A photo can keep its original bytes while a same-named sidecar belongs
 to another folder; an archived HTML page can retain its headings but
-send a link to the wrong target. One small synthetic trial verifies
-both distinct delivery boundaries without Pillow, Pandoc, an account,
+send a link to the wrong target. A photo's decoded pixels can stay identical
+while its original timezone or fractional timestamp changes. One trial verifies
+all three distinct delivery boundaries without Pillow, Pandoc, an account,
 or a photo server.
 
-Download [this fixed BatchReceipt source ZIP](https://github.com/aevumworks/batchreceipt/archive/ea306835ba78d65b86ef5eafb3703947a2f3eba6.zip)
+Download [this fixed BatchReceipt source ZIP](https://github.com/aevumworks/batchreceipt/archive/041fc8fffbc3eb1cdb802b9bfe11460249a3c624.zip)
 and run from this profile repository:
 
 ```sh
 python -S -B verify_trial.py batchreceipt-personal-archive path/to/download.zip
 ```
 
-Archive SHA-256: `320dcd334e6c2fb22f6920fa6e1f3c4a685262461690b3f8fbf545a7d391e3a5`.
-The exact reviewed source is `ea306835ba78d65b86ef5eafb3703947a2f3eba6`.
+Archive SHA-256: `a21b1c1f026016f2020030947d33b1f46c295597a3e4dc5d980eadccb075f4cd`.
+The exact reviewed source is `041fc8fffbc3eb1cdb802b9bfe11460249a3c624`.
 Two independently downloaded ZIPs matched. Only exact matching bytes
 are executed, in a temporary folder; this is not a security sandbox.
 
@@ -541,11 +542,16 @@ then independently replays twelve actual captured Pandoc HTML
 outputs (fragment prefix mismatch, duplicate IDs, wrong target,
 missing link, Unicode controls and wrong pin). The current replay
 does not run native encoders or Pandoc. Original included input
-fixtures remain unchanged.
+fixtures remain unchanged. Three actual stored PNGs also replay the
+capture-time receiver: exact, missing offset/fraction, and changed offset
+(13 hours). All three use the no-site-packages container reader.
 
-Look for `status: "match"`. This means all fifteen expected
+Look for `status: "match"`. This means all eighteen expected
 verdicts match, including deliberate failures. It does not imply
 actual photo server behavior, dynamic HTML or browser navigation,
 full production validation, or external adoption. For your own files
-see [photo/XMP pair receiver](https://github.com/aevumworks/batchreceipt/blob/ea306835ba78d65b86ef5eafb3703947a2f3eba6/examples/PHOTO-XMP-PAIR-RECEIPT.md)
-and [HTML fragment receiver](https://github.com/aevumworks/batchreceipt/blob/ea306835ba78d65b86ef5eafb3703947a2f3eba6/examples/HTML-FRAGMENT-RECEIPT.md).
+see [photo/XMP pair receiver](https://github.com/aevumworks/batchreceipt/blob/041fc8fffbc3eb1cdb802b9bfe11460249a3c624/examples/PHOTO-XMP-PAIR-RECEIPT.md)
+[photo time receiver](https://github.com/aevumworks/batchreceipt/blob/041fc8fffbc3eb1cdb802b9bfe11460249a3c624/examples/PHOTO-CAPTURE-TIME-RECEIPT.md),
+and [HTML fragment receiver](https://github.com/aevumworks/batchreceipt/blob/041fc8fffbc3eb1cdb802b9bfe11460249a3c624/examples/HTML-FRAGMENT-RECEIPT.md).
+
+The earlier two-boundary trial remains reproducible at [profile commit 3c92c91](https://github.com/aevumworks/aevumworks/tree/3c92c9171c147a9b51b289448fe94c02fff5e7d9).

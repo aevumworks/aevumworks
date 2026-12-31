@@ -206,7 +206,7 @@ jobs:
       - name: Verify personal archive source ZIP
         shell: bash
         run: |
-          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/batchreceipt/zip/ea306835ba78d65b86ef5eafb3703947a2f3eba6 -o personal-archive.zip
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/batchreceipt/zip/041fc8fffbc3eb1cdb802b9bfe11460249a3c624 -o personal-archive.zip
           python -S -B verify_trial.py --identify personal-archive.zip > archive-id.json
           python -S -B verify_trial.py batchreceipt-personal-archive personal-archive.zip > archive-review.json
           python -c "import json; assert json.load(open('archive-review.json', encoding='utf-8-sig')) == json.load(open('quickstart-personal-archive-replay.json'))"

@@ -208,18 +208,31 @@ status,r=invoke("examples.html_fragment_replay","--captured",html,"--require-cap
 assert status==0
 links=[{"case":x["case"],"exit":x["exit"]} for x in r["cases"]]
 assert len(links)==12 and snapshot(demo)==original and sha(html)==html_pin
-print(json.dumps({"photos":photos,"html_links":links,"source_fixtures_unchanged":True,"native_pandoc_runs_this_trial":0,"native_photo_encodes_this_trial":0}))
+timedemo=Path("examples/photo-time-demo");timeplan=timedemo/"plan.json"
+timepin="0a48883eb03202cee69ece43e77c2ee07ae109fab388a70c48252e52365f82f0"
+assert sha(timeplan)==timepin
+timed_before=snapshot(timedemo);times=[]
+for name,code in (("exact",0),("date_only",1),("shift",1)):
+    status,r=invoke("examples.photo_capture_time_receipt",timedemo/(name+".png"),timeplan,"--require-plan-sha256",timepin,"--reader","container")
+    assert status==code
+    delta=r["observed_instant"]["epoch_ns"]-r["approved_instant"]["epoch_ns"] if r["observed_instant"] is not None else None
+    times.append({"case":name,"exit":status,"different_fields":r["different_fields"],"offset_from_approved_ns":delta})
+assert snapshot(timedemo)==timed_before
+print(json.dumps({"photos":photos,"html_links":links,"photo_capture_times":times,"source_fixtures_unchanged":True,"native_pandoc_runs_this_trial":0,"native_photo_encodes_this_trial":0}))
 """
 
 CATALOG={
     "batchreceipt-personal-archive":{
-        "repository":"batchreceipt","commit":"ea306835ba78d65b86ef5eafb3703947a2f3eba6",
-        "sha256":"320dcd334e6c2fb22f6920fa6e1f3c4a685262461690b3f8fbf545a7d391e3a5",
+        "repository":"batchreceipt","commit":"041fc8fffbc3eb1cdb802b9bfe11460249a3c624",
+        "sha256":"a21b1c1f026016f2020030947d33b1f46c295597a3e4dc5d980eadccb075f4cd",
         "args":["-c",PERSONAL_ARCHIVE_TRIAL_PROGRAM],
         "expect":{"photos":[{"case":"intact","exit":0,"photo_matches":[True,True],"sidecar_matches":[True,True]},
             {"case":"swapped_sidecars","exit":1,"photo_matches":[True,True],"sidecar_matches":[False,False]},
             {"case":"missing_sidecar","exit":1,"photo_matches":[True,True],"sidecar_matches":[False,True]}],
             "html_links":[{"case":n,"exit":c} for n,c in (("unprefixed",0),("prefix_mixed",1),("prefix_repaired",0),("unicode_encoded",0),("unicode_prefixed",0),("duplicate_id",1),("wrong_existing",1),("wrong_target_text",1),("case_diff",1),("missing_link",1),("bad_escape",2),("wrong_pin",2))],
+            "photo_capture_times":[{"case":"exact","exit":0,"different_fields":[],"offset_from_approved_ns":0},
+                {"case":"date_only","exit":1,"different_fields":["offset_time_original","subsec_time_original"],"offset_from_approved_ns":None},
+                {"case":"shift","exit":1,"different_fields":["offset_time_original"],"offset_from_approved_ns":46800000000000}],
             "source_fixtures_unchanged":True,"native_pandoc_runs_this_trial":0,"native_photo_encodes_this_trial":0},
     },
     "cadencewitness-staged-pcm":{
@@ -735,7 +748,7 @@ CATALOG={
     },
 }
 PROBLEMS={
-    "batchreceipt-personal-archive":"Original photo bytes survive but XMP pairing or archived document link targets silently change",
+    "batchreceipt-personal-archive":"Original photo bytes or pixels survive but timestamps, XMP pairing or archived document links silently change",
     "digitwitness-duration-unit":"The same two-hour duration becomes 7.2 rather than 7200000 milliseconds",
     "ranklineage-exact-endpoint":"An orthogonal residual alone accepts incorrect full least-squares predictions",
     "byteboundary-token-ids":"Tokenizer declarations stay intact but query encoding IDs or order change",
