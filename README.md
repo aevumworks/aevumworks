@@ -34,7 +34,7 @@ Already have several downloaded source ZIPs? Inventory just that folder without 
 python -S -B verify_trial.py --inventory ./downloaded-trials --require-trial packreceipt --require-trial digitwitness-duration-unit
 ```
 
-The receipt reports matching trial names, duplicate copies, unknown archives and missing requested trials. It never runs a trial automatically. [Inventory guide and real archive evidence](QUICKSTART-INVENTORY.md).
+The receipt reports matching trial names, duplicate copies, unknown archives and missing requested trials. It never runs a trial automatically. [Inventory guide and real archive evidence](QUICKSTART-INVENTORY.md). For explicit group execution, see [the selected trial-set receipt](QUICKSTART-TRIAL-SET.md) and the 41-entry local replay.
 
 [**41 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
 · [Complete tool catalog · 全部工具与实际复现](TOOL-CATALOG.md)

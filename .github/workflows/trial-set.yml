@@ -1,0 +1,25 @@
+name: Verify reviewed trial set
+on:
+  push:
+    paths: ['verify_trial_set.py','test_verify_trial_set.py','verify_trial.py','QUICKSTART-TRIAL-SET.md','quickstart-trial-set-pair.json','quickstart-all-reviewed-*.json','.github/workflows/trial-set.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  trial-set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_verify_trial_set test_verify_trial -q
+      - run: |
+          mkdir pinned
+          curl -fsSL --retry 2 --max-time 60 https://codeload.github.com/aevumworks/packreceipt/zip/369622d8e7e48cf8b57bb6914da1acf786f7a1de -o pinned/packreceipt.zip
+          curl -fsSL --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/66eada9c99e4501965db853febb9de3cc0521b5b -o pinned/digitwitness-duration-unit.zip
+          python -S -B verify_trial_set.py pinned --trial packreceipt --trial digitwitness-duration-unit > actual.json
+          cmp actual.json quickstart-trial-set-pair.json

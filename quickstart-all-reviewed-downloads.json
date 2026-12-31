@@ -1,0 +1,253 @@
+{
+  "bytes": 23379188,
+  "matched": 41,
+  "rows": [
+    {
+      "bytes": 925650,
+      "matched": true,
+      "sha256": "f67bedd9f2b65e9c20fac9961d9f83206495b3345ec6d29ba53ce72908c4bfd1",
+      "trial": "batchreceipt-docx-controls"
+    },
+    {
+      "bytes": 620070,
+      "matched": true,
+      "sha256": "1d05dd14e0c360a62c989876f594c61451f341555694d07094138d207a2ac1f2",
+      "trial": "batchreceipt-jsonl-roster"
+    },
+    {
+      "bytes": 1001693,
+      "matched": true,
+      "sha256": "a21b1c1f026016f2020030947d33b1f46c295597a3e4dc5d980eadccb075f4cd",
+      "trial": "batchreceipt-personal-archive"
+    },
+    {
+      "bytes": 485749,
+      "matched": true,
+      "sha256": "38ba8cce74b1142b21faa681fe68f677e1372954b7ddbf70e861984711345619",
+      "trial": "batchreceipt-pptx"
+    },
+    {
+      "bytes": 138317,
+      "matched": true,
+      "sha256": "b3db0de4f8fb504f03fd223989d8de81174150bbde1434425016ff367a3d20e8",
+      "trial": "byteboundary-normalization-span"
+    },
+    {
+      "bytes": 190193,
+      "matched": true,
+      "sha256": "d1c7d427f169a62ff2155037f762528540ad37dd6c6e5d4e0f3bb37f79f53e22",
+      "trial": "byteboundary-token-ids"
+    },
+    {
+      "bytes": 423746,
+      "matched": true,
+      "sha256": "1ef79c0c24403de4cc24d11c9406291531bcb3eb424ee82abefeac37fdee1d9e",
+      "trial": "cadencewitness-staged-pcm"
+    },
+    {
+      "bytes": 354398,
+      "matched": true,
+      "sha256": "1665ef2d73d9dcb36bc0d8464697ba9ab7d0fca155ce22dad200b7ebd12a0f50",
+      "trial": "cadencewitness-wav-delivery"
+    },
+    {
+      "bytes": 515455,
+      "matched": true,
+      "sha256": "e22f910f346c81a66111357fe515c7d9d6881376e38712bafc14e7ea3bed4164",
+      "trial": "cuetax-read-budget"
+    },
+    {
+      "bytes": 746071,
+      "matched": true,
+      "sha256": "7b2c38413761472c19b1e90141b6b9f1449541e88c60db1464ea94d06b7bf75a",
+      "trial": "digitwitness-csv-left-join"
+    },
+    {
+      "bytes": 826314,
+      "matched": true,
+      "sha256": "c84c1e22ae153bcc3da774d10fa8030e1d2375caee03d089a2ca4ebb479d57fd",
+      "trial": "digitwitness-duration-unit"
+    },
+    {
+      "bytes": 164746,
+      "matched": true,
+      "sha256": "8e7293a6fffc14fce0c0721ba3d5493b386c1519148f79b6c28cf74b82f1d5b9",
+      "trial": "digitwitness-group"
+    },
+    {
+      "bytes": 593975,
+      "matched": true,
+      "sha256": "51f347fd09680c6baec2e734705e39c816af7f29c24356ba44a413c001941944",
+      "trial": "digitwitness-group-join"
+    },
+    {
+      "bytes": 561073,
+      "matched": true,
+      "sha256": "2311a8ca94e62e1eaffd59e4772cb5bc4b3ae36d51bd6d083080fb75c3e46723",
+      "trial": "digitwitness-json-enum"
+    },
+    {
+      "bytes": 609121,
+      "matched": true,
+      "sha256": "fa993cd4aab674fdde2c84036f1ac8856d295084eee8de15796944add3ac7a8f",
+      "trial": "digitwitness-literal-replace"
+    },
+    {
+      "bytes": 190126,
+      "matched": true,
+      "sha256": "dc0fce3dfef47d2c7198a30614bd74d1b7c63f0c4db29b4bb19dcf60e9b3f2c2",
+      "trial": "digitwitness-npy"
+    },
+    {
+      "bytes": 622505,
+      "matched": true,
+      "sha256": "2a75e6f182d7b0847f1be72668a28445e9e01fde64105a5474f6de70f03b02c8",
+      "trial": "digitwitness-stacked-histogram"
+    },
+    {
+      "bytes": 780436,
+      "matched": true,
+      "sha256": "64ebe7341abd66baaa31ebe20b9f4d2f8c02fb65fd5d60a499a1e8efa166f4d8",
+      "trial": "digitwitness-visual-chart"
+    },
+    {
+      "bytes": 374044,
+      "matched": true,
+      "sha256": "32a606c760aa9d8036dc3b1b55ea330e70aa39e554689a87f1c3a39af8e00212",
+      "trial": "handoffcut"
+    },
+    {
+      "bytes": 443074,
+      "matched": true,
+      "sha256": "45b6c06e10be9ad6f07b7717e196149ff65368363f476f69ce975c63068f18b3",
+      "trial": "handoffcut-audio"
+    },
+    {
+      "bytes": 1010656,
+      "matched": true,
+      "sha256": "cc4902ea398e471674246b94159c0cd0f0eb007c83b33da204ad9724e7eee332",
+      "trial": "handoffcut-context-proposal"
+    },
+    {
+      "bytes": 637783,
+      "matched": true,
+      "sha256": "d67cda27dba3a73e258b1713d4363c89015f3f4b90f8edd7a2b93323f61481a3",
+      "trial": "handoffcut-first-action"
+    },
+    {
+      "bytes": 1211623,
+      "matched": true,
+      "sha256": "1f6c275b590cf35ff667c19a47a409ee40fdc32a892103fbbc07d7ba490ae2ad",
+      "trial": "handoffcut-joint-components"
+    },
+    {
+      "bytes": 880005,
+      "matched": true,
+      "sha256": "f47c33441011fc0a3bea6dbb64dff5d8e115989b9ed6632bbb131570fa80e491",
+      "trial": "handoffcut-multipart-scope"
+    },
+    {
+      "bytes": 602866,
+      "matched": true,
+      "sha256": "af676b6a22b6fec86f718fb8762710341a43093198186bc0aedf25dcaddfe45a",
+      "trial": "handoffcut-turn-prefix"
+    },
+    {
+      "bytes": 458425,
+      "matched": true,
+      "sha256": "77ba62317c2da7ab3738a32668aec6f7db7b16f54385ed76c22beb11683a3a25",
+      "trial": "handoffcut-upload"
+    },
+    {
+      "bytes": 102763,
+      "matched": true,
+      "sha256": "288a6f4e6f792123c08e670ec42b7a17db6afd12f8383a88863b05e78fe14813",
+      "trial": "onsetwitness-voice-floor"
+    },
+    {
+      "bytes": 527868,
+      "matched": true,
+      "sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
+      "trial": "packreceipt"
+    },
+    {
+      "bytes": 563690,
+      "matched": true,
+      "sha256": "5de9d15f2e3ec5b06a14dc2a67ccc5054a6967c3ee7a7eead084b45c6b1050e4",
+      "trial": "packreceipt-elf"
+    },
+    {
+      "bytes": 655903,
+      "matched": true,
+      "sha256": "b5121a1e0bb4d2800e3e3aa9587e0dc0ade6308f1aafc72384ea1b2154353eff",
+      "trial": "packreceipt-gguf"
+    },
+    {
+      "bytes": 590497,
+      "matched": true,
+      "sha256": "88e704f8fa2665a09f499ac23312582e68e2ce7c67d55c49f61294dfb9825a0d",
+      "trial": "packreceipt-import"
+    },
+    {
+      "bytes": 555318,
+      "matched": true,
+      "sha256": "b5e1079ad6b9cb0e1443b8cbd3f5be30a8d8f701bf779f159bcdbf01ebeb0a66",
+      "trial": "packreceipt-ownership"
+    },
+    {
+      "bytes": 288293,
+      "matched": true,
+      "sha256": "857808a7414fa499ca8c4342cc6d021098efae6cdc1f18960752aef120796827",
+      "trial": "ranklineage"
+    },
+    {
+      "bytes": 809582,
+      "matched": true,
+      "sha256": "846a9c9798d107fcc671fe9dee5604ffb1be0896fad7f2d296d6651c5800c523",
+      "trial": "ranklineage-exact-endpoint"
+    },
+    {
+      "bytes": 327876,
+      "matched": true,
+      "sha256": "3031d4ee8b52b279b81b828ea379a7562613ed5c5f590ebe66566ba91b49429f",
+      "trial": "ranklineage-judge"
+    },
+    {
+      "bytes": 397815,
+      "matched": true,
+      "sha256": "28509b55c6e66db75ab0de7a92ab32e6bf32cd809dbc3db4ad94ef6d624512c3",
+      "trial": "ranklineage-paired"
+    },
+    {
+      "bytes": 782031,
+      "matched": true,
+      "sha256": "f0309fd38df7a2fb9593661b5186f6381b73bccad8987e6153d7794c59ce1319",
+      "trial": "ranklineage-parameter-grid"
+    },
+    {
+      "bytes": 703684,
+      "matched": true,
+      "sha256": "8f3b9c26ec6e69a801e3c488aeaa7a9bdbb89cf6dfacad6c4d1e48bbe6bbdcfa",
+      "trial": "ranklineage-percentage-error"
+    },
+    {
+      "bytes": 469172,
+      "matched": true,
+      "sha256": "2630544f64dfc83f934fe875077df2fc825c9390e8f705130b6d4a2a95d668e3",
+      "trial": "ranklineage-qdq"
+    },
+    {
+      "bytes": 514217,
+      "matched": true,
+      "sha256": "72f3527261ba197ff763e0f07f59afffa4c433c62fc0a06796fa83135ad53b20",
+      "trial": "ranklineage-statistical-evidence"
+    },
+    {
+      "bytes": 722365,
+      "matched": true,
+      "sha256": "b6f1f4e51d64fd97877f34face2d58b864affcd3202d428b30ab2d9f508d5000",
+      "trial": "ranklineage-unit-invariance"
+    }
+  ],
+  "trials": 41
+}

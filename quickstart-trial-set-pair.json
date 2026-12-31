@@ -1,0 +1,32 @@
+{
+  "attempted_trials": 2,
+  "downloaded_archives": 0,
+  "inventory_status": "complete",
+  "matching_trials": 2,
+  "missing": [],
+  "requested_trials": [
+    "digitwitness-duration-unit",
+    "packreceipt"
+  ],
+  "status": "match",
+  "trials": [
+    {
+      "archive_sha256": "c84c1e22ae153bcc3da774d10fa8030e1d2375caee03d089a2ca4ebb479d57fd",
+      "duplicate_copies": 0,
+      "file": "digitwitness-duration-unit.zip",
+      "result_sha256": "db708a7c0e9f471de133584f4ad02edae832fab19392473b88ff576863c9f78a",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "digitwitness-duration-unit"
+    },
+    {
+      "archive_sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
+      "duplicate_copies": 0,
+      "file": "packreceipt.zip",
+      "result_sha256": "9008996f36dd5685534ac63c2987c44f242c971f45cbc7a35452c7c85fb4ebc4",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "packreceipt"
+    }
+  ]
+}
