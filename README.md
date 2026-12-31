@@ -22,11 +22,12 @@ counterexamples instead of a successful exit code alone.
 | Verify the package or files that reached a recipient | [**PackReceipt**](https://github.com/aevumworks/packreceipt) · [CI delivery gate example](examples/packreceipt-action/README.md) and [release handoff](examples/packreceipt-release-handoff/README.md). Transport and content acceptance are different checks. |
 | Catch wrong audio sample counts, changed samples or missing output | [**CadenceWitness**](https://github.com/aevumworks/cadencewitness) · [WAV trial ZIP](https://github.com/aevumworks/cadencewitness/archive/fd27f271ed94c49c5f24dad707e8e343dfb4ed21.zip): extract, run `python -S -B try_wav_delivery.py`. Eight checks; Python only. |
 | Check exact numeric options before handing a JSON tool declaration to another process | [**DigitWitness**](https://github.com/aevumworks/digitwitness) · [Verified scalar-array ZIP](QUICKSTART-VERIFICATION.md#twenty-sixth-entry-exact-json-scalar-arrays). Six checks, Python only. |
+| Check chart colors, missing data and label direction together | [**DigitWitness**](https://github.com/aevumworks/digitwitness) · [Three-chart offline receipt](QUICKSTART-VERIFICATION.md#thirty-fifth-entry-combined-chart-artist-identity). Actual Matplotlib captures, no drawing dependencies. |
 | Verify a delivered CSV join without pandas | [**DigitWitness**](https://github.com/aevumworks/digitwitness) · [CSV source-pair trial](QUICKSTART-VERIFICATION.md#thirty-fourth-entry-join-csv-source-identity). Preserves leading zeros and distinguishes null from empty; detects wrong rows even when counts agree. |
 | Audit a score or ranking before trusting a result | [**RankLineage**](https://github.com/aevumworks/ranklineage) · [Exact binary-mask scoring](https://github.com/aevumworks/ranklineage/blob/03a53171fcd567d9e1d37acb2fe68f1c92ab16b0/BINARY-MASK-SCORE.md): pinned truth, strict image IDs and streaming RLE. No model run. [Shared-start versus independent rank trial](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验). [Quantization selection trial](QUICKSTART-VERIFICATION.md#twenty-first-entry-quantized-ranking). [Statistical evidence trial](QUICKSTART-VERIFICATION.md#twenty-second-entry-statistical-evidence). |
 
 这些是可直接复现的开发工具。先从一个问题开始，不必阅读全部实验。已下载 ZIP 却不记得对应哪个试验，可用 `python -S -B verify_trial.py --identify 文件.zip` 识别精确版本，不解压、不执行。
-[**34 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
+[**35 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
 · [Complete tool catalog · 全部工具与实际复现](TOOL-CATALOG.md)
 · [Research evidence · 研究记录](RESEARCH.md).
 

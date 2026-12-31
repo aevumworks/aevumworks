@@ -15,6 +15,7 @@ on:
       - "quickstart-percentage-error-replay.json"
       - "quickstart-group-join-replay.json"
       - "quickstart-csv-left-join-replay.json"
+      - "quickstart-visual-chart-replay.json"
       - "quickstart-literal-replace-replay.json"
       - "quickstart-unit-invariance-replay.json"
       - "quickstart-stacked-histogram-replay.json"
@@ -34,6 +35,7 @@ on:
       - "quickstart-percentage-error-replay.json"
       - "quickstart-group-join-replay.json"
       - "quickstart-csv-left-join-replay.json"
+      - "quickstart-visual-chart-replay.json"
       - "quickstart-literal-replace-replay.json"
       - "quickstart-unit-invariance-replay.json"
       - "quickstart-stacked-histogram-replay.json"
@@ -172,3 +174,12 @@ jobs:
           python -S -B verify_trial.py --identify digitwitness-csv-join.zip > csv-join-id.json
           python -S -B verify_trial.py digitwitness-csv-left-join digitwitness-csv-join.zip > csv-join.json
           python -c "import json; assert json.load(open('csv-join.json', encoding='utf-8-sig')) == json.load(open('quickstart-csv-left-join-replay.json'))"
+
+
+      - name: Verify combined visual chart source ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/d1e99bc132f35d9448f1cab343f12c5fb67a2e9a -o digitwitness-chart.zip
+          python -S -B verify_trial.py --identify digitwitness-chart.zip > chart-id.json
+          python -S -B verify_trial.py digitwitness-visual-chart digitwitness-chart.zip > chart.json
+          python -c "import json; assert json.load(open('chart.json', encoding='utf-8-sig'))==json.load(open('quickstart-visual-chart-replay.json'))"

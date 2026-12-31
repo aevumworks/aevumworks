@@ -228,6 +228,19 @@ CATALOG={
                            ("literal_backref",0,[]),("backref_error",2,None),("ordinary_insensitive",0,[]),
                            ("reordered",0,[]),("missing",1,[]),("wrong_pin",2,None))]},
     },
+    "digitwitness-visual-chart":{
+        "repository":"digitwitness","commit":"d1e99bc132f35d9448f1cab343f12c5fb67a2e9a",
+        "sha256":"64ebe7341abd66baaa31ebe20b9f4d2f8c02fb65fd5d60a499a1e8efa166f4d8",
+        "args":["try_visual_chart_review.py"],
+        "expect":{"native_draws_this_run":0,"captures_unchanged":True,
+                  "rows":[{"matplotlib":v,"case":name,"exit":code,"bad_ids":bad,"missing_ids":missing}
+                          for v in ("3.11.0","3.11.2")
+                          for name,code,bad,missing in (
+                          ("captured-control",0,[],[]),("captured-wrong",1,["area","flow","pie"],[]),
+                          ("only-flow",1,["flow"],[]),("only-area",1,["area"],[]),("only-pie",1,["pie"],[]),
+                          ("reordered",0,[],[]),("missing",1,[],["pie"]),
+                          ("wrong-pin",2,None,None),("duplicate",2,None,None),("wrong-kind",2,None,None))]},
+    },
     "digitwitness-csv-left-join":{
         "repository":"digitwitness","commit":"118fae1d5dd799b2105462ea994d87df1565dce8",
         "sha256":"7b2c38413761472c19b1e90141b6b9f1449541e88c60db1464ea94d06b7bf75a",
@@ -604,6 +617,7 @@ PROBLEMS={
     "ranklineage-unit-invariance":"Changing feature units silently changes effective rank and held-out predictions",
     "digitwitness-literal-replace":"Literal replacement at zero limit changes unapproved text / treats backslashes as regex syntax",
     "digitwitness-group-join":"A grouped null-key pandas join assigns the total to a different row",
+    "digitwitness-visual-chart":"Chart geometry looks valid but color bounds, missing-value support or label direction differ",
     "digitwitness-csv-left-join":"Delivered join CSVs keep the row count but associate the wrong source row IDs",
     "ranklineage-percentage-error":"The same real regression predictions select different winners under MAPE and WAPE",
     "handoffcut-joint-components":"Exact ceiling for independent review domains and a separately retained evidence field",
