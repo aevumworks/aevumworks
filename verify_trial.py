@@ -176,6 +176,15 @@ with TemporaryDirectory(prefix="enum-trial-") as td:
 '''
 
 CATALOG={
+    "digitwitness-group-join":{
+        "repository":"digitwitness","commit":"a72df612bfbc9d75a5357326ad5925ae883aac2d",
+        "sha256":"51f347fd09680c6baec2e734705e39c816af7f29c24356ba44a413c001941944",
+        "args":["try_group_join.py"],
+        "expect":{"versions":2,"native_dataframes_this_run":0,"files_unchanged":True,
+                  "cases":[{"pandas":version,"case":name,"exit":code,"changed_ids":changed}
+                           for version in ("2.2.3","3.1.2") for name,code,changed in (
+                           ("join",1,["row1","row2"]),("merge",0,[]),("reordered",0,[]),("missing",1,[]),("wrong_pin",2,None))]},
+    },
     "ranklineage-percentage-error":{
         "repository":"ranklineage",
         "commit":"dfe2208d44647afd3232616c36fccaa5cf584de5",
@@ -523,6 +532,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "digitwitness-group-join":"A grouped null-key pandas join assigns the total to a different row",
     "ranklineage-percentage-error":"The same real regression predictions select different winners under MAPE and WAPE",
     "handoffcut-joint-components":"Exact ceiling for independent review domains and a separately retained evidence field",
     "digitwitness-json-enum":"Nested JSON declaration arrays keep their length but numeric values or types change",

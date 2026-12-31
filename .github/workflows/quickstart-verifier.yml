@@ -13,6 +13,7 @@ on:
       - "quickstart-wav-delivery-replay.json"
       - "quickstart-joint-components-replay.json"
       - "quickstart-percentage-error-replay.json"
+      - "quickstart-group-join-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -26,6 +27,7 @@ on:
       - "quickstart-wav-delivery-replay.json"
       - "quickstart-joint-components-replay.json"
       - "quickstart-percentage-error-replay.json"
+      - "quickstart-group-join-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -112,3 +114,10 @@ jobs:
           python -S -B verify_trial.py --identify ranklineage-percentage.zip > percentage-id.json
           python -S -B verify_trial.py ranklineage-percentage-error ranklineage-percentage.zip > percentage.json
           python -c "import json; assert json.load(open('percentage.json', encoding='utf-8-sig')) == json.load(open('quickstart-percentage-error-replay.json'))"
+
+      - name: Verify captured grouped join ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/a72df612bfbc9d75a5357326ad5925ae883aac2d -o digitwitness-group-join.zip
+          python -S -B verify_trial.py digitwitness-group-join digitwitness-group-join.zip > grouped.json
+          python -c "import json; assert json.load(open('grouped.json', encoding='utf-8-sig')) == json.load(open('quickstart-group-join-replay.json'))"

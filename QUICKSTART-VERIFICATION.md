@@ -85,6 +85,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| A null-key grouped join silently assigns a total to the wrong row | [DigitWitness group-join ZIP](https://github.com/aevumworks/digitwitness/archive/a72df612bfbc9d75a5357326ad5925ae883aac2d.zip) | `python -S -B verify_trial.py digitwitness-group-join digitwitness.zip` |
 | Identical captured model predictions select different winners under percentage metrics | [RankLineage percentage-error ZIP](https://github.com/aevumworks/ranklineage/archive/dfe2208d44647afd3232616c36fccaa5cf584de5.zip) | `python -S -B verify_trial.py ranklineage-percentage-error ranklineage.zip` |
 | Many independent review domains exceed a single exact-search bound | [HandoffCut component ZIP](https://github.com/aevumworks/handoffcut/archive/b2e6ecb8865e51be87c8bd22f7adaa27d79911db.zip) | `python -S -B verify_trial.py handoffcut-joint-components handoffcut.zip` (Node.js 20+) |
 | Nested JSON scalar arrays retain their shape but change values | [DigitWitness enum ZIP](https://github.com/aevumworks/digitwitness/archive/e93481ec21228fc415d332f03dd144b4f6ca141e.zip) | `python -S -B verify_trial.py digitwitness-json-enum digitwitness.zip` |
@@ -369,3 +370,11 @@ predictions per model and six verdicts without sklearn or model fitting.
 The nonzero MAPE winner is kNN, WAPE winner Ridge, reordered IDs
 remain equivalent, missing rows and wrong approval pin are unavailable.
 [Verified receipt](quickstart-percentage-error-replay.json).
+
+### Twenty-ninth entry: null-key grouped join
+
+Ten dependency-free verdicts on actual captured native pandas 2.2.3 and
+3.1.2 outputs. Join wrongly transfers 99 from the null-key row to the
+unknown-key row; explicit merge control passes. Missing row, reorder
+and incorrect approval pin are tested independently.
+[Verified receipt](quickstart-group-join-replay.json).
