@@ -228,6 +228,22 @@ CATALOG={
                            ("literal_backref",0,[]),("backref_error",2,None),("ordinary_insensitive",0,[]),
                            ("reordered",0,[]),("missing",1,[]),("wrong_pin",2,None))]},
     },
+    "byteboundary-token-ids":{
+        "repository":"byteboundary","commit":"5201a5c0f510997fb176c6fa12dd60439a886d9b",
+        "sha256":"d1c7d427f169a62ff2155037f762528540ad37dd6c6e5d4e0f3bb37f79f53e22",
+        "args":["examples/try_token_id_delivery.py"],
+        "expect":{"trial_ok":True,"native_tokenizers_executed":0,"files_unchanged":True,
+                  "cases":[{"case":name,"exit":code,"status":("match","different","unavailable")[code],
+                            "id_changes":ids,"text_changes":texts,"order_changed":order,"missing":missing}
+                           for name,code,ids,texts,order,missing in (
+                           ("exact",0,[],[],False,[]),
+                           ("id_changed",1,[0],[],False,[]),
+                           ("text_changed",1,[],[0],False,[]),
+                           ("reordered",1,[],[],True,[]),
+                           ("omitted",1,[],[],False,[2]),
+                           ("duplicate",2,None,None,None,None),
+                           ("wrong_pin",2,None,None,None,None))]},
+    },
     "batchreceipt-docx-controls":{
         "repository":"batchreceipt","commit":"7b5e81f06f6cba4de9abcb1a3003e3076ba66fb6",
         "sha256":"f67bedd9f2b65e9c20fac9961d9f83206495b3345ec6d29ba53ce72908c4bfd1",
@@ -641,6 +657,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "byteboundary-token-ids":"Tokenizer declarations stay intact but query encoding IDs or order change",
     "cadencewitness-staged-pcm":"A cancelled streamed audio response overwrites the last complete WAV",
     "digitwitness-stacked-histogram":"Correct histogram counts hide shifted or inverted stacked bars",
     "ranklineage-unit-invariance":"Changing feature units silently changes effective rank and held-out predictions",

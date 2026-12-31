@@ -106,6 +106,7 @@ The projects are development source, not new released packages.
 | Histogram counts agree but stacked bars move or invert | [DigitWitness stacked-histogram ZIP](https://github.com/aevumworks/digitwitness/archive/3e00d081789c6874d192313fce87d521cb05a65b.zip) | `python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness.zip` |
 | Feature units change fitted rank or held-out predictions | [RankLineage unit-invariance ZIP](https://github.com/aevumworks/ranklineage/archive/8f0855f93b63091a23bfb33db691764c2fd322a4.zip) | `python -S -B verify_trial.py ranklineage-unit-invariance ranklineage.zip` |
 | Literal replacement changes unapproved text or interprets backslashes | [DigitWitness literal-replace ZIP](https://github.com/aevumworks/digitwitness/archive/97eceacc6e555345db25cb7955f1a7c1b81e916e.zip) | `python -S -B verify_trial.py digitwitness-literal-replace digitwitness.zip` |
+| Token declarations stay intact but query encoding IDs or order change | [ByteBoundary token-ID ZIP](https://github.com/aevumworks/byteboundary/archive/5201a5c0f510997fb176c6fa12dd60439a886d9b.zip) | `python -S -B verify_trial.py byteboundary-token-ids byteboundary.zip` |
 | Delivered Word files lose editable controls or match the wrong template | [BatchReceipt DOCX controls ZIP](https://github.com/aevumworks/batchreceipt/archive/7b5e81f06f6cba4de9abcb1a3003e3076ba66fb6.zip) | `python -S -B verify_trial.py batchreceipt-docx-controls batchreceipt.zip` |
 | Correct sweep size hides the wrong negative-index experiment | [RankLineage parameter-grid ZIP](https://github.com/aevumworks/ranklineage/archive/5486776ed8a55967079241fc56079c2d4581fe35.zip) | `python -S -B verify_trial.py ranklineage-parameter-grid ranklineage.zip` |
 | Three chart artists hide wrong colors, masks or label directions | [DigitWitness visual chart ZIP](https://github.com/aevumworks/digitwitness/archive/d1e99bc132f35d9448f1cab343f12c5fb67a2e9a.zip) | `python -S -B verify_trial.py digitwitness-visual-chart digitwitness.zip` |
@@ -475,3 +476,13 @@ review. Inputs remain unchanged; no Office, native producer or rendering
 is invoked. [Verified receipt](quickstart-docx-control-batch-replay.json).
 The separate [native merge and file study](https://github.com/aevumworks/batchreceipt/blob/7b5e81f06f6cba4de9abcb1a3003e3076ba66fb6/examples/DOCX-CONTENT-CONTROL-RECEIPT.md)
 demonstrates the selected control loss on two python-docx versions.
+
+
+### Thirty-eighth entry: exact tokenizer output IDs
+
+Seven actual no-install CLI controls distinguish unchanged query/ID
+records, changed IDs, altered query text, reordered and omitted queries,
+duplicate query identities and a wrong approval pin. The source archive and independent
+expected outcomes are fixed; neither native tokenizers nor a model is
+executed in this trial. [Verified receipt](quickstart-token-id-replay.json).
+[Native configuration round-trip study](https://github.com/aevumworks/byteboundary/blob/5201a5c0f510997fb176c6fa12dd60439a886d9b/TOKENIZER-ADDED-IDENTITY.md).

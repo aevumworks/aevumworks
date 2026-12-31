@@ -183,3 +183,11 @@ jobs:
           python -S -B verify_trial.py --identify digitwitness-chart.zip > chart-id.json
           python -S -B verify_trial.py digitwitness-visual-chart digitwitness-chart.zip > chart.json
           python -c "import json; assert json.load(open('chart.json', encoding='utf-8-sig'))==json.load(open('quickstart-visual-chart-replay.json'))"
+
+      - name: Verify token ID delivery source ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/byteboundary/zip/5201a5c0f510997fb176c6fa12dd60439a886d9b -o byteboundary-token-id.zip
+          python -S -B verify_trial.py --identify byteboundary-token-id.zip > token-id-identity.json
+          python -S -B verify_trial.py byteboundary-token-ids byteboundary-token-id.zip > token-id.json
+          python -c "import json; assert json.load(open('token-id.json', encoding='utf-8-sig')) == json.load(open('quickstart-token-id-replay.json'))"
