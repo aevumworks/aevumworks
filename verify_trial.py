@@ -658,19 +658,22 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     actions=p.add_mutually_exclusive_group()
     actions.add_argument("--list",action="store_true",help="list known problems without downloading or executing code")
+    actions.add_argument("--catalog-json",action="store_true",help="export all reviewed trial descriptions as JSON without downloading or executing")
     actions.add_argument("--describe",choices=CATALOG,help="print exact archive pin and command")
     actions.add_argument("--identify",type=Path,help="identify a downloaded exact ZIP without extracting or executing it")
     p.add_argument("trial",choices=CATALOG,nargs="?")
     p.add_argument("archive",type=Path,nargs="?")
     a=p.parse_args()
-    if a.list or a.describe or a.identify is not None:
+    if a.list or a.catalog_json or a.describe or a.identify is not None:
         if a.trial is not None or a.archive is not None:p.error("discovery does not take positional arguments")
         if a.identify is not None:
             try:r=identify(a.identify)
             except OSError:r={"status":"unavailable","reason":"read_failed","matches":[]}
             print(json.dumps(r,sort_keys=True))
             return 0 if r["status"]=="identified" else 2
-        if a.describe:print(json.dumps(describe(a.describe),sort_keys=True))
+        if a.catalog_json:
+            print(json.dumps({"version":1,"trial_count":len(CATALOG),"trials":[describe(name) for name in CATALOG]},sort_keys=True))
+        elif a.describe:print(json.dumps(describe(a.describe),sort_keys=True))
         else:
             for name in CATALOG:print(f"{name:<28} {PROBLEMS[name]}")
         return 0

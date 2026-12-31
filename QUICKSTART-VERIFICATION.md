@@ -48,6 +48,12 @@ declared expectations; this is not a claim of drawing or semantic accuracy.
 
 ## Verified ZIP entry points · 固定源码一键复验
 
+For a machine-readable index of every reviewed trial, run
+`python -S -B verify_trial.py --catalog-json`. The version-1 JSON object contains
+`trial_count` and the same full descriptions as individual `--describe` calls;
+no archive is downloaded or executed. This lets a local UI or CI select one
+explicit trial by its problem, runtime, and exact source pin.
+
 Run `python -S -B verify_trial.py --list` to see the available problems, or
 `python -S -B verify_trial.py --describe onsetwitness-voice-floor` for the exact
 archive URL, SHA-256, runtime and command. Neither discovery action downloads

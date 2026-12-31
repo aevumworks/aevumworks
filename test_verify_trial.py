@@ -107,6 +107,22 @@ class TrialTests(unittest.TestCase):
         ambiguous=subprocess.run([sys.executable,"-S","-B",str(p),"--list","handoffcut","x.zip"],capture_output=True,text=True)
         self.assertEqual(ambiguous.returncode,2)
 
+    def test_catalog_json_matches_every_individual_description(self):
+        p=Path(verify_trial.__file__)
+        result=subprocess.run([sys.executable,"-S","-B",str(p),"--catalog-json"],capture_output=True)
+        self.assertEqual(result.returncode,0)
+        catalog=json.loads(result.stdout)
+        self.assertEqual(catalog["version"],1)
+        self.assertEqual(catalog["trial_count"],len(verify_trial.CATALOG))
+        self.assertEqual([row["trial"] for row in catalog["trials"]],list(verify_trial.CATALOG))
+        for row in catalog["trials"]:
+            direct=subprocess.run([sys.executable,"-S","-B",str(p),"--describe",row["trial"]],capture_output=True)
+            self.assertEqual(direct.returncode,0)
+            self.assertEqual(row,json.loads(direct.stdout))
+            self.assertFalse(row["automated_download"])
+        for args in (["--catalog-json","--list"],["--catalog-json","handoffcut","unused.zip"]):
+            self.assertEqual(subprocess.run([sys.executable,"-S","-B",str(p),*args],capture_output=True).returncode,2)
+
     def test_nested_json_types_are_not_coerced(self):
         self.assertFalse(verify_trial.same_value({"cases":[{"exit":False,"matched":1}]},{"cases":[{"exit":0,"matched":True}]}))
         self.assertFalse(verify_trial.same_value([{"count":1.0}],[{"count":1}]))
