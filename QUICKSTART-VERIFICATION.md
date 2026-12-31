@@ -74,6 +74,17 @@ execute, install, or download anything. To execute, explicitly choose the
 reported trial and supply your actual local filename. Identification is
 not a code-safety assessment.
 
+A commit pin identifies the source snapshot; GitHub-generated ZIP bytes
+can change independently of its member contents (see [GitHub archive
+stability](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives#stability-of-source-code-archives)).
+If the ZIP is unrecognized, do not execute it through this runner. Use an
+already verified copy, or report the trial ID, download URL, and observed
+SHA-256 for independent review. The exact-byte requirement is unchanged.
+
+中文：提交固定的是源码快照，不保证 GitHub 生成的 ZIP 字节永远不变。
+ZIP 未识别时不要运行；可使用已核验的副本，或提供试验 ID、下载链接和
+实测 SHA-256 以便复核。精确字节校验不变。
+
 On December 31, 2026 (Beijing), all 27 independently downloaded public
 ZIPs (13,641,822 bytes total) were renamed to paths containing spaces and
 Chinese characters; all 27 identified exactly their own catalog entry.
