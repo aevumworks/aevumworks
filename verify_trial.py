@@ -228,6 +228,24 @@ CATALOG={
                            ("literal_backref",0,[]),("backref_error",2,None),("ordinary_insensitive",0,[]),
                            ("reordered",0,[]),("missing",1,[]),("wrong_pin",2,None))]},
     },
+    "ranklineage-parameter-grid":{
+        "repository":"ranklineage","commit":"5486776ed8a55967079241fc56079c2d4581fe35",
+        "sha256":"f0309fd38df7a2fb9593661b5186f6381b73bccad8987e6153d7794c59ce1319",
+        "args":["try_parameter_grid.py"],
+        "expect":{"approved_sha256":"167ad2608d341de5602e8ca123231c4dd95da890bac4cc32d0164b85f4840d4c",
+                  "native_capture_pins":{"180":["1.8.0","f9a00cecc111daeb1feedb23f71bfe75b4a016423838cb17f825a744500ed2d0"],
+                                         "191":["1.9.1","b94c1264228c7d5b9992f9f4cdbddd9cb5f1c62376bece516b4855e6c3f5ce22"]},
+                  "outcomes":{name:{"exit":code,"report":None if code==2 else
+                              {"accepted":code==0,"grid_size":7,"expected_queries":16,
+                               "observed_queries":count,"missing_ids":missing,"extra_ids":extra,
+                               "changed_ids":changed}}
+                              for name,code,count,missing,extra,changed in (
+                                  ("native-1.8.0",1,16,[],[],[f"index--{i}" for i in range(1,10)]),
+                                  ("native-1.9.1",1,16,[],[],[f"index--{i}" for i in range(1,10)]),
+                                  ("enumerated",0,16,[],[],[]),("reverse-ledger",0,16,[],[],[]),
+                                  ("missing",1,15,["index--9"],[],[]),("extra",1,17,[],["unplanned"],[]),
+                                  ("duplicate",2,0,[],[],[]),("stale-plan",2,0,[],[],[]))}},
+    },
     "digitwitness-visual-chart":{
         "repository":"digitwitness","commit":"d1e99bc132f35d9448f1cab343f12c5fb67a2e9a",
         "sha256":"64ebe7341abd66baaa31ebe20b9f4d2f8c02fb65fd5d60a499a1e8efa166f4d8",
@@ -617,6 +635,7 @@ PROBLEMS={
     "ranklineage-unit-invariance":"Changing feature units silently changes effective rank and held-out predictions",
     "digitwitness-literal-replace":"Literal replacement at zero limit changes unapproved text / treats backslashes as regex syntax",
     "digitwitness-group-join":"A grouped null-key pandas join assigns the total to a different row",
+    "ranklineage-parameter-grid":"Parameter sweep size is correct but negative lookup indexes select the wrong experiment",
     "digitwitness-visual-chart":"Chart geometry looks valid but color bounds, missing-value support or label direction differ",
     "digitwitness-csv-left-join":"Delivered join CSVs keep the row count but associate the wrong source row IDs",
     "ranklineage-percentage-error":"The same real regression predictions select different winners under MAPE and WAPE",

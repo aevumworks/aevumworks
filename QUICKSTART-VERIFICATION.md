@@ -106,6 +106,7 @@ The projects are development source, not new released packages.
 | Histogram counts agree but stacked bars move or invert | [DigitWitness stacked-histogram ZIP](https://github.com/aevumworks/digitwitness/archive/3e00d081789c6874d192313fce87d521cb05a65b.zip) | `python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness.zip` |
 | Feature units change fitted rank or held-out predictions | [RankLineage unit-invariance ZIP](https://github.com/aevumworks/ranklineage/archive/8f0855f93b63091a23bfb33db691764c2fd322a4.zip) | `python -S -B verify_trial.py ranklineage-unit-invariance ranklineage.zip` |
 | Literal replacement changes unapproved text or interprets backslashes | [DigitWitness literal-replace ZIP](https://github.com/aevumworks/digitwitness/archive/97eceacc6e555345db25cb7955f1a7c1b81e916e.zip) | `python -S -B verify_trial.py digitwitness-literal-replace digitwitness.zip` |
+| Correct sweep size hides the wrong negative-index experiment | [RankLineage parameter-grid ZIP](https://github.com/aevumworks/ranklineage/archive/5486776ed8a55967079241fc56079c2d4581fe35.zip) | `python -S -B verify_trial.py ranklineage-parameter-grid ranklineage.zip` |
 | Three chart artists hide wrong colors, masks or label directions | [DigitWitness visual chart ZIP](https://github.com/aevumworks/digitwitness/archive/d1e99bc132f35d9448f1cab343f12c5fb67a2e9a.zip) | `python -S -B verify_trial.py digitwitness-visual-chart digitwitness.zip` |
 | CSV join has correct count but wrong source row pairs | [DigitWitness CSV join ZIP](https://github.com/aevumworks/digitwitness/archive/118fae1d5dd799b2105462ea994d87df1565dce8.zip) | `python -S -B verify_trial.py digitwitness-csv-left-join digitwitness.zip` |
 | A null-key grouped join silently assigns a total to the wrong row | [DigitWitness group-join ZIP](https://github.com/aevumworks/digitwitness/archive/a72df612bfbc9d75a5357326ad5925ae883aac2d.zip) | `python -S -B verify_trial.py digitwitness-group-join digitwitness.zip` |
@@ -448,3 +449,15 @@ Nine actual dependency-free file CLI verdicts from the exact reviewed source ZIP
 ### Thirty-fifth entry: combined chart artist identity
 
 Twenty offline CLI verdicts from two fixed native Matplotlib captures, each independently checking flow color bounds, stacked-area missing support and pie label alignment. Four matched controls, ten detected discrepancies including isolated chart errors and missing ID, six unavailable cases for wrong pin, duplicate and wrong kind. No Matplotlib installation, drawing or API call; captured evidence stays byte-identical. [Verified receipt](quickstart-visual-chart-replay.json). [Native study and file adapter](https://github.com/aevumworks/digitwitness/blob/d1e99bc132f35d9448f1cab343f12c5fb67a2e9a/VISUAL-CHART-REVIEW.md).
+
+
+### Thirty-sixth entry: parameter sweep index identity
+
+Eight dependency-free CLI file verdicts with fixed actual scikit-learn 1.8.0
+and 1.9.1 captures. The seven-point sweep has correct iteration and size but
+nine wrong negative-index outcomes out of 16 queries per version. The
+independent enumerated and reordered ledgers pass; missing and extra IDs
+differ, while duplicate IDs and stale approved plan are unavailable. No model
+training or scikit-learn installation during replay.
+[Verified receipt](quickstart-parameter-grid-replay.json).
+[Native study and file adapter](https://github.com/aevumworks/ranklineage/blob/5486776ed8a55967079241fc56079c2d4581fe35/PARAMETER-GRID-RECEIPT.md).
