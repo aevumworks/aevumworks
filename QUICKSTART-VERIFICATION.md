@@ -106,6 +106,7 @@ The projects are development source, not new released packages.
 | Histogram counts agree but stacked bars move or invert | [DigitWitness stacked-histogram ZIP](https://github.com/aevumworks/digitwitness/archive/3e00d081789c6874d192313fce87d521cb05a65b.zip) | `python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness.zip` |
 | Feature units change fitted rank or held-out predictions | [RankLineage unit-invariance ZIP](https://github.com/aevumworks/ranklineage/archive/8f0855f93b63091a23bfb33db691764c2fd322a4.zip) | `python -S -B verify_trial.py ranklineage-unit-invariance ranklineage.zip` |
 | Literal replacement changes unapproved text or interprets backslashes | [DigitWitness literal-replace ZIP](https://github.com/aevumworks/digitwitness/archive/97eceacc6e555345db25cb7955f1a7c1b81e916e.zip) | `python -S -B verify_trial.py digitwitness-literal-replace digitwitness.zip` |
+| Delivered Word files lose editable controls or match the wrong template | [BatchReceipt DOCX controls ZIP](https://github.com/aevumworks/batchreceipt/archive/7b5e81f06f6cba4de9abcb1a3003e3076ba66fb6.zip) | `python -S -B verify_trial.py batchreceipt-docx-controls batchreceipt.zip` |
 | Correct sweep size hides the wrong negative-index experiment | [RankLineage parameter-grid ZIP](https://github.com/aevumworks/ranklineage/archive/5486776ed8a55967079241fc56079c2d4581fe35.zip) | `python -S -B verify_trial.py ranklineage-parameter-grid ranklineage.zip` |
 | Three chart artists hide wrong colors, masks or label directions | [DigitWitness visual chart ZIP](https://github.com/aevumworks/digitwitness/archive/d1e99bc132f35d9448f1cab343f12c5fb67a2e9a.zip) | `python -S -B verify_trial.py digitwitness-visual-chart digitwitness.zip` |
 | CSV join has correct count but wrong source row pairs | [DigitWitness CSV join ZIP](https://github.com/aevumworks/digitwitness/archive/118fae1d5dd799b2105462ea994d87df1565dce8.zip) | `python -S -B verify_trial.py digitwitness-csv-left-join digitwitness.zip` |
@@ -461,3 +462,16 @@ differ, while duplicate IDs and stale approved plan are unavailable. No model
 training or scikit-learn installation during replay.
 [Verified receipt](quickstart-parameter-grid-replay.json).
 [Native study and file adapter](https://github.com/aevumworks/ranklineage/blob/5486776ed8a55967079241fc56079c2d4581fe35/PARAMETER-GRID-RECEIPT.md).
+
+
+### Thirty-seventh entry: editable Word controls in batch delivery
+
+Three actual dependency-free CLI batches exercise 15 per-file verdicts
+from two independently approved synthetic document templates. The exact
+batch passes; the second detects lost editable controls despite identical
+visible text, a wrong template, a missing file and an empty file. Duplicate
+control IDs make the third batch unavailable rather than a successful
+review. Inputs remain unchanged; no Office, native producer or rendering
+is invoked. [Verified receipt](quickstart-docx-control-batch-replay.json).
+The separate [native merge and file study](https://github.com/aevumworks/batchreceipt/blob/7b5e81f06f6cba4de9abcb1a3003e3076ba66fb6/examples/DOCX-CONTENT-CONTROL-RECEIPT.md)
+demonstrates the selected control loss on two python-docx versions.

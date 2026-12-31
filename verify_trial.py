@@ -228,6 +228,17 @@ CATALOG={
                            ("literal_backref",0,[]),("backref_error",2,None),("ordinary_insensitive",0,[]),
                            ("reordered",0,[]),("missing",1,[]),("wrong_pin",2,None))]},
     },
+    "batchreceipt-docx-controls":{
+        "repository":"batchreceipt","commit":"7b5e81f06f6cba4de9abcb1a3003e3076ba66fb6",
+        "sha256":"f67bedd9f2b65e9c20fac9961d9f83206495b3345ec6d29ba53ce72908c4bfd1",
+        "args":["-m","examples.try_docx_content_control_batch"],
+        "expect":{"demo_ok":True,"producer_executed":False,"fixtures_unchanged":True,
+                  **{name:{"exit":code,"jobs":[{"id":ident,"status":status} for ident,status in
+                       [("exact-A","match"),("exact-B","match"),("lost-editability","different"),
+                        ("wrong-template","different"),("missing","missing"),("empty","empty"),
+                        ("ambiguous","unavailable")][:count]]}
+                     for name,code,count in (("exact",0,2),("differences",1,6),("unavailable",2,7))}},
+    },
     "ranklineage-parameter-grid":{
         "repository":"ranklineage","commit":"5486776ed8a55967079241fc56079c2d4581fe35",
         "sha256":"f0309fd38df7a2fb9593661b5186f6381b73bccad8987e6153d7794c59ce1319",
@@ -635,6 +646,7 @@ PROBLEMS={
     "ranklineage-unit-invariance":"Changing feature units silently changes effective rank and held-out predictions",
     "digitwitness-literal-replace":"Literal replacement at zero limit changes unapproved text / treats backslashes as regex syntax",
     "digitwitness-group-join":"A grouped null-key pandas join assigns the total to a different row",
+    "batchreceipt-docx-controls":"Word files preserve visible text but lose editable controls or use the wrong approved template",
     "ranklineage-parameter-grid":"Parameter sweep size is correct but negative lookup indexes select the wrong experiment",
     "digitwitness-visual-chart":"Chart geometry looks valid but color bounds, missing-value support or label direction differ",
     "digitwitness-csv-left-join":"Delivered join CSVs keep the row count but associate the wrong source row IDs",

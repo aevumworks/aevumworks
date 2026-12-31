@@ -130,6 +130,16 @@ class TrialTests(unittest.TestCase):
         self.assertFalse(rows[6]["report"]["nulls_match"])
         self.assertIsNone(rows[7]["report"])
 
+    def test_docx_control_trial_localizes_delivery(self):
+        e=verify_trial.CATALOG["batchreceipt-docx-controls"]["expect"]
+        self.assertTrue(e["fixtures_unchanged"])
+        self.assertFalse(e["producer_executed"])
+        self.assertEqual([e[k]["exit"] for k in ("exact","differences","unavailable")],[0,1,2])
+        self.assertEqual([r["status"] for r in e["unavailable"]["jobs"]],
+                         ["match","match","different","different","missing","empty","unavailable"])
+        self.assertEqual([r["id"] for r in e["differences"]["jobs"]][2:4],
+                         ["lost-editability","wrong-template"])
+
     def test_parameter_grid_requires_complete_lookup_roster(self):
         entry=verify_trial.CATALOG["ranklineage-parameter-grid"]
         outcomes=entry["expect"]["outcomes"]
@@ -155,7 +165,7 @@ class TrialTests(unittest.TestCase):
         self.assertEqual([r["missing_ids"] for r in e["rows"] if r["case"]=="missing"],[["pie"]]*2)
 
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"ranklineage-parameter-grid","digitwitness-visual-chart","digitwitness-csv-left-join","cadencewitness-staged-pcm","digitwitness-stacked-histogram","ranklineage-unit-invariance","digitwitness-literal-replace","digitwitness-group-join","ranklineage-percentage-error","handoffcut-joint-components","digitwitness-json-enum","byteboundary-normalization-span","cadencewitness-wav-delivery","handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
+        self.assertEqual(set(verify_trial.CATALOG),{"batchreceipt-docx-controls","ranklineage-parameter-grid","digitwitness-visual-chart","digitwitness-csv-left-join","cadencewitness-staged-pcm","digitwitness-stacked-histogram","ranklineage-unit-invariance","digitwitness-literal-replace","digitwitness-group-join","ranklineage-percentage-error","handoffcut-joint-components","digitwitness-json-enum","byteboundary-normalization-span","cadencewitness-wav-delivery","handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
