@@ -191,3 +191,11 @@ jobs:
           python -S -B verify_trial.py --identify byteboundary-token-id.zip > token-id-identity.json
           python -S -B verify_trial.py byteboundary-token-ids byteboundary-token-id.zip > token-id.json
           python -c "import json; assert json.load(open('token-id.json', encoding='utf-8-sig')) == json.load(open('quickstart-token-id-replay.json'))"
+
+      - name: Verify exact full endpoint source ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/ranklineage/zip/88d5071947c203d49f72884125a6bbe1d2ee5312 -o ranklineage-exact-endpoint.zip
+          python -S -B verify_trial.py --identify ranklineage-exact-endpoint.zip > exact-endpoint-id.json
+          python -S -B verify_trial.py ranklineage-exact-endpoint ranklineage-exact-endpoint.zip > exact-endpoint.json
+          python -c "import json; assert json.load(open('exact-endpoint.json', encoding='utf-8-sig')) == json.load(open('quickstart-exact-endpoint-replay.json'))"

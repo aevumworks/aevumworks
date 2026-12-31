@@ -228,6 +228,24 @@ CATALOG={
                            ("literal_backref",0,[]),("backref_error",2,None),("ordinary_insensitive",0,[]),
                            ("reordered",0,[]),("missing",1,[]),("wrong_pin",2,None))]},
     },
+    "ranklineage-exact-endpoint":{
+        "repository":"ranklineage","commit":"88d5071947c203d49f72884125a6bbe1d2ee5312",
+        "sha256":"846a9c9798d107fcc671fe9dee5604ffb1be0896fad7f2d296d6651c5800c523",
+        "args":["try_lars_exact_delivery.py"],
+        "expect":{"trial_ok":True,"native_model_fits":0,"files_unchanged":True,
+                  "cases":[{"case":name,"exit":code,"status":("match","different","unavailable")[code],
+                            "prediction_accepted":pred,"normal_equation_accepted":normal,
+                            "missing":missing,"order_changed":order}
+                           for name,code,pred,normal,missing,order in (
+                           ("exact",0,True,True,[],False),
+                           ("orthogonal_wrong",1,False,True,[],False),
+                           ("missing",1,None,None,[2],False),
+                           ("reordered",1,None,None,[],True),
+                           ("duplicate",2,None,None,None,None),
+                           ("wrong_pin",2,None,None,None,None),
+                           ("rank_deficient",2,None,None,None,None),
+                           ("fractional_endpoint",0,True,True,[],False))]},
+    },
     "byteboundary-token-ids":{
         "repository":"byteboundary","commit":"5201a5c0f510997fb176c6fa12dd60439a886d9b",
         "sha256":"d1c7d427f169a62ff2155037f762528540ad37dd6c6e5d4e0f3bb37f79f53e22",
@@ -657,6 +675,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "ranklineage-exact-endpoint":"An orthogonal residual alone accepts incorrect full least-squares predictions",
     "byteboundary-token-ids":"Tokenizer declarations stay intact but query encoding IDs or order change",
     "cadencewitness-staged-pcm":"A cancelled streamed audio response overwrites the last complete WAV",
     "digitwitness-stacked-histogram":"Correct histogram counts hide shifted or inverted stacked bars",

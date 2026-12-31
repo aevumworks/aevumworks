@@ -106,6 +106,7 @@ The projects are development source, not new released packages.
 | Histogram counts agree but stacked bars move or invert | [DigitWitness stacked-histogram ZIP](https://github.com/aevumworks/digitwitness/archive/3e00d081789c6874d192313fce87d521cb05a65b.zip) | `python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness.zip` |
 | Feature units change fitted rank or held-out predictions | [RankLineage unit-invariance ZIP](https://github.com/aevumworks/ranklineage/archive/8f0855f93b63091a23bfb33db691764c2fd322a4.zip) | `python -S -B verify_trial.py ranklineage-unit-invariance ranklineage.zip` |
 | Literal replacement changes unapproved text or interprets backslashes | [DigitWitness literal-replace ZIP](https://github.com/aevumworks/digitwitness/archive/97eceacc6e555345db25cb7955f1a7c1b81e916e.zip) | `python -S -B verify_trial.py digitwitness-literal-replace digitwitness.zip` |
+| An orthogonal residual alone accepts incorrect full OLS predictions | [RankLineage exact endpoint ZIP](https://github.com/aevumworks/ranklineage/archive/88d5071947c203d49f72884125a6bbe1d2ee5312.zip) | `python -S -B verify_trial.py ranklineage-exact-endpoint ranklineage.zip` |
 | Token declarations stay intact but query encoding IDs or order change | [ByteBoundary token-ID ZIP](https://github.com/aevumworks/byteboundary/archive/5201a5c0f510997fb176c6fa12dd60439a886d9b.zip) | `python -S -B verify_trial.py byteboundary-token-ids byteboundary.zip` |
 | Delivered Word files lose editable controls or match the wrong template | [BatchReceipt DOCX controls ZIP](https://github.com/aevumworks/batchreceipt/archive/7b5e81f06f6cba4de9abcb1a3003e3076ba66fb6.zip) | `python -S -B verify_trial.py batchreceipt-docx-controls batchreceipt.zip` |
 | Correct sweep size hides the wrong negative-index experiment | [RankLineage parameter-grid ZIP](https://github.com/aevumworks/ranklineage/archive/5486776ed8a55967079241fc56079c2d4581fe35.zip) | `python -S -B verify_trial.py ranklineage-parameter-grid ranklineage.zip` |
@@ -486,3 +487,14 @@ duplicate query identities and a wrong approval pin. The source archive and inde
 expected outcomes are fixed; neither native tokenizers nor a model is
 executed in this trial. [Verified receipt](quickstart-token-id-replay.json).
 [Native configuration round-trip study](https://github.com/aevumworks/byteboundary/blob/5201a5c0f510997fb176c6fa12dd60439a886d9b/TOKENIZER-ADDED-IDENTITY.md).
+
+
+### Thirty-ninth entry: exact full least-squares endpoint
+
+Eight dependency-free actual CLI file controls distinguish accepted
+endpoints (including fractional coefficients), a false pass by residual
+orthogonality alone, missing/reordered rows, duplicate identities, wrong
+source pin, and rank deficiency. The exact engine uses small binary64
+rational designs; all inputs remain unchanged. No NumPy, producer model
+or training execution in this trial. [Verified receipt](quickstart-exact-endpoint-replay.json).
+[Native and exact-rational study](https://github.com/aevumworks/ranklineage/blob/88d5071947c203d49f72884125a6bbe1d2ee5312/LARS-ENDPOINT-RECEIPT.md).
