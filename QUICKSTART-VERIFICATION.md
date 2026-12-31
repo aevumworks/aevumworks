@@ -512,3 +512,40 @@ pin are unavailable. The trial performs no native serialization and
 does not modify source files.
 [Verified receipt](quickstart-duration-unit-replay.json).
 [Native study and receiver CLI](https://github.com/aevumworks/digitwitness/blob/66eada9c99e4501965db853febb9de3cc0521b5b/DURATION-UNIT-RECEIPT.md).
+
+
+## Forty-first entry: personal archive acceptance
+
+A photo can keep its original bytes while a same-named sidecar belongs
+to another folder; an archived HTML page can retain its headings but
+send a link to the wrong target. One small synthetic trial verifies
+both distinct delivery boundaries without Pillow, Pandoc, an account,
+or a photo server.
+
+Download [this fixed BatchReceipt source ZIP](https://github.com/aevumworks/batchreceipt/archive/ea306835ba78d65b86ef5eafb3703947a2f3eba6.zip)
+and run from this profile repository:
+
+```sh
+python -S -B verify_trial.py batchreceipt-personal-archive path/to/download.zip
+```
+
+Archive SHA-256: `320dcd334e6c2fb22f6920fa6e1f3c4a685262461690b3f8fbf545a7d391e3a5`.
+The exact reviewed source is `ea306835ba78d65b86ef5eafb3703947a2f3eba6`.
+Two independently downloaded ZIPs matched. Only exact matching bytes
+are executed, in a temporary folder; this is not a security sandbox.
+
+Three actual CLI photo-pair cases use two tiny real synthetic JPEGs
+with the same basename in different folders: intact, exchanged XMP
+sidecars (photo bytes still match), missing sidecar. The same trial
+then independently replays twelve actual captured Pandoc HTML
+outputs (fragment prefix mismatch, duplicate IDs, wrong target,
+missing link, Unicode controls and wrong pin). The current replay
+does not run native encoders or Pandoc. Original included input
+fixtures remain unchanged.
+
+Look for `status: "match"`. This means all fifteen expected
+verdicts match, including deliberate failures. It does not imply
+actual photo server behavior, dynamic HTML or browser navigation,
+full production validation, or external adoption. For your own files
+see [photo/XMP pair receiver](https://github.com/aevumworks/batchreceipt/blob/ea306835ba78d65b86ef5eafb3703947a2f3eba6/examples/PHOTO-XMP-PAIR-RECEIPT.md)
+and [HTML fragment receiver](https://github.com/aevumworks/batchreceipt/blob/ea306835ba78d65b86ef5eafb3703947a2f3eba6/examples/HTML-FRAGMENT-RECEIPT.md).

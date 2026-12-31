@@ -175,7 +175,53 @@ with TemporaryDirectory(prefix="enum-trial-") as td:
     print(json.dumps({"cases":cases}))
 '''
 
+PERSONAL_ARCHIVE_TRIAL_PROGRAM=r"""
+import hashlib,json,shutil,subprocess,sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+demo=Path("examples/photo-xmp-demo")
+plan=demo/"approved.json"
+plan_pin="6b58c2bf903b12e295707c9af2ec22338fcb4676e72945b0846cca6c1ccb56ca"
+html=Path("examples/html-fragment-observed.json")
+html_pin="256e4cfa28627065b42055011d61a2fc5e05f604e3ff6566a40bad7417452c96"
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def snapshot(root):return {str(p.relative_to(root)):sha(p) for p in root.rglob("*") if p.is_file()}
+assert sha(plan)==plan_pin and sha(html)==html_pin
+original=snapshot(demo)
+def invoke(module,*args):
+    q=subprocess.run([sys.executable,"-E","-S","-B","-m",module,*map(str,args)],capture_output=True,timeout=20)
+    return q.returncode,json.loads(q.stdout)
+photos=[]
+with TemporaryDirectory(prefix="personal-archive-") as tmp:
+    for name,code in (("intact",0),("swapped_sidecars",1),("missing_sidecar",1)):
+        root=Path(tmp)/name;shutil.copytree(demo,root)
+        a=root/"A/IMG.jpg.xmp";b=root/"B/IMG.jpg.xmp"
+        if name=="swapped_sidecars":
+            aa,bb=a.read_bytes(),b.read_bytes();a.write_bytes(bb);b.write_bytes(aa)
+        if name=="missing_sidecar":a.unlink()
+        before=snapshot(root)
+        status,r=invoke("examples.photo_xmp_pair_receipt",root,plan,"--require-plan-sha256",plan_pin)
+        assert status==code and len(r["rows"])==2 and before==snapshot(root)
+        photos.append({"case":name,"exit":status,"photo_matches":[x["photo_matches"] for x in r["rows"]],
+          "sidecar_matches":[x["sidecar_matches"] for x in r["rows"]]})
+status,r=invoke("examples.html_fragment_replay","--captured",html,"--require-capture-sha256",html_pin)
+assert status==0
+links=[{"case":x["case"],"exit":x["exit"]} for x in r["cases"]]
+assert len(links)==12 and snapshot(demo)==original and sha(html)==html_pin
+print(json.dumps({"photos":photos,"html_links":links,"source_fixtures_unchanged":True,"native_pandoc_runs_this_trial":0,"native_photo_encodes_this_trial":0}))
+"""
+
 CATALOG={
+    "batchreceipt-personal-archive":{
+        "repository":"batchreceipt","commit":"ea306835ba78d65b86ef5eafb3703947a2f3eba6",
+        "sha256":"320dcd334e6c2fb22f6920fa6e1f3c4a685262461690b3f8fbf545a7d391e3a5",
+        "args":["-c",PERSONAL_ARCHIVE_TRIAL_PROGRAM],
+        "expect":{"photos":[{"case":"intact","exit":0,"photo_matches":[True,True],"sidecar_matches":[True,True]},
+            {"case":"swapped_sidecars","exit":1,"photo_matches":[True,True],"sidecar_matches":[False,False]},
+            {"case":"missing_sidecar","exit":1,"photo_matches":[True,True],"sidecar_matches":[False,True]}],
+            "html_links":[{"case":n,"exit":c} for n,c in (("unprefixed",0),("prefix_mixed",1),("prefix_repaired",0),("unicode_encoded",0),("unicode_prefixed",0),("duplicate_id",1),("wrong_existing",1),("wrong_target_text",1),("case_diff",1),("missing_link",1),("bad_escape",2),("wrong_pin",2))],
+            "source_fixtures_unchanged":True,"native_pandoc_runs_this_trial":0,"native_photo_encodes_this_trial":0},
+    },
     "cadencewitness-staged-pcm":{
         "repository":"cadencewitness","commit":"92d70500202b5b49ac8a9f23defa2e981ca22cd5",
         "sha256":"1ef79c0c24403de4cc24d11c9406291531bcb3eb424ee82abefeac37fdee1d9e",
@@ -689,6 +735,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "batchreceipt-personal-archive":"Original photo bytes survive but XMP pairing or archived document link targets silently change",
     "digitwitness-duration-unit":"The same two-hour duration becomes 7.2 rather than 7200000 milliseconds",
     "ranklineage-exact-endpoint":"An orthogonal residual alone accepts incorrect full least-squares predictions",
     "byteboundary-token-ids":"Tokenizer declarations stay intact but query encoding IDs or order change",

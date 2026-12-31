@@ -5,6 +5,7 @@ on:
       - ".github/workflows/quickstart-verifier.yml"
       - "verify_trial.py"
       - "test_verify_trial.py"
+      - "quickstart-personal-archive-replay.json"
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
@@ -25,6 +26,7 @@ on:
       - ".github/workflows/quickstart-verifier.yml"
       - "verify_trial.py"
       - "test_verify_trial.py"
+      - "quickstart-personal-archive-replay.json"
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
@@ -199,3 +201,12 @@ jobs:
           python -S -B verify_trial.py --identify ranklineage-exact-endpoint.zip > exact-endpoint-id.json
           python -S -B verify_trial.py ranklineage-exact-endpoint ranklineage-exact-endpoint.zip > exact-endpoint.json
           python -c "import json; assert json.load(open('exact-endpoint.json', encoding='utf-8-sig')) == json.load(open('quickstart-exact-endpoint-replay.json'))"
+
+
+      - name: Verify personal archive source ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/batchreceipt/zip/ea306835ba78d65b86ef5eafb3703947a2f3eba6 -o personal-archive.zip
+          python -S -B verify_trial.py --identify personal-archive.zip > archive-id.json
+          python -S -B verify_trial.py batchreceipt-personal-archive personal-archive.zip > archive-review.json
+          python -c "import json; assert json.load(open('archive-review.json', encoding='utf-8-sig')) == json.load(open('quickstart-personal-archive-replay.json'))"
