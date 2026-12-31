@@ -29,6 +29,8 @@ counterexamples instead of a successful exit code alone.
 · [Complete tool catalog · 全部工具与实际复现](TOOL-CATALOG.md)
 · [Research evidence · 研究记录](RESEARCH.md).
 
+[**Three invisible delivery checks · 文档与音频交付验收**](examples/review-delivery/README.md): one read-only gate for Word comment attachment, PDF viewer layout and WAV origin.
+
 ### Upstream work · 上游贡献
 
 Selected fixes with official release credit:

@@ -1,0 +1,144 @@
+{
+  "all_fixture_files_unchanged": true,
+  "cases": [
+    {
+      "case": "exact",
+      "exit": 0,
+      "pairs": [
+        {
+          "exit": 0,
+          "kind": "docx",
+          "status": "match"
+        },
+        {
+          "exit": 0,
+          "kind": "pdf",
+          "status": "match"
+        },
+        {
+          "exit": 0,
+          "kind": "wav",
+          "status": "match"
+        }
+      ],
+      "producer_executed": false,
+      "scope": "three_explicit_local_delivery_checks"
+    },
+    {
+      "case": "docx",
+      "exit": 1,
+      "pairs": [
+        {
+          "exit": 1,
+          "kind": "docx",
+          "status": "different"
+        },
+        {
+          "exit": 0,
+          "kind": "pdf",
+          "status": "match"
+        },
+        {
+          "exit": 0,
+          "kind": "wav",
+          "status": "match"
+        }
+      ],
+      "producer_executed": false,
+      "scope": "three_explicit_local_delivery_checks"
+    },
+    {
+      "case": "pdf",
+      "exit": 1,
+      "pairs": [
+        {
+          "exit": 0,
+          "kind": "docx",
+          "status": "match"
+        },
+        {
+          "exit": 1,
+          "kind": "pdf",
+          "status": "different"
+        },
+        {
+          "exit": 0,
+          "kind": "wav",
+          "status": "match"
+        }
+      ],
+      "producer_executed": false,
+      "scope": "three_explicit_local_delivery_checks"
+    },
+    {
+      "case": "wav",
+      "exit": 1,
+      "pairs": [
+        {
+          "exit": 0,
+          "kind": "docx",
+          "status": "match"
+        },
+        {
+          "exit": 0,
+          "kind": "pdf",
+          "status": "match"
+        },
+        {
+          "exit": 1,
+          "kind": "wav",
+          "status": "different"
+        }
+      ],
+      "producer_executed": false,
+      "scope": "three_explicit_local_delivery_checks"
+    },
+    {
+      "case": "all",
+      "exit": 1,
+      "pairs": [
+        {
+          "exit": 1,
+          "kind": "docx",
+          "status": "different"
+        },
+        {
+          "exit": 1,
+          "kind": "pdf",
+          "status": "different"
+        },
+        {
+          "exit": 1,
+          "kind": "wav",
+          "status": "different"
+        }
+      ],
+      "producer_executed": false,
+      "scope": "three_explicit_local_delivery_checks"
+    },
+    {
+      "case": "unavailable",
+      "exit": 2,
+      "pairs": [
+        {
+          "exit": 0,
+          "kind": "docx",
+          "status": "match"
+        },
+        {
+          "exit": 2,
+          "kind": "pdf",
+          "status": "unavailable"
+        },
+        {
+          "exit": 0,
+          "kind": "wav",
+          "status": "match"
+        }
+      ],
+      "producer_executed": false,
+      "scope": "three_explicit_local_delivery_checks"
+    }
+  ],
+  "wrong_contract_pin_refused": true
+}

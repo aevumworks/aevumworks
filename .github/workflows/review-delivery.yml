@@ -1,0 +1,26 @@
+name: Three independent local content delivery checks
+on:
+  push:
+    paths: ['.github/workflows/review-delivery.yml','examples/review-delivery/**','examples/sqlite-restore-delivery/check.py']
+  pull_request:
+    paths: ['.github/workflows/review-delivery.yml','examples/review-delivery/**','examples/sqlite-restore-delivery/check.py']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pypdf==6.21.4 python-docx==1.2.0
+      - run: |
+          curl -fsSL --retry 2 --max-time 45 https://codeload.github.com/aevumworks/batchreceipt/zip/8a63e725ec695a8c7e6e47e06c8ff48bef68864d -o batchreceipt.zip
+          curl -fsSL --retry 2 --max-time 45 https://codeload.github.com/aevumworks/sheetrelink/zip/514141601620bb9fe160a4315be6f21b6efba74e -o sheetrelink.zip
+          curl -fsSL --retry 2 --max-time 45 https://codeload.github.com/aevumworks/onsetwitness/zip/159d623a6a96f8f67236948a4368aca33562c4ae -o onsetwitness.zip
+          python -B examples/review-delivery/trial.py --docx-source batchreceipt.zip --pdf-source sheetrelink.zip --wav-source onsetwitness.zip > actual.json
+          cmp actual.json examples/review-delivery/observed.json
