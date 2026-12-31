@@ -1,0 +1,246 @@
+{
+  "complete": {
+    "available_trials": {
+      "digitwitness-duration-unit": [
+        "digitwitness.zip"
+      ],
+      "handoffcut": [
+        "handoffcut.zip"
+      ],
+      "packreceipt": [
+        "packreceipt.zip",
+        "\u4e2d\u6587 renamed.ZIP"
+      ]
+    },
+    "downloaded_archives": 0,
+    "duplicate_archives": [
+      {
+        "files": [
+          "packreceipt.zip",
+          "\u4e2d\u6587 renamed.ZIP"
+        ],
+        "sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672"
+      }
+    ],
+    "executed_trials": 0,
+    "files": [
+      {
+        "archive_bytes": 826314,
+        "archive_sha256": "c84c1e22ae153bcc3da774d10fa8030e1d2375caee03d089a2ca4ebb479d57fd",
+        "file": "digitwitness.zip",
+        "status": "identified",
+        "trials": [
+          "digitwitness-duration-unit"
+        ]
+      },
+      {
+        "archive_bytes": 374044,
+        "archive_sha256": "32a606c760aa9d8036dc3b1b55ea330e70aa39e554689a87f1c3a39af8e00212",
+        "file": "handoffcut.zip",
+        "status": "identified",
+        "trials": [
+          "handoffcut"
+        ]
+      },
+      {
+        "archive_bytes": 527868,
+        "archive_sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
+        "file": "packreceipt.zip",
+        "status": "identified",
+        "trials": [
+          "packreceipt"
+        ]
+      },
+      {
+        "archive_bytes": 26,
+        "archive_sha256": "302773ff3099b7f47343f939128366537061d9ebe802be2029553a0714818097",
+        "file": "unknown.zip",
+        "status": "unrecognized",
+        "trials": []
+      },
+      {
+        "archive_bytes": 527868,
+        "archive_sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
+        "file": "\u4e2d\u6587 renamed.ZIP",
+        "status": "identified",
+        "trials": [
+          "packreceipt"
+        ]
+      }
+    ],
+    "missing_required_trials": [],
+    "required_trials": [
+      "digitwitness-duration-unit",
+      "handoffcut",
+      "packreceipt"
+    ],
+    "status": "complete"
+  },
+  "missing": {
+    "available_trials": {
+      "digitwitness-duration-unit": [
+        "digitwitness.zip"
+      ],
+      "handoffcut": [
+        "handoffcut.zip"
+      ],
+      "packreceipt": [
+        "packreceipt.zip",
+        "\u4e2d\u6587 renamed.ZIP"
+      ]
+    },
+    "downloaded_archives": 0,
+    "duplicate_archives": [
+      {
+        "files": [
+          "packreceipt.zip",
+          "\u4e2d\u6587 renamed.ZIP"
+        ],
+        "sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672"
+      }
+    ],
+    "executed_trials": 0,
+    "files": [
+      {
+        "archive_bytes": 826314,
+        "archive_sha256": "c84c1e22ae153bcc3da774d10fa8030e1d2375caee03d089a2ca4ebb479d57fd",
+        "file": "digitwitness.zip",
+        "status": "identified",
+        "trials": [
+          "digitwitness-duration-unit"
+        ]
+      },
+      {
+        "archive_bytes": 374044,
+        "archive_sha256": "32a606c760aa9d8036dc3b1b55ea330e70aa39e554689a87f1c3a39af8e00212",
+        "file": "handoffcut.zip",
+        "status": "identified",
+        "trials": [
+          "handoffcut"
+        ]
+      },
+      {
+        "archive_bytes": 527868,
+        "archive_sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
+        "file": "packreceipt.zip",
+        "status": "identified",
+        "trials": [
+          "packreceipt"
+        ]
+      },
+      {
+        "archive_bytes": 26,
+        "archive_sha256": "302773ff3099b7f47343f939128366537061d9ebe802be2029553a0714818097",
+        "file": "unknown.zip",
+        "status": "unrecognized",
+        "trials": []
+      },
+      {
+        "archive_bytes": 527868,
+        "archive_sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
+        "file": "\u4e2d\u6587 renamed.ZIP",
+        "status": "identified",
+        "trials": [
+          "packreceipt"
+        ]
+      }
+    ],
+    "missing_required_trials": [
+      "batchreceipt-personal-archive"
+    ],
+    "required_trials": [
+      "batchreceipt-personal-archive",
+      "digitwitness-duration-unit",
+      "handoffcut",
+      "packreceipt"
+    ],
+    "status": "missing"
+  },
+  "partial": {
+    "available_trials": {
+      "digitwitness-duration-unit": [
+        "digitwitness.zip"
+      ],
+      "handoffcut": [
+        "handoffcut.zip"
+      ],
+      "packreceipt": [
+        "packreceipt.zip",
+        "\u4e2d\u6587 renamed.ZIP"
+      ]
+    },
+    "downloaded_archives": 0,
+    "duplicate_archives": [
+      {
+        "files": [
+          "packreceipt.zip",
+          "\u4e2d\u6587 renamed.ZIP"
+        ],
+        "sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672"
+      }
+    ],
+    "executed_trials": 0,
+    "files": [
+      {
+        "archive_bytes": 826314,
+        "archive_sha256": "c84c1e22ae153bcc3da774d10fa8030e1d2375caee03d089a2ca4ebb479d57fd",
+        "file": "digitwitness.zip",
+        "status": "identified",
+        "trials": [
+          "digitwitness-duration-unit"
+        ]
+      },
+      {
+        "file": "folder.zip",
+        "reason": "not_regular_file",
+        "status": "unavailable",
+        "trials": []
+      },
+      {
+        "archive_bytes": 374044,
+        "archive_sha256": "32a606c760aa9d8036dc3b1b55ea330e70aa39e554689a87f1c3a39af8e00212",
+        "file": "handoffcut.zip",
+        "status": "identified",
+        "trials": [
+          "handoffcut"
+        ]
+      },
+      {
+        "archive_bytes": 527868,
+        "archive_sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
+        "file": "packreceipt.zip",
+        "status": "identified",
+        "trials": [
+          "packreceipt"
+        ]
+      },
+      {
+        "archive_bytes": 26,
+        "archive_sha256": "302773ff3099b7f47343f939128366537061d9ebe802be2029553a0714818097",
+        "file": "unknown.zip",
+        "status": "unrecognized",
+        "trials": []
+      },
+      {
+        "archive_bytes": 527868,
+        "archive_sha256": "37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672",
+        "file": "\u4e2d\u6587 renamed.ZIP",
+        "status": "identified",
+        "trials": [
+          "packreceipt"
+        ]
+      }
+    ],
+    "missing_required_trials": [
+      "batchreceipt-personal-archive"
+    ],
+    "required_trials": [
+      "batchreceipt-personal-archive",
+      "digitwitness-duration-unit",
+      "handoffcut",
+      "packreceipt"
+    ],
+    "status": "partial"
+  },
+  "source_unchanged": true
+}

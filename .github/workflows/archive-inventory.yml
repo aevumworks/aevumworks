@@ -1,0 +1,26 @@
+name: Verify source archive inventory
+on:
+  push:
+    paths: ['verify_trial.py','test_verify_trial.py','inventory_replay.py','QUICKSTART-INVENTORY.md','quickstart-inventory-observed.json','.github/workflows/archive-inventory.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_verify_trial -q
+      - run: |
+          mkdir pinned
+          curl -fsSL --retry 2 https://codeload.github.com/aevumworks/packreceipt/zip/369622d8e7e48cf8b57bb6914da1acf786f7a1de -o pinned/packreceipt.zip
+          curl -fsSL --retry 2 https://codeload.github.com/aevumworks/digitwitness/zip/66eada9c99e4501965db853febb9de3cc0521b5b -o pinned/digitwitness.zip
+          curl -fsSL --retry 2 https://codeload.github.com/aevumworks/handoffcut/zip/3c8ac80ce95403bf8f2fd301bfca64eb93d85015 -o pinned/handoffcut.zip
+          python -S -B inventory_replay.py pinned > actual.json
+          cmp actual.json quickstart-inventory-observed.json

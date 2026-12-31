@@ -833,6 +833,50 @@ def identify(path):
             "archive_sha256":sha,"archive_bytes":size,"matches":matches}
 
 
+MAX_INVENTORY_FILES=256
+MAX_INVENTORY_BYTES=256*1024*1024
+
+
+def inventory(directory, required=()):
+    """Inspect only direct .zip entries; never extract, execute or download."""
+    directory=Path(directory)
+    if directory.is_symlink() or not directory.is_dir():raise ValueError("ordinary selected archive directory required")
+    if len(required)!=len(set(required)) or any(n not in CATALOG for n in required):raise ValueError("explicit distinct reviewed trials required")
+    paths=[]
+    for path in directory.iterdir():
+        if path.suffix.lower()==".zip":
+            paths.append(path)
+            if len(paths)>MAX_INVENTORY_FILES:raise ValueError("archive inventory count budget")
+    rows=[];available={};groups={};total=0
+    for path in sorted(paths,key=lambda p:p.name):
+        row={"file":path.name}
+        try:
+            info=path.lstat()
+            if not stat.S_ISREG(info.st_mode):
+                r={"status":"unavailable","reason":"not_regular_file","matches":[]}
+            elif info.st_size>MAX_ZIP:
+                r={"status":"unavailable","reason":"archive_budget","matches":[]}
+            elif total+info.st_size>MAX_INVENTORY_BYTES:
+                r={"status":"unavailable","reason":"inventory_byte_budget","matches":[]}
+            else:
+                total+=info.st_size
+                r=identify(path)
+                if r.get("archive_bytes",info.st_size)!=info.st_size:
+                    r={"status":"unavailable","reason":"size_changed","matches":[]}
+        except OSError:r={"status":"unavailable","reason":"read_failed","matches":[]}
+        row.update({k:v for k,v in r.items() if k!="matches"})
+        row["trials"]=[m["trial"] for m in r["matches"]]
+        for n in row["trials"]:available.setdefault(n,[]).append(path.name)
+        if "archive_sha256" in row:groups.setdefault(row["archive_sha256"],[]).append(path.name)
+        rows.append(row)
+    missing=sorted(set(required)-available.keys())
+    partial=any(r["status"]=="unavailable" for r in rows)
+    status="partial" if partial else "missing" if missing else "complete"
+    return {"status":status,"required_trials":sorted(required),"missing_required_trials":missing,
+            "available_trials":available,"files":rows,"duplicate_archives":[{"sha256":h,"files":names} for h,names in sorted(groups.items()) if len(names)>1],
+            "executed_trials":0,"downloaded_archives":0}
+
+
 def trial(name,path):
     item=CATALOG[name]
     with path.open("rb") as f:raw=f.read(MAX_ZIP+1)
@@ -889,9 +933,17 @@ def main():
     actions.add_argument("--catalog-json",action="store_true",help="export all reviewed trial descriptions as JSON without downloading or executing")
     actions.add_argument("--describe",choices=CATALOG,help="print exact archive pin and command")
     actions.add_argument("--identify",type=Path,help="identify a downloaded exact ZIP without extracting or executing it")
+    actions.add_argument("--inventory",type=Path,help="identify direct ZIPs in one selected directory without executing")
+    p.add_argument("--require-trial",action="append",choices=CATALOG,default=[],help="require a reviewed trial in the archive inventory")
     p.add_argument("trial",choices=CATALOG,nargs="?")
     p.add_argument("archive",type=Path,nargs="?")
     a=p.parse_args()
+    if a.require_trial and a.inventory is None:p.error("--require-trial requires --inventory")
+    if a.inventory is not None:
+        if a.trial is not None or a.archive is not None:p.error("inventory does not take positional arguments")
+        try:r=inventory(a.inventory,a.require_trial)
+        except (OSError,ValueError):p.exit(2,"archive inventory unavailable\n")
+        print(json.dumps(r,sort_keys=True));return {"complete":0,"missing":1,"partial":2}[r["status"]]
     if a.list or a.catalog_json or a.describe or a.identify is not None:
         if a.trial is not None or a.archive is not None:p.error("discovery does not take positional arguments")
         if a.identify is not None:

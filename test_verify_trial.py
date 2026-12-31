@@ -47,6 +47,36 @@ class TrialTests(unittest.TestCase):
                 self.assertEqual(json.loads(q.stdout)["status"],status)
                 self.assertEqual(json.loads(q.stdout)["matches"],[])
 
+    def test_inventory_direct_archive_roster_without_execution(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);raw=b"known source fixture";known=hashlib.sha256(raw).hexdigest()
+            for name in ("a copy.zip","中文.ZIP"):(root/name).write_bytes(raw)
+            (root/"other.zip").write_bytes(b"unknown");(root/"ignored.txt").write_bytes(raw)
+            (root/"nested").mkdir();(root/"nested"/"ignored.zip").write_bytes(raw)
+            fake=dict(verify_trial.CATALOG["handoffcut"],sha256=known)
+            with patch.dict(verify_trial.CATALOG,{"handoffcut":fake}),patch("verify_trial.ZipFile") as unzip,patch("verify_trial.subprocess.run") as run:
+                r=verify_trial.inventory(root,["handoffcut"])
+                self.assertEqual(r["status"],"complete")
+                self.assertEqual(r["available_trials"],{"handoffcut":["a copy.zip","中文.ZIP"]})
+                self.assertEqual(r["duplicate_archives"],[{"sha256":known,"files":["a copy.zip","中文.ZIP"]}])
+                self.assertEqual(len(r["files"]),3);self.assertEqual(r["executed_trials"],0)
+                self.assertEqual(verify_trial.inventory(root,["packreceipt"])["status"],"missing")
+                (root/"not-regular.zip").mkdir()
+                self.assertEqual(verify_trial.inventory(root,["packreceipt"])["status"],"partial")
+                unzip.assert_not_called();run.assert_not_called()
+
+    def test_inventory_bounds_and_cli_status(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/"a.zip").write_bytes(b"1234");(root/"b.zip").write_bytes(b"5678")
+            with patch.object(verify_trial,"MAX_INVENTORY_FILES",1):
+                with self.assertRaises(ValueError):verify_trial.inventory(root)
+            with patch.object(verify_trial,"MAX_INVENTORY_BYTES",5):
+                r=verify_trial.inventory(root);self.assertEqual(r["status"],"partial");self.assertEqual(r["files"][1]["reason"],"inventory_byte_budget")
+            cmd=[sys.executable,"-S","-B",str(Path(verify_trial.__file__)),"--inventory",str(root)]
+            for args,code in (([],0),(["--require-trial","packreceipt"],1)):
+                r=subprocess.run(cmd+args,capture_output=True);self.assertEqual(r.returncode,code,r.stderr)
+            (root/"folder.zip").mkdir();r=subprocess.run(cmd,capture_output=True);self.assertEqual(r.returncode,2,r.stderr)
+
     def test_wrong_pin_never_executes(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"wrong.zip";p.write_bytes(b"not a source snapshot")
