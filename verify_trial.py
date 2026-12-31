@@ -228,6 +228,21 @@ CATALOG={
                            ("literal_backref",0,[]),("backref_error",2,None),("ordinary_insensitive",0,[]),
                            ("reordered",0,[]),("missing",1,[]),("wrong_pin",2,None))]},
     },
+    "digitwitness-csv-left-join":{
+        "repository":"digitwitness","commit":"118fae1d5dd799b2105462ea994d87df1565dce8",
+        "sha256":"7b2c38413761472c19b1e90141b6b9f1449541e88c60db1464ea94d06b7bf75a",
+        "args":["csv_left_join_trial.py"],
+        "expect":{"rows":[{"name":name,"exit":code,"inputs_unchanged":True,
+                           "report":None if code==2 else {"accepted":code==0,"expected_pairs":expected,
+                             "observed_pairs":observed,"missing_occurrences":missing,"extra_occurrences":extra,
+                             "inner":False,"nulls_match":nulls}}
+                          for name,code,expected,observed,missing,extra,nulls in (
+                           ("exact",0,5,5,0,0,True),("reordered",0,5,5,0,0,True),
+                           ("same-count-wrong",1,5,5,1,1,True),("missing-duplicate",1,5,4,1,0,True),
+                           ("empty-conflated",1,5,5,1,1,True),("numeric-coercion",1,5,5,1,1,True),
+                           ("null-never",0,4,4,0,0,False),("stale-pin",2,None,None,None,None,True),
+                           ("ambiguous-header",2,None,None,None,None,True))]},
+    },
     "digitwitness-group-join":{
         "repository":"digitwitness","commit":"a72df612bfbc9d75a5357326ad5925ae883aac2d",
         "sha256":"51f347fd09680c6baec2e734705e39c816af7f29c24356ba44a413c001941944",
@@ -589,6 +604,7 @@ PROBLEMS={
     "ranklineage-unit-invariance":"Changing feature units silently changes effective rank and held-out predictions",
     "digitwitness-literal-replace":"Literal replacement at zero limit changes unapproved text / treats backslashes as regex syntax",
     "digitwitness-group-join":"A grouped null-key pandas join assigns the total to a different row",
+    "digitwitness-csv-left-join":"Delivered join CSVs keep the row count but associate the wrong source row IDs",
     "ranklineage-percentage-error":"The same real regression predictions select different winners under MAPE and WAPE",
     "handoffcut-joint-components":"Exact ceiling for independent review domains and a separately retained evidence field",
     "digitwitness-json-enum":"Nested JSON declaration arrays keep their length but numeric values or types change",
