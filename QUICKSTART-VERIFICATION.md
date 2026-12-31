@@ -91,6 +91,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Cancelled audio generation overwrites the last complete WAV | [CadenceWitness staged-PCM ZIP](https://github.com/aevumworks/cadencewitness/archive/92d70500202b5b49ac8a9f23defa2e981ca22cd5.zip) | `python -S -B verify_trial.py cadencewitness-staged-pcm cadencewitness.zip` |
 | Histogram counts agree but stacked bars move or invert | [DigitWitness stacked-histogram ZIP](https://github.com/aevumworks/digitwitness/archive/3e00d081789c6874d192313fce87d521cb05a65b.zip) | `python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness.zip` |
 | Feature units change fitted rank or held-out predictions | [RankLineage unit-invariance ZIP](https://github.com/aevumworks/ranklineage/archive/8f0855f93b63091a23bfb33db691764c2fd322a4.zip) | `python -S -B verify_trial.py ranklineage-unit-invariance ranklineage.zip` |
 | Literal replacement changes unapproved text or interprets backslashes | [DigitWitness literal-replace ZIP](https://github.com/aevumworks/digitwitness/archive/97eceacc6e555345db25cb7955f1a7c1b81e916e.zip) | `python -S -B verify_trial.py digitwitness-literal-replace digitwitness.zip` |
@@ -415,3 +416,14 @@ bin counts and 18 selected CLI verdicts. Both Matplotlib versions show
 controls match, missing and duplicate patches are rejected, and the
 wrong approval pin is unavailable. No plotting or dependencies needed.
 [Verified receipt](quickstart-stacked-histogram-replay.json).
+
+### Thirty-third entry: staged PCM handoff
+
+Ten actual local PCM delivery controls using independent approved prior/new
+WAV samples and the existing independent receipt CLI. A synthetic direct
+write fails prior-file acceptance; staged complete delivery matches the new
+reference. Cancellation, invalid frame extent, missing terminal, close and
+replacement failures preserve the prior file, while absent output stays
+absent. Receipt exit 0 for a preserved prior file is not producer success.
+No provider SDK, credentials, external source or plotting dependencies.
+[Verified receipt](quickstart-staged-pcm-replay.json).

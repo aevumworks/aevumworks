@@ -176,6 +176,20 @@ with TemporaryDirectory(prefix="enum-trial-") as td:
 '''
 
 CATALOG={
+    "cadencewitness-staged-pcm":{
+        "repository":"cadencewitness","commit":"92d70500202b5b49ac8a9f23defa2e981ca22cd5",
+        "sha256":"1ef79c0c24403de4cc24d11c9406291531bcb3eb424ee82abefeac37fdee1d9e",
+        "args":["try_staged_pcm_wav.py"],
+        "expect":{"trial_ok":True,"case_count":10,"api_called":False,"input_references_unchanged":True,
+                  "cases":[{"case":name,"destination_exists":exists,"prior_retained":retained,"producer_success":success,
+                            "receipt_exit":code,"temporary_files_removed":True}
+                           for name,exists,retained,success,code in (
+                           ("direct_partial",True,False,False,1),("split_success",True,False,True,0),
+                           ("cancel_existing",True,True,False,0),("cancel_absent",False,False,False,2),
+                           ("producer_close_failed",True,True,False,0),("odd_bytes",True,True,False,0),
+                           ("missing_terminal",True,True,False,0),("empty_terminal",True,True,False,0),
+                           ("replace_failed",True,True,False,0),("oversize",True,True,False,0))]},
+    },
     "digitwitness-stacked-histogram":{
         "repository":"digitwitness","commit":"3e00d081789c6874d192313fce87d521cb05a65b",
         "sha256":"2a75e6f182d7b0847f1be72668a28445e9e01fde64105a5474f6de70f03b02c8",
@@ -570,6 +584,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "cadencewitness-staged-pcm":"A cancelled streamed audio response overwrites the last complete WAV",
     "digitwitness-stacked-histogram":"Correct histogram counts hide shifted or inverted stacked bars",
     "ranklineage-unit-invariance":"Changing feature units silently changes effective rank and held-out predictions",
     "digitwitness-literal-replace":"Literal replacement at zero limit changes unapproved text / treats backslashes as regex syntax",

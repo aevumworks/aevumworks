@@ -17,6 +17,7 @@ on:
       - "quickstart-literal-replace-replay.json"
       - "quickstart-unit-invariance-replay.json"
       - "quickstart-stacked-histogram-replay.json"
+      - "quickstart-staged-pcm-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -34,6 +35,7 @@ on:
       - "quickstart-literal-replace-replay.json"
       - "quickstart-unit-invariance-replay.json"
       - "quickstart-stacked-histogram-replay.json"
+      - "quickstart-staged-pcm-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -151,3 +153,11 @@ jobs:
           python -S -B verify_trial.py --identify digitwitness-stacked.zip > stacked-id.json
           python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness-stacked.zip > stacked.json
           python -c "import json; assert json.load(open('stacked.json', encoding='utf-8-sig')) == json.load(open('quickstart-stacked-histogram-replay.json'))"
+
+      - name: Verify staged PCM delivery source ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/cadencewitness/zip/92d70500202b5b49ac8a9f23defa2e981ca22cd5 -o cadence-staged.zip
+          python -S -B verify_trial.py --identify cadence-staged.zip > staged-id.json
+          python -S -B verify_trial.py cadencewitness-staged-pcm cadence-staged.zip > staged.json
+          python -c "import json; assert json.load(open('staged.json', encoding='utf-8-sig')) == json.load(open('quickstart-staged-pcm-replay.json'))"
