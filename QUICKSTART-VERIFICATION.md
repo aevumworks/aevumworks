@@ -91,6 +91,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Histogram counts agree but stacked bars move or invert | [DigitWitness stacked-histogram ZIP](https://github.com/aevumworks/digitwitness/archive/3e00d081789c6874d192313fce87d521cb05a65b.zip) | `python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness.zip` |
 | Feature units change fitted rank or held-out predictions | [RankLineage unit-invariance ZIP](https://github.com/aevumworks/ranklineage/archive/8f0855f93b63091a23bfb33db691764c2fd322a4.zip) | `python -S -B verify_trial.py ranklineage-unit-invariance ranklineage.zip` |
 | Literal replacement changes unapproved text or interprets backslashes | [DigitWitness literal-replace ZIP](https://github.com/aevumworks/digitwitness/archive/97eceacc6e555345db25cb7955f1a7c1b81e916e.zip) | `python -S -B verify_trial.py digitwitness-literal-replace digitwitness.zip` |
 | A null-key grouped join silently assigns a total to the wrong row | [DigitWitness group-join ZIP](https://github.com/aevumworks/digitwitness/archive/a72df612bfbc9d75a5357326ad5925ae883aac2d.zip) | `python -S -B verify_trial.py digitwitness-group-join digitwitness.zip` |
@@ -405,3 +406,12 @@ and low-tolerance controls match the synthetic ground truth. Reordered,
 missing, rank-only and wrong-pin controls preserve distinct outcomes.
 No sklearn, NumPy or model fitting in the replay.
 [Verified receipt](quickstart-unit-invariance-replay.json).
+
+### Thirty-second entry: stacked histogram geometry
+
+All 80 captured native chart geometries are compared against independent
+bin counts and 18 selected CLI verdicts. Both Matplotlib versions show
+264 wrong patches despite equal returned counts. The zero-baseline
+controls match, missing and duplicate patches are rejected, and the
+wrong approval pin is unavailable. No plotting or dependencies needed.
+[Verified receipt](quickstart-stacked-histogram-replay.json).

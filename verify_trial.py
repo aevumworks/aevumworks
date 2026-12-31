@@ -176,6 +176,18 @@ with TemporaryDirectory(prefix="enum-trial-") as td:
 '''
 
 CATALOG={
+    "digitwitness-stacked-histogram":{
+        "repository":"digitwitness","commit":"3e00d081789c6874d192313fce87d521cb05a65b",
+        "sha256":"2a75e6f182d7b0847f1be72668a28445e9e01fde64105a5474f6de70f03b02c8",
+        "args":["try_stacked_histogram.py"],
+        "expect":{"versions":2,"native_plots_this_run":0,"files_unchanged":True,
+                  "summary":[{"matplotlib":version,"charts":40,"wrong_charts":24,"wrong_patches":264,"negative_extents":36}
+                             for version in ("3.10.8","3.11.2")],
+                  "cases":[{"matplotlib":version,"case":name,"exit":code,"changed_patch_count":changed}
+                           for version in ("3.10.8","3.11.2") for name,code,changed in (
+                           ("none",0,0),("positive",1,12),("negative",1,12),("per_bin",1,9),("zero",0,0),
+                           ("reordered",0,0),("missing",1,0),("duplicate",1,0),("wrong_pin",2,None))]},
+    },
     "ranklineage-unit-invariance":{
         "repository":"ranklineage","commit":"8f0855f93b63091a23bfb33db691764c2fd322a4",
         "sha256":"b6f1f4e51d64fd97877f34face2d58b864affcd3202d428b30ab2d9f508d5000",
@@ -558,6 +570,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "digitwitness-stacked-histogram":"Correct histogram counts hide shifted or inverted stacked bars",
     "ranklineage-unit-invariance":"Changing feature units silently changes effective rank and held-out predictions",
     "digitwitness-literal-replace":"Literal replacement at zero limit changes unapproved text / treats backslashes as regex syntax",
     "digitwitness-group-join":"A grouped null-key pandas join assigns the total to a different row",

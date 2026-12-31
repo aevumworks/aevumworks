@@ -16,6 +16,7 @@ on:
       - "quickstart-group-join-replay.json"
       - "quickstart-literal-replace-replay.json"
       - "quickstart-unit-invariance-replay.json"
+      - "quickstart-stacked-histogram-replay.json"
   pull_request:
     paths:
       - ".github/workflows/quickstart-verifier.yml"
@@ -32,6 +33,7 @@ on:
       - "quickstart-group-join-replay.json"
       - "quickstart-literal-replace-replay.json"
       - "quickstart-unit-invariance-replay.json"
+      - "quickstart-stacked-histogram-replay.json"
   workflow_dispatch:
 permissions:
   contents: read
@@ -141,3 +143,11 @@ jobs:
           python -S -B verify_trial.py --identify ranklineage-units.zip > units-id.json
           python -S -B verify_trial.py ranklineage-unit-invariance ranklineage-units.zip > units.json
           python -c "import json; assert json.load(open('units.json', encoding='utf-8-sig')) == json.load(open('quickstart-unit-invariance-replay.json'))"
+
+      - name: Verify captured stacked histogram ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/3e00d081789c6874d192313fce87d521cb05a65b -o digitwitness-stacked.zip
+          python -S -B verify_trial.py --identify digitwitness-stacked.zip > stacked-id.json
+          python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness-stacked.zip > stacked.json
+          python -c "import json; assert json.load(open('stacked.json', encoding='utf-8-sig')) == json.load(open('quickstart-stacked-histogram-replay.json'))"
