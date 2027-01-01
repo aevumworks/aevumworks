@@ -11,6 +11,8 @@ Build reliable tools for **AI agents, batch processing and evaluation**.
 Our experiments are locally reproducible, with explicit expectations and
 counterexamples instead of a successful exit code alone.
 
+[**Try one of five useful checks first · 五个实用入口**](START-HERE.md) — measured on actual pinned source archives, no installation.
+
 ### Start with a problem · 从你的问题开始
 
 | If you need to… | Try |

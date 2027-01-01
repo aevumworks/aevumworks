@@ -1,0 +1,68 @@
+{
+  "attempted_trials": 5,
+  "downloaded_archives": 0,
+  "inventory_status": "complete",
+  "matching_trials": 5,
+  "missing": [],
+  "requested_trials": [
+    "batchreceipt-jsonl-roster",
+    "cadencewitness-wav-delivery",
+    "handoffcut-first-action",
+    "packreceipt-research-delivery",
+    "ranklineage-statistical-evidence"
+  ],
+  "status": "match",
+  "timing_scope": "local trial execution including archive pin, extraction, child process and result comparison; excludes download and inventory",
+  "trials": [
+    {
+      "archive_sha256": "1d05dd14e0c360a62c989876f594c61451f341555694d07094138d207a2ac1f2",
+      "duplicate_copies": 0,
+      "elapsed_ms": 2010,
+      "file": "batchreceipt-jsonl-roster.zip",
+      "result_sha256": "e215b5ca257ea123736005672fe081cf4ea18f0a2a10266568c352a4312f3f5d",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "batchreceipt-jsonl-roster"
+    },
+    {
+      "archive_sha256": "1665ef2d73d9dcb36bc0d8464697ba9ab7d0fca155ce22dad200b7ebd12a0f50",
+      "duplicate_copies": 0,
+      "elapsed_ms": 670,
+      "file": "cadencewitness-wav-delivery.zip",
+      "result_sha256": "8c8deef203478e2fab94d834822777846fd915a5fb9e95ed61f44478f3bac9d2",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "cadencewitness-wav-delivery"
+    },
+    {
+      "archive_sha256": "d67cda27dba3a73e258b1713d4363c89015f3f4b90f8edd7a2b93323f61481a3",
+      "duplicate_copies": 0,
+      "elapsed_ms": 1150,
+      "file": "handoffcut-first-action.zip",
+      "result_sha256": "dee06a419668d4626cdcd718b91a4c5c6baf7c69d2060c86b5057261efd33cc5",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "handoffcut-first-action"
+    },
+    {
+      "archive_sha256": "38d339bb1d26922239e15d1a144092c40d7baf2ea27517291effcfbeebb836ad",
+      "duplicate_copies": 0,
+      "elapsed_ms": 1050,
+      "file": "packreceipt-research-delivery.zip",
+      "result_sha256": "d06bfd9f3da6befac823b056b557f5bb844b18f9f3d51040e9509d31be1f77dc",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "packreceipt-research-delivery"
+    },
+    {
+      "archive_sha256": "72f3527261ba197ff763e0f07f59afffa4c433c62fc0a06796fa83135ad53b20",
+      "duplicate_copies": 0,
+      "elapsed_ms": 373,
+      "file": "ranklineage-statistical-evidence.zip",
+      "result_sha256": "a9dd534be5057858d51cc4dfc0be0f8baccf62c9c1edc3c7f153eec3615386b8",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "ranklineage-statistical-evidence"
+    }
+  ]
+}

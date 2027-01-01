@@ -23,6 +23,15 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(r['status'],'match');self.assertEqual(r['attempted_trials'],1)
         run.assert_called_once_with('ranklineage',self.root/'ranklineage.zip')
         self.assertTrue(r['trials'][0]['source_unchanged'])
+    def test_optional_timing_leaves_receipt_identity_unchanged(self):
+        with patch.object(v,'trial',return_value={'status':'match'}):
+            prior=v.run_set(self.root,self.names)
+            timed=v.run_set(self.root,self.names,timed=True)
+        self.assertIn('excludes download',timed.pop('timing_scope'))
+        for row in timed['trials']:
+            self.assertGreaterEqual(row.pop('elapsed_ms'),0)
+        self.assertEqual(prior,timed)
+
     def test_missing_blocks_all(self):
         (self.root/'ranklineage.zip').unlink()
         with patch.object(v,'trial') as run:r=v.run_set(self.root,self.names)
@@ -54,6 +63,21 @@ class BatchTests(unittest.TestCase):
         for names in ([],['handoffcut','handoffcut'],['unreviewed']):
             with self.assertRaises(ValueError):v.run_set(self.root,names)
 class CapturedEvidenceTests(unittest.TestCase):
+    def test_timing_capture_preserves_exact_catalog_evidence(self):
+        root=Path(__file__).parent
+        timing=json.loads((root/"quickstart-local-timing.json").read_text())
+        actual={r["trial"]:r["result_sha256"] for r in timing["rows"]}
+        prior={r["trial"]:r["result_sha256"] for r in json.loads((root/"quickstart-all-reviewed-individual.json").read_text())["rows"]}
+        self.assertEqual(actual,prior)
+        self.assertEqual(len(timing["rows"]),len(prior))
+        self.assertTrue(all(r["seconds"]>=0 and r["archive_bytes"]>0 for r in timing["rows"]))
+        selected=json.loads((root/"quickstart-selected-timing.json").read_text())
+        self.assertEqual(selected["status"],"match")
+        self.assertEqual(selected["matching_trials"],5)
+        for row in selected["trials"]:
+            self.assertEqual(row["result_sha256"],prior[row["trial"]])
+            self.assertGreaterEqual(row["elapsed_ms"],0)
+
     def test_whole_catalog_capture(self):
         root=Path(__file__).parent
         load=lambda name:json.loads((root/name).read_text(encoding='utf8'))

@@ -46,3 +46,7 @@ on the same exact copies. See
 establishes reproducibility in that environment, not outside adoption, live
 service behavior, or a production guarantee. CI continuously exercises a
 two-archive subset rather than re-downloading all 42 on every push.
+
+## Measure your own first-run cost
+
+Append `--timed` to an explicitly selected run. Each attempted row records local elapsed milliseconds (hash check, extraction, child execution, result comparison). The inventory and network download are excluded. Timing is optional observation only, does not affect any verdict or underlying receipt digest, and is absent from default stable reports. A failed or missing result never becomes accepted because it ran quickly. See [the five-entry starter path](START-HERE.md).

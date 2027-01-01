@@ -1,7 +1,7 @@
 name: Verify reviewed trial set
 on:
   push:
-    paths: ['verify_trial_set.py','test_verify_trial_set.py','verify_trial.py','QUICKSTART-TRIAL-SET.md','quickstart-trial-set-pair.json','quickstart-all-reviewed-*.json','.github/workflows/trial-set.yml']
+    paths: ['verify_trial_set.py','test_verify_trial_set.py','verify_trial.py','QUICKSTART-TRIAL-SET.md','quickstart-trial-set-pair.json','quickstart-all-reviewed-*.json','quickstart-local-timing.json','quickstart-selected-timing.json','.github/workflows/trial-set.yml']
   pull_request:
 permissions:
   contents: read
@@ -23,3 +23,5 @@ jobs:
           curl -fsSL --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/66eada9c99e4501965db853febb9de3cc0521b5b -o pinned/digitwitness-duration-unit.zip
           python -S -B verify_trial_set.py pinned --trial packreceipt --trial digitwitness-duration-unit > actual.json
           cmp actual.json quickstart-trial-set-pair.json
+          python -S -B verify_trial_set.py pinned --trial packreceipt --trial digitwitness-duration-unit --timed > actual-timed.json
+          python -c "import json; a=json.load(open('actual-timed.json')); a.pop('timing_scope'); elapsed=[r.pop('elapsed_ms') for r in a['trials']]; assert all(v>=0 for v in elapsed) and a==json.load(open('actual.json'))"

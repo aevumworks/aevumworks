@@ -1,0 +1,25 @@
+# Start with a real problem · 从一个真实问题开始
+
+Choose **one** row. Download its pinned source ZIP and [verify_trial.py](verify_trial.py) from this profile. No installation or account; these five trials need only Python 3.10+ on the documented local runtime.
+
+| Your job | Trial ZIP | Local run time* | What it catches |
+| --- | --- | ---: | --- |
+| Research deliverables / 科研交付 | [packreceipt · fixed ZIP](https://github.com/aevumworks/packreceipt/archive/9ef762962c16e89213542ad174ebaae9c31280e3.zip) | 1.7 s | Catch stale notebook output, repeated random blocks or omitted artifacts even after a mistaken manifest freeze. |
+| Batch outputs / 批处理 | [batchreceipt · fixed ZIP](https://github.com/aevumworks/batchreceipt/archive/609564bcba45bdf89cd0a8b0ed6e1fcced7b016d.zip) | 2.0 s | Detect missing and duplicate IDs in a 50,000-row delivery. |
+| Agent handoff / 智能体交接 | [handoffcut · fixed ZIP](https://github.com/aevumworks/handoffcut/archive/e114e0e96857eeccf6a5d83e4e5f574948631acb.zip) | 1.5 s | Check whether the first requested action matches its approved arguments. |
+| Evaluation / 模型评测 | [ranklineage · fixed ZIP](https://github.com/aevumworks/ranklineage/archive/690bb5cf0fba523d8363ce9aa88dd14b703b0519.zip) | 0.4 s | Reject a score whose required statistical evidence is missing. |
+| Media delivery / 音视频 | [cadencewitness · fixed ZIP](https://github.com/aevumworks/cadencewitness/archive/fd27f271ed94c49c5f24dad707e8e343dfb4ed21.zip) | 0.9 s | Check exact audio duration, samples and missing output. |
+
+Run the matching command with the actual downloaded filename:
+
+```sh
+python -S -B verify_trial.py packreceipt-research-delivery packreceipt.zip
+python -S -B verify_trial.py batchreceipt-jsonl-roster batchreceipt.zip
+python -S -B verify_trial.py handoffcut-first-action handoffcut.zip
+python -S -B verify_trial.py ranklineage-statistical-evidence ranklineage.zip
+python -S -B verify_trial.py cadencewitness-wav-delivery cadencewitness.zip
+```
+
+*One sequential local Linux/Python 3.12.16 run on January 1, 2027: all 42 verified source archives, 24,417,744 downloaded bytes, 49.954 seconds total measured trial execution, median 0.924 seconds. The five options above totaled 6.556 seconds and 3,165,024 archive bytes. A separately timed selected-set run also matched all five. Download time, hardware, filesystem and OS vary; the timings are observations, not a guarantee or throughput benchmark. [Full measured rows](quickstart-local-timing.json) · [selected-set timing](quickstart-selected-timing.json). Each underlying result digest matched its independently captured receipt.
+
+For the complete catalog use [42 verified trials](QUICKSTART-VERIFICATION.md), or discover exact pins and commands locally with `python -S -B verify_trial.py --describe TRIAL_NAME`. Nothing downloads or executes automatically. To measure your own explicitly selected group, see [timed trial-set runner](QUICKSTART-TRIAL-SET.md). These are synthetic validation fixtures, not evidence of production success or actual adoption.
