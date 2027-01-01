@@ -13,3 +13,5 @@ examples/research-report-delivery/*.zip -text
 examples/portable-data-kit/*.json -text
 examples/portable-data-kit/*.zip -text
 examples/portable-data-kit/README.md -text
+
+guide-references.json -text

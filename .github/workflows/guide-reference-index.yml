@@ -1,0 +1,23 @@
+name: Verify offline guide reference index
+on:
+  push:
+    paths: ['guide_reference_index.py','guide-references.json','test_guide_reference_index.py','GUIDE-REFERENCE-INDEX.md','.github/workflows/guide-reference-index.yml']
+  pull_request:
+    paths: ['guide_reference_index.py','guide-references.json','test_guide_reference_index.py','GUIDE-REFERENCE-INDEX.md','.github/workflows/guide-reference-index.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_guide_reference_index

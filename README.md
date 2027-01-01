@@ -47,6 +47,7 @@ The receipt reports matching trial names, duplicate copies, unknown archives and
 
 [**43 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
 · [Complete tool catalog · 全部工具与实际复现](TOOL-CATALOG.md)
+· [Find guides by upstream issue · 按 Issue 查实验](GUIDE-REFERENCE-INDEX.md)
 · [Research evidence · 研究记录](RESEARCH.md).
 
 [**Three invisible delivery checks · 文档与音频交付验收**](examples/review-delivery/README.md): one read-only gate for Word comment attachment, PDF viewer layout and WAV origin.
