@@ -1,0 +1,78 @@
+{
+  "files": {
+    "LICENSE": {
+      "sha256": "dd74c533d849048b3a13da9fdb03014c35052bd8353eacd93bd54920420c2ed1",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/LICENSE"
+    },
+    "build_data_kit.py": {
+      "sha256": "c2a9fc6f68ffc18ca858da2448d80518a215d8420f5e232c4369cb8131659868",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/build_data_kit.py"
+    },
+    "csv_left_join_pairs.py": {
+      "sha256": "7379c731f67b41046f0da908d473553654d0c7b5f1f64f46877af6b92c4e9a1b",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/csv_left_join_pairs.py"
+    },
+    "csv_left_join_review.py": {
+      "sha256": "09473b73c38d68b0c2cbda32c7a13fcd7000e2a1ff09274a39096f4a4ba9c701",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/csv_left_join_review.py"
+    },
+    "data_kit.py": {
+      "sha256": "606017571d620e3639763f2503b5612f8305bf1c34cf09866a20630285d58dc5",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/data_kit.py"
+    },
+    "decimal_round_receipt.py": {
+      "sha256": "b1ba2d90ce4e6e2ea31f660fddd5acb56866afbae73178d926cb5d9ba40a3565",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/decimal_round_receipt.py"
+    },
+    "duration-unit-2144-captured.json": {
+      "sha256": "eb60699c105ed62a0a28b7cc8c7767136ef94dea12cce58dda3d3ce0dbc9b0da",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/duration-unit-2144-captured.json"
+    },
+    "duration_unit_receipt.py": {
+      "sha256": "e2b660d122ae1591e81e005225650594a694ca4dc0434dc686c77f2e62d325f0",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/duration_unit_receipt.py"
+    },
+    "equal_width_binary64.py": {
+      "sha256": "56b7342d8c491ea8d33d307e8aef6089cc84429c84e914358197ad3247f2732f",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/equal_width_binary64.py"
+    },
+    "fixed-byte-223-observed.json": {
+      "sha256": "c7bca3b0b7e8847e311bde9ecb7e21f408758f94e246212943ed9a99c5d5b569",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/fixed-byte-223-observed.json"
+    },
+    "fixed-byte-312-observed.json": {
+      "sha256": "5bc3e18b0eaeff425ec50bb397dcc4933393af15b99b1369f9e0d6661a2026f4",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/fixed-byte-312-observed.json"
+    },
+    "fixed_byte_roster.py": {
+      "sha256": "e186afe76112fa94a74d7748ef8bbc9fcd347b70bb594d562d239eb40882bd16",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/fixed_byte_roster.py"
+    },
+    "hierarchical-csv-312-observed.json": {
+      "sha256": "2b88115b385082f989e8ac0861c5e9241edeedca3c4bd1a0d573caf4529a13b7",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/hierarchical-csv-312-observed.json"
+    },
+    "hierarchical_csv_receipt.py": {
+      "sha256": "e0e29588e69f014dc91bb16dfc8bcd83c1adb9b4ce28bd1fe541a47afa13540e",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/hierarchical_csv_receipt.py"
+    },
+    "left_join_pair_receipt.py": {
+      "sha256": "7a19624ffda5ce7b856634f036c7d810d0d179ee2ba1762ec3b109ab17ead49f",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/left_join_pair_receipt.py"
+    },
+    "ordered_table_receipt.py": {
+      "sha256": "1d09b96ceaa6d034d80f23853c85fab546c8f9bfdb9d1dc5642fa455e510d458",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/ordered_table_receipt.py"
+    },
+    "scalar_table_search.py": {
+      "sha256": "71aefd654ed2eeb1d0184e633a15dcd6a4e07f934e3ebadf7e97d9b593b53bf9",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/scalar_table_search.py"
+    },
+    "try_data_kit.py": {
+      "sha256": "b0f11f4cfd2446add471e8a549cee2bbd9235a73e4327b6133199a576267ba9a",
+      "source": "https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/try_data_kit.py"
+    }
+  },
+  "kit_sha256": "26303202c561c9add20eba879e20e1362b20449b8419eb14b5f943e8003c55d4",
+  "source_commit": "52321666def0a7cdb7e448e21281c77d4ee51763"
+}

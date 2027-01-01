@@ -13,7 +13,7 @@ counterexamples instead of a successful exit code alone.
 
 [**Try one of five useful checks first · 五个实用入口**](START-HERE.md) — measured on actual pinned source archives, no installation.
 
-For everyday CSV/JSON validation: [**DigitWitness portable Python kit**](https://github.com/aevumworks/digitwitness/blob/a21826eeaaa7b4604028325d40c8232971709872/DATA-KIT.md) (38 KB built file, seven commands, no external packages). [Download the tested source ZIP](https://github.com/aevumworks/digitwitness/archive/a21826eeaaa7b4604028325d40c8232971709872.zip), extract and run `python -S -B try_data_kit.py` to see real captured time-unit and hierarchical CSV loss errors, plus a same-count CSV identity mismatch. / 七项数据交付检查，下载源码即可试用。
+For everyday CSV/JSON validation: [**DigitWitness portable Python kit**](https://github.com/aevumworks/digitwitness/blob/52321666def0a7cdb7e448e21281c77d4ee51763/DATA-KIT.md) (40 KB application, eight commands, no external packages). [Download the 37 KB ready-to-run ZIP](examples/portable-data-kit/portable-data-kit.zip), extract and run `python -S -B verify.py`: 41 real invocations, including captured duration, CSV cell and missing fixed-width byte-column errors. [Package guide](examples/portable-data-kit/README.md). / 八项数据交付检查，无需安装依赖。
 
 Prefer an installed Node CLI? [HandoffCut local package](https://github.com/aevumworks/handoffcut/blob/e5135cd0d4f4ee42de91a39af3547895f8d9810b/NPM-LOCAL-PACKAGE.md) is about 31 KB; the source build and offline installation were tested on Node 20/24. Not published to npm. / 可从固定源码构建轻量本地工具包，无需从 npm 仓库下载。
 

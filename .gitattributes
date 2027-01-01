@@ -10,3 +10,6 @@ examples/research-report-delivery/*.py -text
 examples/research-report-delivery/*.json -text
 examples/research-report-delivery/LICENSE-* -text
 examples/research-report-delivery/*.zip -text
+examples/portable-data-kit/*.json -text
+examples/portable-data-kit/*.zip -text
+examples/portable-data-kit/README.md -text

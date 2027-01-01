@@ -1,0 +1,27 @@
+name: Ready-to-run data kit acceptance
+on:
+  push:
+    paths: ['examples/portable-data-kit/**','.github/workflows/portable-data-kit.yml']
+  pull_request:
+    paths: ['examples/portable-data-kit/**','.github/workflows/portable-data-kit.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -S -B -c "from pathlib import Path; import hashlib; p=Path('examples/portable-data-kit/portable-data-kit.zip'); assert hashlib.sha256(p.read_bytes()).hexdigest()=='037cec4cdaa788200bd2595a32046fc1d603b2136b03c9f60c85cea5085188e3'"
+      - run: python -m zipfile -e examples/portable-data-kit/portable-data-kit.zip extracted-kit
+      - run: python -S -B -c "from pathlib import Path; assert Path('extracted-kit/sources.json').read_bytes()==Path('examples/portable-data-kit/sources.json').read_bytes(); assert Path('extracted-kit/README.md').read_bytes()==Path('examples/portable-data-kit/README.md').read_bytes()"
+      - run: python -S -B extracted-kit/verify.py
+      - run: python -I -S extracted-kit/digitwitness-data-kit.pyz --help
