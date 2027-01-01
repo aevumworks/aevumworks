@@ -37,4 +37,6 @@ No Pandoc, Office, account or dependency installation. The 207,735-byte determin
 
 For local model deployment, try the [fixed model-input ZIP](https://github.com/aevumworks/packreceipt/archive/7547a5b348fd33302f808d5679a7af8ab4b0521f.zip) with `python -S -B verify_trial.py packreceipt-model-input packreceipt.zip` (4.177 s observed locally; no model weights or GPU needed).
 
+**Check declared causal AI outputs offline.** [Download the 16 KB three-control kit](examples/portable-causal-prefix/causal-prefix-kit.zip), extract it and run `python -S -B try_causal_prefix.py`. Captured native ONNX outputs distinguish changed prefixes from inconclusive constant outputs. [Guide and checksum](examples/portable-causal-prefix/README.md). Separate from the source registry.
+
 For the complete catalog use [43 verified trials](QUICKSTART-VERIFICATION.md), or discover exact pins and commands locally with `python -S -B verify_trial.py --describe TRIAL_NAME`. Nothing downloads or executes automatically. To measure your own explicitly selected group, see [timed trial-set runner](QUICKSTART-TRIAL-SET.md). These are synthetic validation fixtures, not evidence of production success or actual adoption.

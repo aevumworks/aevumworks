@@ -1,0 +1,28 @@
+name: Portable causal prefix kit
+on:
+  push:
+    paths: ['examples/portable-causal-prefix/**','.github/workflows/portable-causal-prefix.yml']
+  pull_request:
+    paths: ['examples/portable-causal-prefix/**','.github/workflows/portable-causal-prefix.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/digitwitness/zip/08fd83b449c35f0f2426299ed7318b921572bd9d -o source.zip
+          python -S -B examples/portable-causal-prefix/build.py source.zip rebuilt.zip
+          cmp rebuilt.zip examples/portable-causal-prefix/causal-prefix-kit.zip
+          mkdir kit
+          unzip -q rebuilt.zip -d kit
+          cd kit
+          python -S -B try_causal_prefix.py > actual.json
+          python -c "import json; x=json.load(open('actual.json')); assert x['demo_ok']; assert {k:v['exit'] for k,v in x['results'].items()}=={'causal':0,'constant':2,'unrestricted':1}"
