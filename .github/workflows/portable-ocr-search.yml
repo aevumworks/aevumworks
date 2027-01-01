@@ -1,0 +1,29 @@
+name: Portable OCR search kit
+on:
+  push:
+    paths: ['examples/portable-ocr-search/**','.github/workflows/portable-ocr-search.yml']
+  pull_request:
+    paths: ['examples/portable-ocr-search/**','.github/workflows/portable-ocr-search.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/byteboundary/zip/273f0255028d59f0a116263f6d642341429719a4 -o source.zip
+          python -S -B examples/portable-ocr-search/build.py source.zip rebuilt.zip
+          cmp rebuilt.zip examples/portable-ocr-search/ocr-search-kit.zip
+          mkdir kit
+          unzip -q rebuilt.zip -d kit
+          cd kit
+          python -S -B -m unittest test_ocr_box_search
+          python -S -B ocr_box_search.py ocr-box-demo.json --query 卡 --query 卡详情 > actual.json
+          python -c "import json; assert [len(r['matches']) for r in json.load(open('actual.json'))['reports']]==[14,3]"

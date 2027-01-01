@@ -45,6 +45,8 @@ python -S -B verify_trial.py --inventory ./downloaded-trials --require-trial pac
 
 The receipt reports matching trial names, duplicate copies, unknown archives and missing requested trials. It never runs a trial automatically. [Inventory guide and real archive evidence](QUICKSTART-INVENTORY.md). For explicit group execution, see [the selected trial-set receipt](QUICKSTART-TRIAL-SET.md) and the 43-entry local replay.
 
+**Offline Chinese OCR search:** [24.7 KB portable kit](examples/portable-ocr-search/README.md); exact single-character or phrase search over supplied OCR text, no API or uploaded photos.
+
 **New AI evaluation trial:** [16 KB causal-prefix kit](examples/portable-causal-prefix/README.md), using captured native ONNX arrays; no installation or model weights.
 
 [**43 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
