@@ -24,6 +24,15 @@ python -S -B verify_trial.py cadencewitness-wav-delivery cadencewitness.zip
 
 *One sequential local Linux/Python 3.12.16 run on January 1, 2027: all 43 verified source archives, 25,494,639 source archive bytes, 63.083 seconds total measured trial execution, median 1.263 seconds. The five options above previously totaled 6.556 seconds and 3,165,024 archive bytes in a separately timed selected-set run, which also matched all five. Download time, hardware, filesystem and OS vary; the timings are observations, not a guarantee or throughput benchmark. [Full measured rows](quickstart-local-timing.json) · [selected-set timing](quickstart-selected-timing.json). Each underlying result digest matched its independently captured receipt.
 
+**Review office deliveries offline.** Separate from the 43-entry archive registry, [download the pinned Office kit source ZIP](https://github.com/aevumworks/batchreceipt/archive/51a72314bc191b7aca55e9763ff15d3b9e4c0b47.zip). Extract it, then run:
+
+```sh
+python -I -S scripts/build_office_kit.py --out office-kit.pyz
+python -I -S office-kit.pyz --demo
+```
+
+No Pandoc, Office, account or dependency installation. The 207,735-byte deterministic Python app bundles four actual synthetic Word/PowerPoint files; the five-job plan intentionally finds two matches, two differences and one missing file (exit 1). The same app checks your own explicit, pinned plan without writing to your documents. [Guide, receipt and limits](https://github.com/aevumworks/batchreceipt/blob/51a72314bc191b7aca55e9763ff15d3b9e4c0b47/examples/OFFICE-DELIVERY-REVIEW.md).
+
 **Prefer a reusable local data CLI?** Separately from the 43-entry trial registry, [download the fixed DigitWitness kit source ZIP](https://github.com/aevumworks/digitwitness/archive/a21826eeaaa7b4604028325d40c8232971709872.zip), extract and run `python -S -B try_data_kit.py`. This nine-invocation demonstration checks recorded numeric serialization and hierarchical CSV loss errors, plus CSV source identity. Build the 37,947-byte offline application with `python -I -S build_data_kit.py --out digitwitness-data-kit.pyz`; see [its supported commands and contract](https://github.com/aevumworks/digitwitness/blob/a21826eeaaa7b4604028325d40c8232971709872/DATA-KIT.md). Both Windows and Linux kit CI passed; the source build is not a registry release.
 
 For local model deployment, try the [fixed model-input ZIP](https://github.com/aevumworks/packreceipt/archive/7547a5b348fd33302f808d5679a7af8ab4b0521f.zip) with `python -S -B verify_trial.py packreceipt-model-input packreceipt.zip` (4.177 s observed locally; no model weights or GPU needed).
