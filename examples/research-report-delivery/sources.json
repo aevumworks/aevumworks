@@ -1,0 +1,14 @@
+{
+  "binomial_interval_receipt.py": {
+    "sha256": "0c1c87cc74abb4854927a8422e2188834037ed37e06f064fe04671b31882983f",
+    "source": "https://github.com/aevumworks/ranklineage/blob/b8a76fad446e4e8b793a69bdddc93c52ed4fe1d8/binomial_interval_receipt.py"
+  },
+  "extreme_coordinate_receipt.py": {
+    "sha256": "a9c2438ce33251ee404e576dc5bef4bed8bdce8400bbc085d6a146a86e448b72",
+    "source": "https://github.com/aevumworks/digitwitness/blob/7c2bcb2badf8bad52b324e111d464c66006744cd/extreme_coordinate_receipt.py"
+  },
+  "weekday_date_receipt.py": {
+    "sha256": "945c2cc48d1afe996c186a1cf70df406db976f6d60d01b1f41f78697113dea5a",
+    "source": "https://github.com/aevumworks/byteboundary/blob/5b59882699cfaf5c273eada5fe8437f534dfbe63/weekday_date_receipt.py"
+  }
+}

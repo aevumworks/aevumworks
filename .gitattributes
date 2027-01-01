@@ -6,3 +6,7 @@ examples/agent-branch-delivery/*.json text eol=lf
 examples/pip-target-delivery/approved.json text eol=lf
 examples/self-hosted-migration/personal.json text eol=lf
 examples/self-hosted-migration/restored.json text eol=lf
+examples/research-report-delivery/*.py -text
+examples/research-report-delivery/*.json -text
+examples/research-report-delivery/LICENSE-* -text
+examples/research-report-delivery/*.zip -text

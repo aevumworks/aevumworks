@@ -51,6 +51,8 @@ The receipt reports matching trial names, duplicate copies, unknown archives and
 
 [**Three invisible delivery checks · 文档与音频交付验收**](examples/review-delivery/README.md): one read-only gate for Word comment attachment, PDF viewer layout and WAV origin.
 
+[**Research report delivery · 科研结果交付验收**](examples/research-report-delivery/README.md) · [Download offline ZIP](examples/research-report-delivery/research-report-delivery.zip): one gate for 53 native date, coordinate and confidence-interval records.
+
 ### Upstream work · 上游贡献
 
 Selected fixes with official release credit:

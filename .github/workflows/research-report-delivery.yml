@@ -1,0 +1,25 @@
+name: Research report delivery example
+on:
+  push:
+    paths: ['examples/research-report-delivery/**','.github/workflows/research-report-delivery.yml']
+  pull_request:
+    paths: ['examples/research-report-delivery/**','.github/workflows/research-report-delivery.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -S -B examples/research-report-delivery/test_verify.py
+      - run: python -m zipfile -e examples/research-report-delivery/research-report-delivery.zip portable-report
+      - run: python -S -B portable-report/test_verify.py

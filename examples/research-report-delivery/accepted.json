@@ -1,0 +1,221 @@
+{
+  "dates": {
+    "row-001": "2024-02-26",
+    "row-002": "2024-02-27",
+    "row-003": "2024-02-28",
+    "row-004": "2024-02-29",
+    "row-005": "2024-03-01",
+    "row-006": "2024-03-02",
+    "row-007": "2024-03-03",
+    "row-008": "2024-12-28",
+    "row-009": "2024-12-29",
+    "row-010": "2024-12-30",
+    "row-011": "2024-12-31",
+    "row-012": "2025-01-01",
+    "row-013": "2025-01-02",
+    "row-014": "2025-01-03",
+    "row-015": "2030-01-01",
+    "row-016": "2030-01-02",
+    "row-017": "2030-01-03",
+    "row-018": "2030-01-04",
+    "row-019": "2030-01-05",
+    "row-020": "2030-01-06",
+    "row-021": "2030-01-07",
+    "row-022": "2032-02-26",
+    "row-023": "2032-02-27",
+    "row-024": "2032-02-28",
+    "row-025": "2032-02-29",
+    "row-026": "2032-03-01",
+    "row-027": "2032-03-02",
+    "row-028": "2032-03-03"
+  },
+  "extrema": {
+    "0-all-0-min": null,
+    "0-none-1-min": {
+      "coordinates": [
+        {
+          "dimension": "row",
+          "label": "\u5317",
+          "position": 0
+        },
+        {
+          "dimension": "col",
+          "label": 10,
+          "position": 1
+        }
+      ],
+      "value": 1.0
+    },
+    "1-partial-1-max": {
+      "coordinates": [
+        {
+          "dimension": "col",
+          "label": 20,
+          "position": 2
+        },
+        {
+          "dimension": "row",
+          "label": "\u5317",
+          "position": 0
+        }
+      ],
+      "value": 8.0
+    },
+    "boundary-max-12-1.0": {
+      "coordinates": [
+        {
+          "dimension": "row",
+          "label": "\u5317",
+          "position": 0
+        },
+        {
+          "dimension": "col",
+          "label": 30,
+          "position": 0
+        }
+      ],
+      "value": 1.0
+    },
+    "boundary-max-13-nan": {
+      "coordinates": [
+        {
+          "dimension": "row",
+          "label": "\u5317",
+          "position": 0
+        },
+        {
+          "dimension": "col",
+          "label": 10,
+          "position": 1
+        }
+      ],
+      "value": "-inf"
+    },
+    "boundary-max-44-9223372036854775806": {
+      "coordinates": [
+        {
+          "dimension": "row",
+          "label": "\u5317",
+          "position": 0
+        },
+        {
+          "dimension": "col",
+          "label": 10,
+          "position": 1
+        }
+      ],
+      "value": 9223372036854775807
+    },
+    "boundary-min-12-1.0": {
+      "coordinates": [
+        {
+          "dimension": "row",
+          "label": "\u5317",
+          "position": 0
+        },
+        {
+          "dimension": "col",
+          "label": 30,
+          "position": 0
+        }
+      ],
+      "value": 1.0
+    },
+    "boundary-min-12-nan": {
+      "coordinates": [
+        {
+          "dimension": "row",
+          "label": "\u5317",
+          "position": 0
+        },
+        {
+          "dimension": "col",
+          "label": 10,
+          "position": 1
+        }
+      ],
+      "value": "+inf"
+    },
+    "boundary-min-44-9223372036854775807": {
+      "coordinates": [
+        {
+          "dimension": "row",
+          "label": "\u5317",
+          "position": 0
+        },
+        {
+          "dimension": "col",
+          "label": 10,
+          "position": 1
+        }
+      ],
+      "value": 9223372036854775806
+    }
+  },
+  "intervals": {
+    "0/5:0.05:larger": [
+      0.0,
+      1.0
+    ],
+    "0/5:0.05:smaller": [
+      0.0,
+      0.45071972834694113
+    ],
+    "0/5:0.2:larger": [
+      0.0,
+      1.0
+    ],
+    "0/5:0.2:smaller": [
+      0.0,
+      0.27522033632230447
+    ],
+    "16/32:0.05:larger": [
+      0.34414857794228365,
+      1.0
+    ],
+    "16/32:0.05:smaller": [
+      0.0,
+      0.6558514220577163
+    ],
+    "16/32:0.2:larger": [
+      0.4113885796856806,
+      1.0
+    ],
+    "16/32:0.2:smaller": [
+      0.0,
+      0.5886114203143193
+    ],
+    "5/5:0.05:larger": [
+      0.5492802716530588,
+      1.0
+    ],
+    "5/5:0.05:smaller": [
+      0.0,
+      1.0
+    ],
+    "5/5:0.2:larger": [
+      0.7247796636776955,
+      1.0
+    ],
+    "5/5:0.2:smaller": [
+      0.0,
+      1.0
+    ],
+    "6/12:0.05:larger": [
+      0.24529980127412515,
+      1.0
+    ],
+    "6/12:0.05:smaller": [
+      0.0,
+      0.7547001987258748
+    ],
+    "6/12:0.2:larger": [
+      0.3441122014331169,
+      1.0
+    ],
+    "6/12:0.2:smaller": [
+      0.0,
+      0.6558877985668832
+    ]
+  }
+}
