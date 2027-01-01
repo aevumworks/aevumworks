@@ -1,6 +1,6 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 from pathlib import Path
-import hashlib,json,sys
+import hashlib,json,sys,re
 root=Path(sys.argv[1]).resolve()
 downloads=Path(sys.argv[2]).resolve()
 archives=sorted(downloads.glob("*.zip"))
@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     page.locator("#search").fill("")
     page.locator("#files").set_input_files(archives)
     page.locator("#inspect").click()
-    page.wait_for_function("document.querySelector('#progress').textContent.startsWith('Finished')",timeout=30000)
+    expect(page.locator("#progress")).to_have_text(re.compile(r"^Finished "),timeout=30000)
     assert page.locator("#matched").inner_text()==str(len(archives))
     assert page.locator("#unique").inner_text()==str(len(archives))
     assert page.locator("#unknown").inner_text()=="0"
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
         {"name":f.name,"mimeType":"application/zip","buffer":bad},
         {"name":"<img src=x>.zip","mimeType":"application/zip","buffer":b""}])
     page.locator("#inspect").click()
-    page.wait_for_function("document.querySelector('#progress').textContent.startsWith('Finished')",timeout=30000)
+    expect(page.locator("#progress")).to_have_text(re.compile(r"^Finished "),timeout=30000)
     assert [page.locator("#"+k).inner_text() for k in ("matched","unique","duplicates","unknown")]==["2","1","1","2"]
     assert page.locator("#results img").count()==0
     page.locator("#clear").click()
