@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Aevum · Local archive inspector</title>
+<style>
+:root{color-scheme:dark;--bg:#101722;--panel:#182334;--line:#314357;--ink:#ebf4ff;--muted:#a9bacf;--good:#8de0b1;--warn:#f6cc83;--accent:#83ccff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:32px 18px 60px}h1{font-size:clamp(1.75rem,5vw,3.2rem);line-height:1.12;margin:.3em 0}h2{font-size:1.15rem;margin:0 0 10px}.eyebrow{color:var(--accent);letter-spacing:.12em;font-size:.77rem;font-weight:700}p{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:22px 0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stat{padding:.75rem;border:1px solid var(--line);border-radius:10px}.stat b{display:block;font-size:1.6rem}.stat span{font-size:.85rem;color:var(--muted)}label{font-weight:650;display:block;margin-bottom:8px}input,button{font:inherit}input[type=file]{max-width:100%;width:100%;margin-bottom:15px}input[type=search]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%}button{color:#101722;background:var(--accent);border:0;border-radius:8px;padding:8px 14px;font-weight:650;cursor:pointer}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offset:3px}a{color:var(--accent)}.rows{list-style:none;padding:0;margin:12px 0}.rows li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.status{font-weight:650;color:var(--warn)}.matched{color:var(--good)}.detail{color:var(--muted);font-size:.87rem}code{font: .83rem/1.5 ui-monospace,monospace;display:block;background:var(--bg);padding:10px;border-radius:8px;overflow-wrap:anywhere;white-space:pre-wrap}.note{font-size:.9rem}.catalog{max-height:420px;overflow:auto;padding-right:7px}@media(max-width:560px){main{padding:20px 12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">AEVUM / OFFLINE TOOLS</div>
+<h1>Know what you downloaded.</h1>
+<p>本地源码归档识别。Select source ZIPs to identify exact reviewed snapshots by SHA-256. Nothing is uploaded, extracted, or executed. A match identifies bytes, not a successful trial.</p>
+<section class="panel" aria-labelledby="inspect-title">
+<h2 id="inspect-title">1 · Inspect local archives</h2>
+<label for="files">Choose source files (up to 100, 32 MiB each)</label>
+<input id="files" type="file" multiple accept=".zip,application/zip">
+<button id="inspect" disabled>Inspect selected files</button> <button id="clear" disabled>Clear</button>
+<p role="status" aria-live="polite" id="progress">Choose files to begin.</p>
+<div class="metrics">
+<div class="stat"><b id="matched">0</b><span>Matched files</span></div>
+<div class="stat"><b id="unique">0</b><span>Unique trials</span></div>
+<div class="stat"><b id="duplicates">0</b><span>Duplicate copies</span></div>
+<div class="stat"><b id="unknown">0</b><span>Unknown / unavailable</span></div>
+</div>
+<ul class="rows" id="results"></ul>
+</section>
+<section class="panel" aria-labelledby="catalog-title">
+<h2 id="catalog-title">2 · Find a trial <span id="catalog-count"></span></h2>
+<label for="search">Search reviewed trial names</label>
+<input type="search" id="search" placeholder="e.g. research, audio, CSV">
+<ul class="rows catalog" id="catalog"></ul>
+<p class="note">To run a trial, download the separately reviewed <a href="https://github.com/aevumworks/aevumworks/blob/main/verify_trial.py">Python verifier</a> and explicitly run the command. The web page never runs code from an archive.</p>
+</section>
+<p class="note">Catalog pinned from the repository's exact verification table. Updates require rebuilding this HTML. Files over the bound or inaccessible to the browser are marked unavailable; unknown content is not identified by filename.</p>
+</main>
+<script id="catalog-data" type="application/json">__CATALOG__</script>
+<script>
+"use strict";
+const catalog=JSON.parse(document.getElementById("catalog-data").textContent);
+const byHash=new Map();
+for(const entry of catalog){const group=byHash.get(entry.sha256)||[];group.push(entry);byHash.set(entry.sha256,group);}
+const $=id=>document.getElementById(id), files=$("files"), inspect=$("inspect"), clear=$("clear"), results=$("results"), progress=$("progress");
+const bound=32*1024*1024;
+const text=(tag,value,cls)=>{const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node;};
+function command(entry){return "python -S -B verify_trial.py "+entry.trial+" /path/to/archive.zip";}
+function details(entry){const box=document.createElement("div");const link=text("a",entry.trial);link.href="https://github.com/aevumworks/"+entry.repository+"/archive/"+entry.commit+".zip";box.append(link,text("div",entry.commit,"detail"),text("code",command(entry)));return box;}
+function renderCatalog(){const query=$("search").value.trim().toLowerCase();const matches=catalog.filter(e=>(e.trial+" "+e.repository).toLowerCase().includes(query));$("catalog-count").textContent="("+matches.length+"/"+catalog.length+")";$("catalog").replaceChildren(...matches.map(entry=>{const li=document.createElement("li");li.append(details(entry));return li;}));}
+function metrics(m=0,u=0,d=0,k=0){$("matched").textContent=m;$("unique").textContent=u;$("duplicates").textContent=d;$("unknown").textContent=k;}
+function reset(){results.replaceChildren();metrics();progress.textContent="Choose files to begin.";}
+files.addEventListener("change",()=>{reset();inspect.disabled=!files.files.length;clear.disabled=!files.files.length;});
+clear.addEventListener("click",()=>{files.value="";reset();inspect.disabled=true;clear.disabled=true;});
+$("search").addEventListener("input",renderCatalog);
+inspect.addEventListener("click",async()=>{
+  const selection=Array.from(files.files);
+  reset();
+  if(selection.length>100){progress.textContent="Too many files. Choose up to 100.";return;}
+  if(!globalThis.crypto?.subtle){progress.textContent="SHA-256 unavailable in this browser context. Use a current browser or the Python verifier.";return;}
+  files.disabled=inspect.disabled=clear.disabled=true;
+  const seen=new Set(),trials=new Set();let matched=0,duplicates=0,unknown=0;
+  try{
+    for(let i=0;i<selection.length;i++){
+      const file=selection[i], li=document.createElement("li");
+      li.append(text("strong",file.name),text("div",file.size+" bytes","detail"));
+      progress.textContent="Inspecting "+(i+1)+" of "+selection.length+"…";
+      if(file.size>bound){unknown++;li.append(text("div","Unavailable: file exceeds size limit.","status"));}
+      else{
+        try{
+          const raw=await file.arrayBuffer();
+          const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),v=>v.toString(16).padStart(2,"0")).join("");
+          const found=byHash.get(hash);
+          if(!found){unknown++;li.append(text("div","Unknown archive (no exact pin).","status"));}
+          else{
+            matched++;
+            const duplicate=seen.has(hash);if(duplicate)duplicates++;
+            seen.add(hash);
+            li.append(text("div",duplicate?"Exact pin · duplicate copy":"Exact pin · matched bytes","status matched"));
+            for(const entry of found){trials.add(entry.trial);li.append(details(entry));}
+          }
+          li.append(text("div","SHA-256 "+hash,"detail"));
+        }catch{unknown++;li.append(text("div","Unavailable: could not read or hash.","status"));}
+      }
+      results.append(li);metrics(matched,trials.size,duplicates,unknown);
+    }
+    progress.textContent="Finished "+selection.length+" files. No trial executed.";
+  }finally{files.disabled=false;inspect.disabled=!files.files.length;clear.disabled=!files.files.length;}
+});
+renderCatalog();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Aevum · Local archive inspector</title>
+<style>
+:root{color-scheme:dark;--bg:#101722;--panel:#182334;--line:#314357;--ink:#ebf4ff;--muted:#a9bacf;--good:#8de0b1;--warn:#f6cc83;--accent:#83ccff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:32px 18px 60px}h1{font-size:clamp(1.75rem,5vw,3.2rem);line-height:1.12;margin:.3em 0}h2{font-size:1.15rem;margin:0 0 10px}.eyebrow{color:var(--accent);letter-spacing:.12em;font-size:.77rem;font-weight:700}p{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:22px 0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stat{padding:.75rem;border:1px solid var(--line);border-radius:10px}.stat b{display:block;font-size:1.6rem}.stat span{font-size:.85rem;color:var(--muted)}label{font-weight:650;display:block;margin-bottom:8px}input,button{font:inherit}input[type=file]{max-width:100%;width:100%;margin-bottom:15px}input[type=search]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%}button{color:#101722;background:var(--accent);border:0;border-radius:8px;padding:8px 14px;font-weight:650;cursor:pointer}button:disabled{opacity:.55}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offset:3px}a{color:var(--accent)}.rows{list-style:none;padding:0;margin:12px 0}.rows li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.status{font-weight:650;color:var(--warn)}.matched{color:var(--good)}.detail{color:var(--muted);font-size:.87rem}code{font: .83rem/1.5 ui-monospace,monospace;display:block;background:var(--bg);padding:10px;border-radius:8px;overflow-wrap:anywhere;white-space:pre-wrap}.note{font-size:.9rem}.catalog{max-height:420px;overflow:auto;padding-right:7px}@media(max-width:560px){main{padding:20px 12px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">AEVUM / OFFLINE TOOLS</div>
+<h1>Know what you downloaded.</h1>
+<p>本地源码归档识别。Select source ZIPs to identify exact reviewed snapshots by SHA-256. Nothing is uploaded, extracted, or executed. A match identifies bytes, not a successful trial.</p>
+<section class="panel" aria-labelledby="inspect-title">
+<h2 id="inspect-title">1 · Inspect local archives</h2>
+<label for="files">Choose source files (up to 100, 32 MiB each)</label>
+<input id="files" type="file" multiple accept=".zip,application/zip">
+<button id="inspect" disabled>Inspect selected files</button> <button id="clear" disabled>Clear</button>
+<p role="status" aria-live="polite" id="progress">Choose files to begin.</p>
+<div class="metrics">
+<div class="stat"><b id="matched">0</b><span>Matched files</span></div>
+<div class="stat"><b id="unique">0</b><span>Unique trials</span></div>
+<div class="stat"><b id="duplicates">0</b><span>Duplicate copies</span></div>
+<div class="stat"><b id="unknown">0</b><span>Unknown / unavailable</span></div>
+</div>
+<ul class="rows" id="results"></ul>
+</section>
+<section class="panel" aria-labelledby="catalog-title">
+<h2 id="catalog-title">2 · Find a trial <span id="catalog-count"></span></h2>
+<label for="search">Search reviewed trial names</label>
+<input type="search" id="search" placeholder="e.g. research, audio, CSV">
+<ul class="rows catalog" id="catalog"></ul>
+<p class="note">To run a trial, download the separately reviewed <a href="https://github.com/aevumworks/aevumworks/blob/main/verify_trial.py">Python verifier</a> and explicitly run the command. The web page never runs code from an archive.</p>
+</section>
+<p class="note">Catalog pinned from the repository's exact verification table. Updates require rebuilding this HTML. Files over the bound or inaccessible to the browser are marked unavailable; unknown content is not identified by filename.</p>
+</main>
+<script id="catalog-data" type="application/json">[{"trial":"batchreceipt-docx-controls","repository":"batchreceipt","commit":"7b5e81f06f6cba4de9abcb1a3003e3076ba66fb6","sha256":"f67bedd9f2b65e9c20fac9961d9f83206495b3345ec6d29ba53ce72908c4bfd1"},{"trial":"batchreceipt-jsonl-roster","repository":"batchreceipt","commit":"609564bcba45bdf89cd0a8b0ed6e1fcced7b016d","sha256":"1d05dd14e0c360a62c989876f594c61451f341555694d07094138d207a2ac1f2"},{"trial":"batchreceipt-personal-archive","repository":"batchreceipt","commit":"041fc8fffbc3eb1cdb802b9bfe11460249a3c624","sha256":"a21b1c1f026016f2020030947d33b1f46c295597a3e4dc5d980eadccb075f4cd"},{"trial":"batchreceipt-pptx","repository":"batchreceipt","commit":"9afefb94858594f49aed073e52ad1adc10b718a9","sha256":"38ba8cce74b1142b21faa681fe68f677e1372954b7ddbf70e861984711345619"},{"trial":"byteboundary-normalization-span","repository":"byteboundary","commit":"f38f149872a9c1303b70e572eca8e4b6e842ed69","sha256":"b3db0de4f8fb504f03fd223989d8de81174150bbde1434425016ff367a3d20e8"},{"trial":"byteboundary-token-ids","repository":"byteboundary","commit":"5201a5c0f510997fb176c6fa12dd60439a886d9b","sha256":"d1c7d427f169a62ff2155037f762528540ad37dd6c6e5d4e0f3bb37f79f53e22"},{"trial":"cadencewitness-staged-pcm","repository":"cadencewitness","commit":"92d70500202b5b49ac8a9f23defa2e981ca22cd5","sha256":"1ef79c0c24403de4cc24d11c9406291531bcb3eb424ee82abefeac37fdee1d9e"},{"trial":"cadencewitness-wav-delivery","repository":"cadencewitness","commit":"fd27f271ed94c49c5f24dad707e8e343dfb4ed21","sha256":"1665ef2d73d9dcb36bc0d8464697ba9ab7d0fca155ce22dad200b7ebd12a0f50"},{"trial":"cuetax-read-budget","repository":"cuetax","commit":"ea9f2e56f351890b2c4e6503a6a3602e0e1272aa","sha256":"e22f910f346c81a66111357fe515c7d9d6881376e38712bafc14e7ea3bed4164"},{"trial":"digitwitness-csv-left-join","repository":"digitwitness","commit":"118fae1d5dd799b2105462ea994d87df1565dce8","sha256":"7b2c38413761472c19b1e90141b6b9f1449541e88c60db1464ea94d06b7bf75a"},{"trial":"digitwitness-duration-unit","repository":"digitwitness","commit":"66eada9c99e4501965db853febb9de3cc0521b5b","sha256":"c84c1e22ae153bcc3da774d10fa8030e1d2375caee03d089a2ca4ebb479d57fd"},{"trial":"digitwitness-group","repository":"digitwitness","commit":"43b699887b62d4ce5288867e1ab57a6a77b223a5","sha256":"8e7293a6fffc14fce0c0721ba3d5493b386c1519148f79b6c28cf74b82f1d5b9"},{"trial":"digitwitness-group-join","repository":"digitwitness","commit":"a72df612bfbc9d75a5357326ad5925ae883aac2d","sha256":"51f347fd09680c6baec2e734705e39c816af7f29c24356ba44a413c001941944"},{"trial":"digitwitness-json-enum","repository":"digitwitness","commit":"e93481ec21228fc415d332f03dd144b4f6ca141e","sha256":"2311a8ca94e62e1eaffd59e4772cb5bc4b3ae36d51bd6d083080fb75c3e46723"},{"trial":"digitwitness-literal-replace","repository":"digitwitness","commit":"97eceacc6e555345db25cb7955f1a7c1b81e916e","sha256":"fa993cd4aab674fdde2c84036f1ac8856d295084eee8de15796944add3ac7a8f"},{"trial":"digitwitness-npy","repository":"digitwitness","commit":"d28b82ff04736040176c8ad82bc6a7099da9a73f","sha256":"dc0fce3dfef47d2c7198a30614bd74d1b7c63f0c4db29b4bb19dcf60e9b3f2c2"},{"trial":"digitwitness-stacked-histogram","repository":"digitwitness","commit":"3e00d081789c6874d192313fce87d521cb05a65b","sha256":"2a75e6f182d7b0847f1be72668a28445e9e01fde64105a5474f6de70f03b02c8"},{"trial":"digitwitness-visual-chart","repository":"digitwitness","commit":"d1e99bc132f35d9448f1cab343f12c5fb67a2e9a","sha256":"64ebe7341abd66baaa31ebe20b9f4d2f8c02fb65fd5d60a499a1e8efa166f4d8"},{"trial":"handoffcut","repository":"handoffcut","commit":"3c8ac80ce95403bf8f2fd301bfca64eb93d85015","sha256":"32a606c760aa9d8036dc3b1b55ea330e70aa39e554689a87f1c3a39af8e00212"},{"trial":"handoffcut-audio","repository":"handoffcut","commit":"95a2f04b2319064fdaf8b0fc5acf5f27b8d48b1b","sha256":"45b6c06e10be9ad6f07b7717e196149ff65368363f476f69ce975c63068f18b3"},{"trial":"handoffcut-context-proposal","repository":"handoffcut","commit":"a29ac258455c46727ddadd8f1e96253f3ad9f02e","sha256":"cc4902ea398e471674246b94159c0cd0f0eb007c83b33da204ad9724e7eee332"},{"trial":"handoffcut-first-action","repository":"handoffcut","commit":"e114e0e96857eeccf6a5d83e4e5f574948631acb","sha256":"d67cda27dba3a73e258b1713d4363c89015f3f4b90f8edd7a2b93323f61481a3"},{"trial":"handoffcut-joint-components","repository":"handoffcut","commit":"b2e6ecb8865e51be87c8bd22f7adaa27d79911db","sha256":"1f6c275b590cf35ff667c19a47a409ee40fdc32a892103fbbc07d7ba490ae2ad"},{"trial":"handoffcut-multipart-scope","repository":"handoffcut","commit":"4b9e583322f5aa4d185c6a2a6da038cfae99c20d","sha256":"f47c33441011fc0a3bea6dbb64dff5d8e115989b9ed6632bbb131570fa80e491"},{"trial":"handoffcut-turn-prefix","repository":"handoffcut","commit":"5d904c0f5bdc4a05b97653cf1c425c42a842fc9e","sha256":"af676b6a22b6fec86f718fb8762710341a43093198186bc0aedf25dcaddfe45a"},{"trial":"handoffcut-upload","repository":"handoffcut","commit":"f317816f9cc6344c781c1d8093bc3ac06ed54df1","sha256":"77ba62317c2da7ab3738a32668aec6f7db7b16f54385ed76c22beb11683a3a25"},{"trial":"onsetwitness-voice-floor","repository":"onsetwitness","commit":"c04455fd7c01da30e8493fc88923da3799ba0949","sha256":"288a6f4e6f792123c08e670ec42b7a17db6afd12f8383a88863b05e78fe14813"},{"trial":"packreceipt","repository":"packreceipt","commit":"369622d8e7e48cf8b57bb6914da1acf786f7a1de","sha256":"37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672"},{"trial":"packreceipt-elf","repository":"packreceipt","commit":"4f0e2cd6b63fc32eacbd8a517a5b4d12f2d5b11e","sha256":"5de9d15f2e3ec5b06a14dc2a67ccc5054a6967c3ee7a7eead084b45c6b1050e4"},{"trial":"packreceipt-gguf","repository":"packreceipt","commit":"f2a6683b0accfe4eb876e2f587c8e9bf491e1099","sha256":"b5121a1e0bb4d2800e3e3aa9587e0dc0ade6308f1aafc72384ea1b2154353eff"},{"trial":"packreceipt-import","repository":"packreceipt","commit":"3edd29bc4ecb3f071213a4addda02d4b6e9e29ba","sha256":"88e704f8fa2665a09f499ac23312582e68e2ce7c67d55c49f61294dfb9825a0d"},{"trial":"packreceipt-model-input","repository":"packreceipt","commit":"7547a5b348fd33302f808d5679a7af8ab4b0521f","sha256":"5622a19b6bebf4488eacb5c06755dea54ebcb17371aee6d738469fa5df5c852c"},{"trial":"packreceipt-ownership","repository":"packreceipt","commit":"f2be272eeefa2763f1a0e00a81ccf735224fc04e","sha256":"b5e1079ad6b9cb0e1443b8cbd3f5be30a8d8f701bf779f159bcdbf01ebeb0a66"},{"trial":"packreceipt-research-delivery","repository":"packreceipt","commit":"9ef762962c16e89213542ad174ebaae9c31280e3","sha256":"38d339bb1d26922239e15d1a144092c40d7baf2ea27517291effcfbeebb836ad"},{"trial":"ranklineage","repository":"ranklineage","commit":"2806c338f1f76b54b2c37e4dba1863de4cf9a2e8","sha256":"857808a7414fa499ca8c4342cc6d021098efae6cdc1f18960752aef120796827"},{"trial":"ranklineage-exact-endpoint","repository":"ranklineage","commit":"88d5071947c203d49f72884125a6bbe1d2ee5312","sha256":"846a9c9798d107fcc671fe9dee5604ffb1be0896fad7f2d296d6651c5800c523"},{"trial":"ranklineage-judge","repository":"ranklineage","commit":"8fd57eb7f2c6cef64ea7732bb7437d7616e0f3aa","sha256":"3031d4ee8b52b279b81b828ea379a7562613ed5c5f590ebe66566ba91b49429f"},{"trial":"ranklineage-paired","repository":"ranklineage","commit":"586221cfeacf22a2a1cbabb2ba0b4c8d63f4f7ef","sha256":"28509b55c6e66db75ab0de7a92ab32e6bf32cd809dbc3db4ad94ef6d624512c3"},{"trial":"ranklineage-parameter-grid","repository":"ranklineage","commit":"5486776ed8a55967079241fc56079c2d4581fe35","sha256":"f0309fd38df7a2fb9593661b5186f6381b73bccad8987e6153d7794c59ce1319"},{"trial":"ranklineage-percentage-error","repository":"ranklineage","commit":"dfe2208d44647afd3232616c36fccaa5cf584de5","sha256":"8f3b9c26ec6e69a801e3c488aeaa7a9bdbb89cf6dfacad6c4d1e48bbe6bbdcfa"},{"trial":"ranklineage-qdq","repository":"ranklineage","commit":"5c8ba571b627c9cae2e9bd736671d5886b7f6170","sha256":"2630544f64dfc83f934fe875077df2fc825c9390e8f705130b6d4a2a95d668e3"},{"trial":"ranklineage-statistical-evidence","repository":"ranklineage","commit":"690bb5cf0fba523d8363ce9aa88dd14b703b0519","sha256":"72f3527261ba197ff763e0f07f59afffa4c433c62fc0a06796fa83135ad53b20"},{"trial":"ranklineage-unit-invariance","repository":"ranklineage","commit":"8f0855f93b63091a23bfb33db691764c2fd322a4","sha256":"b6f1f4e51d64fd97877f34face2d58b864affcd3202d428b30ab2d9f508d5000"}]</script>
+<script>
+"use strict";
+const catalog=JSON.parse(document.getElementById("catalog-data").textContent);
+const byHash=new Map();
+for(const entry of catalog){const group=byHash.get(entry.sha256)||[];group.push(entry);byHash.set(entry.sha256,group);}
+const $=id=>document.getElementById(id), files=$("files"), inspect=$("inspect"), clear=$("clear"), results=$("results"), progress=$("progress");
+const bound=32*1024*1024;
+const text=(tag,value,cls)=>{const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node;};
+function command(entry){return "python -S -B verify_trial.py "+entry.trial+" /path/to/archive.zip";}
+function details(entry){const box=document.createElement("div");const link=text("a",entry.trial);link.href="https://github.com/aevumworks/"+entry.repository+"/archive/"+entry.commit+".zip";box.append(link,text("div",entry.commit,"detail"),text("code",command(entry)));return box;}
+function renderCatalog(){const query=$("search").value.trim().toLowerCase();const matches=catalog.filter(e=>(e.trial+" "+e.repository).toLowerCase().includes(query));$("catalog-count").textContent="("+matches.length+"/"+catalog.length+")";$("catalog").replaceChildren(...matches.map(entry=>{const li=document.createElement("li");li.append(details(entry));return li;}));}
+function metrics(m=0,u=0,d=0,k=0){$("matched").textContent=m;$("unique").textContent=u;$("duplicates").textContent=d;$("unknown").textContent=k;}
+function reset(){results.replaceChildren();metrics();progress.textContent="Choose files to begin.";}
+files.addEventListener("change",()=>{reset();inspect.disabled=!files.files.length;clear.disabled=!files.files.length;});
+clear.addEventListener("click",()=>{files.value="";reset();inspect.disabled=true;clear.disabled=true;});
+$("search").addEventListener("input",renderCatalog);
+inspect.addEventListener("click",async()=>{
+  const selection=Array.from(files.files);
+  reset();
+  if(selection.length>100){progress.textContent="Too many files. Choose up to 100.";return;}
+  if(!globalThis.crypto?.subtle){progress.textContent="SHA-256 unavailable in this browser context. Use a current browser or the Python verifier.";return;}
+  files.disabled=inspect.disabled=clear.disabled=true;
+  const seen=new Set(),trials=new Set();let matched=0,duplicates=0,unknown=0;
+  try{
+    for(let i=0;i<selection.length;i++){
+      const file=selection[i], li=document.createElement("li");
+      li.append(text("strong",file.name),text("div",file.size+" bytes","detail"));
+      progress.textContent="Inspecting "+(i+1)+" of "+selection.length+"…";
+      if(file.size>bound){unknown++;li.append(text("div","Unavailable: file exceeds size limit.","status"));}
+      else{
+        try{
+          const raw=await file.arrayBuffer();
+          const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),v=>v.toString(16).padStart(2,"0")).join("");
+          const found=byHash.get(hash);
+          if(!found){unknown++;li.append(text("div","Unknown archive (no exact pin).","status"));}
+          else{
+            matched++;
+            const duplicate=seen.has(hash);if(duplicate)duplicates++;
+            seen.add(hash);
+            li.append(text("div",duplicate?"Exact pin · duplicate copy":"Exact pin · matched bytes","status matched"));
+            for(const entry of found){trials.add(entry.trial);li.append(details(entry));}
+          }
+          li.append(text("div","SHA-256 "+hash,"detail"));
+        }catch{unknown++;li.append(text("div","Unavailable: could not read or hash.","status"));}
+      }
+      results.append(li);metrics(matched,trials.size,duplicates,unknown);
+    }
+    progress.textContent="Finished "+selection.length+" files. No trial executed.";
+  }finally{files.disabled=false;inspect.disabled=!files.files.length;clear.disabled=!files.files.length;}
+});
+renderCatalog();
+</script>
+</body>
+</html>
