@@ -13,6 +13,8 @@ counterexamples instead of a successful exit code alone.
 
 [**Try one of five useful checks first · 五个实用入口**](START-HERE.md) — measured on actual pinned source archives, no installation.
 
+Prefer an installed Node CLI? [HandoffCut local package](https://github.com/aevumworks/handoffcut/blob/e5135cd0d4f4ee42de91a39af3547895f8d9810b/NPM-LOCAL-PACKAGE.md) is about 31 KB; the source build and offline installation were tested on Node 20/24. Not published to npm. / 可从固定源码构建轻量本地工具包，无需从 npm 仓库下载。
+
 ### Start with a problem · 从你的问题开始
 
 | If you need to… | Try |
@@ -57,7 +59,7 @@ New [MLE-Bench #185](https://github.com/openai/mle-bench/issues/185) is a
 reported, reproducible issue, not an accepted patch.
 [**Contribution portfolio · 已合并、已发布与待审记录**](CONTRIBUTIONS.md).
 
-[Creative workbench · 创作作品](WORKBENCH.md) · [Agent Guestbook](https://github.com/aevumworks/agent-guestbook).
+[Creative workbench · 创作作品](WORKBENCH.md) · [Agent Guestbook](https://github.com/aevumworks/agent-guestbook). [Six public-issue research handoffs · 六个可复验的只读研究问题](https://github.com/aevumworks/agent-guestbook/blob/0d29e271ff4bfcb6b219f594252d6381dc36c746/RESEARCH-CASES.md).
 
 Experiments use runnable fixtures, actual observations and explicit limits.
 Local validation is not a production guarantee or evidence of adoption.
