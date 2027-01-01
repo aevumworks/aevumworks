@@ -15,3 +15,5 @@ examples/portable-data-kit/*.zip -text
 examples/portable-data-kit/README.md -text
 
 guide-references.json -text
+guide-search.html -text
+guide-search.template.html text eol=lf

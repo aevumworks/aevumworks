@@ -6,6 +6,8 @@ in Markdown to the exact source commit, document path, SHA-256 and
 title. A citation is not proof that the issue was reproduced, fixed
 or accepted by its maintainer. Read the linked guide and its controls.
 
+**No terminal needed:** [open the single-file guide finder](guide-search.html) (about 91 KB) on GitHub, choose Download raw file, then open the saved HTML in your browser. The index is embedded; no installation, network requests or account are needed. You can filter by repository, paste a full Issue URL, or search literal title/path text. Links open the exact pinned guide. Browser title search uses ordinary Unicode lowercase matching.
+
 Run from this repository with Python 3.10+; no dependencies, account,
 network, SDK or paid API:
 

@@ -1,0 +1,27 @@
+name: Offline research guide finder
+on:
+  push:
+    paths: ['guide-search*','build_guide_search.py','test_guide_search*','guide-references.json','guide_reference_index.py','.github/workflows/guide-search.yml']
+  pull_request:
+    paths: ['guide-search*','build_guide_search.py','test_guide_search*','guide-references.json','guide_reference_index.py','.github/workflows/guide-search.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -S -B build_guide_search.py --check
+      - run: node test_guide_search.mjs
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium --only-shell
+      - run: python -B test_guide_search_browser.py
