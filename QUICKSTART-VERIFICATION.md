@@ -102,6 +102,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Local model shard and environment approvals disagree | [Model input ZIP](https://github.com/aevumworks/packreceipt/archive/7547a5b348fd33302f808d5679a7af8ab4b0521f.zip) | `python -S -B verify_trial.py packreceipt-model-input packreceipt.zip` |
 | Research bundle bytes match despite stale computation or repeated random draw blocks | [Research delivery ZIP](https://github.com/aevumworks/packreceipt/archive/9ef762962c16e89213542ad174ebaae9c31280e3.zip) | `python -S -B verify_trial.py packreceipt-research-delivery packreceipt.zip` |
 | Cancelled audio generation overwrites the last complete WAV | [CadenceWitness staged-PCM ZIP](https://github.com/aevumworks/cadencewitness/archive/92d70500202b5b49ac8a9f23defa2e981ca22cd5.zip) | `python -S -B verify_trial.py cadencewitness-staged-pcm cadencewitness.zip` |
 | Histogram counts agree but stacked bars move or invert | [DigitWitness stacked-histogram ZIP](https://github.com/aevumworks/digitwitness/archive/3e00d081789c6874d192313fce87d521cb05a65b.zip) | `python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness.zip` |
@@ -580,3 +581,25 @@ their byte manifests match but independent acceptance refuses them.
 This is synthetic evidence, not a proof of reproducibility of arbitrary
 notebooks or statistical independence. Read [the tool guide](https://github.com/aevumworks/PackReceipt/blob/9ef762962c16e89213542ad174ebaae9c31280e3/examples/RESEARCH-DELIVERY-GATE.md).
 [Recorded independent result](quickstart-research-delivery-replay.json).
+
+
+## Model input acceptance before loading · 模型上机前验收
+
+Download the [fixed source ZIP](https://github.com/aevumworks/packreceipt/archive/7547a5b348fd33302f808d5679a7af8ab4b0521f.zip) and run:
+
+```sh
+python -S -B verify_trial.py packreceipt-model-input packreceipt.zip
+```
+
+Nine no-install combinations of invented shard/header and runtime
+metadata plus a wrong-plan-pin control, without any GPU use,
+model download, model inference, package import or environment
+mutation. The independent approval binds the index and runtime
+roster together; only the combination of two matching inputs
+passes. The verifier identifies mismatches and unavailable evidence
+without fabricating readiness. [Verified receipt](quickstart-model-input-replay.json)
+and [guide](https://github.com/aevumworks/packreceipt/blob/7547a5b348fd33302f808d5679a7af8ab4b0521f/examples/MODEL-INPUT-REVIEW.md).
+This does not verify actual weight bytes, GPU compatibility or launch
+authorization. The separate native study used synthetic real
+Safetensors files and disposable uv environments; this short trial
+needs only Python.

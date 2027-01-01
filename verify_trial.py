@@ -234,7 +234,22 @@ def _research_case(name,code,approved=True,received=True,delivery=True,notebook=
         "received_roster":received,"delivery_matches":delivery,
         "notebook_evidence_matches":notebook,"draw_blocks_distinct":draws}}
 
+MODEL_INPUT_TRIAL_PROGRAM = r"""import json
+from examples.try_model_input_review import trial
+r=trial()
+print(json.dumps({"cases":[{"weights":x["weights"],"runtime":x["runtime"],"exit":x["exit"],"weight_status":x["report"]["weights"]["status"],"runtime_status":x["report"]["runtime"]["status"]} for x in r["cases"]],"wrong_approval_exit":r["wrong_approval_exit"],"trial_ok":r["trial_ok"]},sort_keys=True))
+"""
+
 CATALOG={
+    "packreceipt-model-input":{
+        "repository":"packreceipt","commit":"7547a5b348fd33302f808d5679a7af8ab4b0521f",
+        "sha256":"5622a19b6bebf4488eacb5c06755dea54ebcb17371aee6d738469fa5df5c852c",
+        "args":["-c",MODEL_INPUT_TRIAL_PROGRAM],
+        "expect":{"cases":[{"weights":w,"runtime":r,"exit":2 if "unavailable" in (ws,rs) else 1 if "mismatch" in (ws,rs) else 0,"weight_status":ws,"runtime_status":rs}
+            for w,ws in (("correct","match"),("swapped","mismatch"),("invalid_pin","unavailable"))
+            for r,rs in (("correct","match"),("retained","mismatch"),("invalid_metadata","unavailable"))],
+            "wrong_approval_exit":2,"trial_ok":True},
+    },
     "packreceipt-research-delivery":{
         "repository":"packreceipt","commit":"9ef762962c16e89213542ad174ebaae9c31280e3",
         "sha256":"38d339bb1d26922239e15d1a144092c40d7baf2ea27517291effcfbeebb836ad",
@@ -780,6 +795,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "packreceipt-model-input":"A model shard index or installed module roster differs even though the other input is valid",
     "packreceipt-research-delivery":"A faithfully frozen research bundle contains stale notebook output, repeated random draw blocks or missing artifacts",
     "batchreceipt-personal-archive":"Original photo bytes or pixels survive but timestamps, XMP pairing or archived document links silently change",
     "digitwitness-duration-unit":"The same two-hour duration becomes 7.2 rather than 7200000 milliseconds",

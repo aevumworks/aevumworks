@@ -6,6 +6,7 @@
 
 [**Try one independently verified source ZIP**](./QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验) — seventeen local demos, fixed SHA-256 and selected output assertions; no download automation, SDK or paid API. Use `python -S -B verify_trial.py --list` to choose by the failure you are debugging.
 
+- **Check local model inputs before loading:** [PackReceipt integrated model ZIP](https://github.com/aevumworks/packreceipt/archive/7547a5b348fd33302f808d5679a7af8ab4b0521f.zip) · `python -S -B verify_trial.py packreceipt-model-input packreceipt.zip` (two independently pinned input checks, no model/accelerator/API).
 - **Add a CI delivery gate in one step:** [PackReceipt cross-repository consumer example](./examples/packreceipt-action/README.md), pinned action commit and independently approved manifest.
 - **Check an agent delivery's actual session lineage:** [native three-library consumer](./examples/agent-branch-delivery/README.md). Exact same artifact bytes from a wrong branch pass inventory/byte gates but fail independent lineage. [Hosted run](https://github.com/aevumworks/aevumworks/actions/runs/52325198218).
 - **Preserve executable permissions across artifact transport:** [live Ubuntu upload/download example](./examples/packreceipt-mode-action/README.md). Both byte gates pass; only the pinned raw tar retains the approved launcher mode. [Hosted run](https://github.com/aevumworks/aevumworks/actions/runs/52318790830).

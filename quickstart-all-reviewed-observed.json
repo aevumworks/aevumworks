@@ -1,8 +1,8 @@
 {
-  "attempted_trials": 42,
+  "attempted_trials": 43,
   "downloaded_archives": 0,
   "inventory_status": "complete",
-  "matching_trials": 42,
+  "matching_trials": 43,
   "missing": [],
   "requested_trials": [
     "batchreceipt-docx-controls",
@@ -36,6 +36,7 @@
     "packreceipt-elf",
     "packreceipt-gguf",
     "packreceipt-import",
+    "packreceipt-model-input",
     "packreceipt-ownership",
     "packreceipt-research-delivery",
     "ranklineage",
@@ -328,6 +329,15 @@
       "source_unchanged": true,
       "status": "match",
       "trial": "packreceipt-import"
+    },
+    {
+      "archive_sha256": "5622a19b6bebf4488eacb5c06755dea54ebcb17371aee6d738469fa5df5c852c",
+      "duplicate_copies": 0,
+      "file": "packreceipt-model-input.zip",
+      "result_sha256": "64a705e466f78b61c7b044d70468629a080d766a6d82da1bfee6c9fdd8c03104",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "packreceipt-model-input"
     },
     {
       "archive_sha256": "b5e1079ad6b9cb0e1443b8cbd3f5be30a8d8f701bf779f159bcdbf01ebeb0a66",

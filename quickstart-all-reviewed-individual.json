@@ -1,5 +1,5 @@
 {
-  "matching": 42,
+  "matching": 43,
   "rows": [
     {
       "result_sha256": "664c0c97eb6c4c1ea54e9f39383aa0bbac0a2b2d161dc8baecb90fca9a64adee",
@@ -186,6 +186,12 @@
       "source_unchanged": true,
       "status": "match",
       "trial": "packreceipt-import"
+    },
+    {
+      "result_sha256": "64a705e466f78b61c7b044d70468629a080d766a6d82da1bfee6c9fdd8c03104",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "packreceipt-model-input"
     },
     {
       "result_sha256": "477a3102ce83fbb0a1bf6250ca617f8b8aa66b0d10ec9c7486462fe9fd067a9e",

@@ -7,6 +7,7 @@ on:
       - "test_verify_trial.py"
       - "quickstart-personal-archive-replay.json"
       - "quickstart-research-delivery-replay.json"
+      - "quickstart-model-input-replay.json"
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
@@ -29,6 +30,7 @@ on:
       - "test_verify_trial.py"
       - "quickstart-personal-archive-replay.json"
       - "quickstart-research-delivery-replay.json"
+      - "quickstart-model-input-replay.json"
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
@@ -220,3 +222,11 @@ jobs:
           python -S -B verify_trial.py --identify research-delivery.zip > research-id.json
           python -S -B verify_trial.py packreceipt-research-delivery research-delivery.zip > research-review.json
           python -c "import json; assert json.load(open('research-review.json', encoding='utf-8-sig')) == json.load(open('quickstart-research-delivery-replay.json'))"
+
+      - name: Verify model input source ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/packreceipt/zip/7547a5b348fd33302f808d5679a7af8ab4b0521f -o model-input.zip
+          python -S -B verify_trial.py --identify model-input.zip > model-input-id.json
+          python -S -B verify_trial.py packreceipt-model-input model-input.zip > model-input-review.json
+          python -c "import json; assert json.load(open('model-input-review.json', encoding='utf-8-sig')) == json.load(open('quickstart-model-input-replay.json'))"

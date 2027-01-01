@@ -1,6 +1,6 @@
 {
-  "bytes": 24417744,
-  "matched": 42,
+  "bytes": 25494639,
+  "matched": 43,
   "rows": [
     {
       "bytes": 925650,
@@ -187,6 +187,12 @@
       "matched": true,
       "sha256": "88e704f8fa2665a09f499ac23312582e68e2ce7c67d55c49f61294dfb9825a0d",
       "trial": "packreceipt-import"
+    },
+    {
+      "bytes": 1076895,
+      "matched": true,
+      "sha256": "5622a19b6bebf4488eacb5c06755dea54ebcb17371aee6d738469fa5df5c852c",
+      "trial": "packreceipt-model-input"
     },
     {
       "bytes": 555318,

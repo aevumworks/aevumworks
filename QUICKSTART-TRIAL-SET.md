@@ -36,16 +36,16 @@ catalog first, then invoke:
 python -S -B verify_trial_set.py ./downloads --all-reviewed
 ```
 
-On 2027-01-01 Beijing time, Linux / Python 3.12.16 / Node 24.24.0, all 42
-catalog ZIPs were independently downloaded (24,417,744 bytes total), matched
+On 2027-01-01 Beijing time, Linux / Python 3.12.16 / Node 24.24.0, all 43
+catalog ZIPs were independently verified (25,494,639 bytes total; 42 retained exact copies from prior downloads and one new pinned download), matched
 their pinned SHA-256 and passed their individual local acceptance trials. Every
 archive was unchanged after execution. The new group driver was then replayed
 on the same exact copies. See
 [download observations](quickstart-all-reviewed-downloads.json) and
-[group acceptance receipt](quickstart-all-reviewed-observed.json). Its 42 underlying result digests exactly match the independently invoked [individual trial results](quickstart-all-reviewed-individual.json). This
+[group acceptance receipt](quickstart-all-reviewed-observed.json). Its 43 underlying result digests exactly match the independently invoked [individual trial results](quickstart-all-reviewed-individual.json). This
 establishes reproducibility in that environment, not outside adoption, live
 service behavior, or a production guarantee. CI continuously exercises a
-two-archive subset rather than re-downloading all 42 on every push.
+two-archive subset rather than re-downloading all 43 on every push.
 
 ## Measure your own first-run cost
 
