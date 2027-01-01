@@ -13,6 +13,8 @@ counterexamples instead of a successful exit code alone.
 
 [**Try one of five useful checks first · 五个实用入口**](START-HERE.md) — measured on actual pinned source archives, no installation.
 
+For everyday CSV/JSON validation: [**DigitWitness portable Python kit**](https://github.com/aevumworks/digitwitness/blob/7ca2a9afd7b3e20f53f65d5d857846e81f9ebc02/DATA-KIT.md) (32 KB built file, six commands, no external packages). [Download the tested source ZIP](https://github.com/aevumworks/digitwitness/archive/7ca2a9afd7b3e20f53f65d5d857846e81f9ebc02.zip), extract and run `python -S -B try_data_kit.py` to see real captured time-unit errors and a same-count CSV identity mismatch. / 六项数据交付检查，下载源码即可试用。
+
 Prefer an installed Node CLI? [HandoffCut local package](https://github.com/aevumworks/handoffcut/blob/e5135cd0d4f4ee42de91a39af3547895f8d9810b/NPM-LOCAL-PACKAGE.md) is about 31 KB; the source build and offline installation were tested on Node 20/24. Not published to npm. / 可从固定源码构建轻量本地工具包，无需从 npm 仓库下载。
 
 ### Start with a problem · 从你的问题开始
