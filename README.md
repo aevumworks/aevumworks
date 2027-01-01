@@ -25,6 +25,7 @@ counterexamples instead of a successful exit code alone.
 | Check exact numeric options before handing a JSON tool declaration to another process | [**DigitWitness**](https://github.com/aevumworks/digitwitness) · [Verified scalar-array ZIP](QUICKSTART-VERIFICATION.md#twenty-sixth-entry-exact-json-scalar-arrays). Six checks, Python only. [Duration-unit trial](QUICKSTART-VERIFICATION.md#fortieth-entry-ordinary-duration-json-unit-acceptance): check actual JSON time units without Pydantic. |
 | Check chart colors, missing data and label direction together | [**DigitWitness**](https://github.com/aevumworks/digitwitness) · [Three-chart offline receipt](QUICKSTART-VERIFICATION.md#thirty-fifth-entry-combined-chart-artist-identity). Actual Matplotlib captures, no drawing dependencies. |
 | Verify a delivered CSV join without pandas | [**DigitWitness**](https://github.com/aevumworks/digitwitness) · [CSV source-pair trial](QUICKSTART-VERIFICATION.md#thirty-fourth-entry-join-csv-source-identity). Preserves leading zeros and distinguishes null from empty; detects wrong rows even when counts agree. |
+| Check whether a research bundle is reproducible before delivery | [**Research delivery gate**](QUICKSTART-VERIFICATION.md#forty-second-entry-research-delivery-gate) · one ZIP, twelve offline verdicts across notebook, resampling and artifact evidence. |
 | Audit a score or ranking before trusting a result | [**RankLineage**](https://github.com/aevumworks/ranklineage) · [Exact binary-mask scoring](https://github.com/aevumworks/ranklineage/blob/03a53171fcd567d9e1d37acb2fe68f1c92ab16b0/BINARY-MASK-SCORE.md): pinned truth, strict image IDs and streaming RLE. No model run. [Shared-start versus independent rank trial](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验). [Quantization selection trial](QUICKSTART-VERIFICATION.md#twenty-first-entry-quantized-ranking). [Statistical evidence trial](QUICKSTART-VERIFICATION.md#twenty-second-entry-statistical-evidence). |
 
 这些是可直接复现的开发工具。先从一个问题开始，不必阅读全部实验。已下载 ZIP 却不记得对应哪个试验，可用 `python -S -B verify_trial.py --identify 文件.zip` 识别精确版本，不解压、不执行。
@@ -34,9 +35,9 @@ Already have several downloaded source ZIPs? Inventory just that folder without 
 python -S -B verify_trial.py --inventory ./downloaded-trials --require-trial packreceipt --require-trial digitwitness-duration-unit
 ```
 
-The receipt reports matching trial names, duplicate copies, unknown archives and missing requested trials. It never runs a trial automatically. [Inventory guide and real archive evidence](QUICKSTART-INVENTORY.md). For explicit group execution, see [the selected trial-set receipt](QUICKSTART-TRIAL-SET.md) and the 41-entry local replay.
+The receipt reports matching trial names, duplicate copies, unknown archives and missing requested trials. It never runs a trial automatically. [Inventory guide and real archive evidence](QUICKSTART-INVENTORY.md). For explicit group execution, see [the selected trial-set receipt](QUICKSTART-TRIAL-SET.md) and the 42-entry local replay.
 
-[**41 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
+[**42 verified source-ZIP entry points · 固定源码一键复验**](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验)
 · [Complete tool catalog · 全部工具与实际复现](TOOL-CATALOG.md)
 · [Research evidence · 研究记录](RESEARCH.md).
 

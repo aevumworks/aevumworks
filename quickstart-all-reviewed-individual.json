@@ -1,5 +1,5 @@
 {
-  "matching": 41,
+  "matching": 42,
   "rows": [
     {
       "result_sha256": "664c0c97eb6c4c1ea54e9f39383aa0bbac0a2b2d161dc8baecb90fca9a64adee",
@@ -194,6 +194,12 @@
       "trial": "packreceipt-ownership"
     },
     {
+      "result_sha256": "d06bfd9f3da6befac823b056b557f5bb844b18f9f3d51040e9509d31be1f77dc",
+      "source_unchanged": true,
+      "status": "match",
+      "trial": "packreceipt-research-delivery"
+    },
+    {
       "result_sha256": "3cc60cd56033fed5c92da95251628cfcb48a3dc9c6b7bcf9c9ed36a2ce64dc4c",
       "source_unchanged": true,
       "status": "match",
@@ -247,7 +253,5 @@
       "status": "match",
       "trial": "ranklineage-unit-invariance"
     }
-  ],
-  "trials": 41,
-  "unchanged": 41
+  ]
 }

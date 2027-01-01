@@ -1,6 +1,6 @@
 # Know which exact source-ZIP trials you already have
 
-The 41 source-ZIP entry points are independently pinned. Downloads can be renamed, duplicated or be the wrong snapshot. Instead of invoking Python on each guessed file, inventory a single explicitly selected, quiet folder:
+The 42 source-ZIP entry points are independently pinned. Downloads can be renamed, duplicated or be the wrong snapshot. Instead of invoking Python on each guessed file, inventory a single explicitly selected, quiet folder:
 
 ```sh
 python -S -B verify_trial.py --inventory ./downloaded-trials

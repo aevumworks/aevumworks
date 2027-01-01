@@ -1,6 +1,6 @@
 {
-  "bytes": 23379188,
-  "matched": 41,
+  "bytes": 24417744,
+  "matched": 42,
   "rows": [
     {
       "bytes": 925650,
@@ -195,6 +195,12 @@
       "trial": "packreceipt-ownership"
     },
     {
+      "bytes": 1038556,
+      "matched": true,
+      "sha256": "38d339bb1d26922239e15d1a144092c40d7baf2ea27517291effcfbeebb836ad",
+      "trial": "packreceipt-research-delivery"
+    },
+    {
       "bytes": 288293,
       "matched": true,
       "sha256": "857808a7414fa499ca8c4342cc6d021098efae6cdc1f18960752aef120796827",
@@ -248,6 +254,5 @@
       "sha256": "b6f1f4e51d64fd97877f34face2d58b864affcd3202d428b30ab2d9f508d5000",
       "trial": "ranklineage-unit-invariance"
     }
-  ],
-  "trials": 41
+  ]
 }

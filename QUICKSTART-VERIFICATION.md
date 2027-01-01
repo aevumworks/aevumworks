@@ -102,6 +102,7 @@ The projects are development source, not new released packages.
 
 | Problem | Pinned ZIP | Run with the downloaded archive path |
 | --- | --- | --- |
+| Research bundle bytes match despite stale computation or repeated random draw blocks | [Research delivery ZIP](https://github.com/aevumworks/packreceipt/archive/9ef762962c16e89213542ad174ebaae9c31280e3.zip) | `python -S -B verify_trial.py packreceipt-research-delivery packreceipt.zip` |
 | Cancelled audio generation overwrites the last complete WAV | [CadenceWitness staged-PCM ZIP](https://github.com/aevumworks/cadencewitness/archive/92d70500202b5b49ac8a9f23defa2e981ca22cd5.zip) | `python -S -B verify_trial.py cadencewitness-staged-pcm cadencewitness.zip` |
 | Histogram counts agree but stacked bars move or invert | [DigitWitness stacked-histogram ZIP](https://github.com/aevumworks/digitwitness/archive/3e00d081789c6874d192313fce87d521cb05a65b.zip) | `python -S -B verify_trial.py digitwitness-stacked-histogram digitwitness.zip` |
 | Feature units change fitted rank or held-out predictions | [RankLineage unit-invariance ZIP](https://github.com/aevumworks/ranklineage/archive/8f0855f93b63091a23bfb33db691764c2fd322a4.zip) | `python -S -B verify_trial.py ranklineage-unit-invariance ranklineage.zip` |
@@ -555,3 +556,27 @@ see [photo/XMP pair receiver](https://github.com/aevumworks/batchreceipt/blob/04
 and [HTML fragment receiver](https://github.com/aevumworks/batchreceipt/blob/041fc8fffbc3eb1cdb802b9bfe11460249a3c624/examples/HTML-FRAGMENT-RECEIPT.md).
 
 The earlier two-boundary trial remains reproducible at [profile commit 3c92c91](https://github.com/aevumworks/aevumworks/tree/3c92c9171c147a9b51b289448fe94c02fff5e7d9).
+
+
+## Forty-second entry: research delivery gate
+
+One source ZIP combines independently approved notebook dependency/output
+evidence, distinct resampling-block receipts and byte delivery. No
+installation, account, model or automatic network access is required.
+
+Download the [fixed source ZIP](https://github.com/aevumworks/packreceipt/archive/9ef762962c16e89213542ad174ebaae9c31280e3.zip)
+and run from this profile repository:
+
+```sh
+python -S -B verify_trial.py packreceipt-research-delivery packreceipt.zip
+```
+
+Archive SHA-256: `38d339bb1d26922239e15d1a144092c40d7baf2ea27517291effcfbeebb836ad`.
+The pinned source includes the original MIT companion snapshots with
+their license notices. Twelve actual subprocess verdicts: one correct
+bundle, nine mismatched/missing-evidence cases and two invalid pins.
+Three wrong bundles are intentionally frozen after the mistake:
+their byte manifests match but independent acceptance refuses them.
+This is synthetic evidence, not a proof of reproducibility of arbitrary
+notebooks or statistical independence. Read [the tool guide](https://github.com/aevumworks/PackReceipt/blob/9ef762962c16e89213542ad174ebaae9c31280e3/examples/RESEARCH-DELIVERY-GATE.md).
+[Recorded independent result](quickstart-research-delivery-replay.json).

@@ -221,7 +221,39 @@ assert snapshot(timedemo)==timed_before
 print(json.dumps({"photos":photos,"html_links":links,"photo_capture_times":times,"source_fixtures_unchanged":True,"native_pandoc_runs_this_trial":0,"native_photo_encodes_this_trial":0}))
 """
 
+RESEARCH_DELIVERY_TRIAL_PROGRAM = r"""
+import json, subprocess, sys
+result=subprocess.run([sys.executable,"-E","-S","-B","-m","examples.research_delivery_trial"],capture_output=True,timeout=90)
+if result.returncode!=0:raise RuntimeError("research gate trial unavailable")
+print(json.dumps({"cases":json.loads(result.stdout)}))
+"""
+
+def _research_case(name,code,approved=True,received=True,delivery=True,notebook=True,draws=True):
+    if code==2:return {"scenario":name,"exit":code}
+    return {"scenario":name,"exit":code,"gates":{"approved_roster":approved,
+        "received_roster":received,"delivery_matches":delivery,
+        "notebook_evidence_matches":notebook,"draw_blocks_distinct":draws}}
+
 CATALOG={
+    "packreceipt-research-delivery":{
+        "repository":"packreceipt","commit":"9ef762962c16e89213542ad174ebaae9c31280e3",
+        "sha256":"38d339bb1d26922239e15d1a144092c40d7baf2ea27517291effcfbeebb836ad",
+        "args":["-c",RESEARCH_DELIVERY_TRIAL_PROGRAM],
+        "expect":{"cases":[
+            _research_case("valid",0),
+            _research_case("wrong_contract_pin",2),
+            _research_case("wrong_companion_source",2),
+            _research_case("stale_notebook",1,delivery=False,notebook=False),
+            _research_case("repeated_draws",1,delivery=False,draws=False),
+            _research_case("changed_attachment",1,delivery=False),
+            _research_case("missing_result",1,received=False,delivery=False),
+            _research_case("missing_notebook",1,received=False,delivery=False,notebook=False),
+            _research_case("missing_samples",1,received=False,delivery=False,draws=False),
+            _research_case("stale_before_freeze",1,notebook=False),
+            _research_case("repeated_before_freeze",1,draws=False),
+            _research_case("missing_before_freeze",1,approved=False,received=False),
+        ]},
+    },
     "batchreceipt-personal-archive":{
         "repository":"batchreceipt","commit":"041fc8fffbc3eb1cdb802b9bfe11460249a3c624",
         "sha256":"a21b1c1f026016f2020030947d33b1f46c295597a3e4dc5d980eadccb075f4cd",
@@ -748,6 +780,7 @@ CATALOG={
     },
 }
 PROBLEMS={
+    "packreceipt-research-delivery":"A faithfully frozen research bundle contains stale notebook output, repeated random draw blocks or missing artifacts",
     "batchreceipt-personal-archive":"Original photo bytes or pixels survive but timestamps, XMP pairing or archived document links silently change",
     "digitwitness-duration-unit":"The same two-hour duration becomes 7.2 rather than 7200000 milliseconds",
     "ranklineage-exact-endpoint":"An orthogonal residual alone accepts incorrect full least-squares predictions",

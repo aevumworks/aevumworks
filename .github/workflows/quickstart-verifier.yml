@@ -6,6 +6,7 @@ on:
       - "verify_trial.py"
       - "test_verify_trial.py"
       - "quickstart-personal-archive-replay.json"
+      - "quickstart-research-delivery-replay.json"
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
@@ -27,6 +28,7 @@ on:
       - "verify_trial.py"
       - "test_verify_trial.py"
       - "quickstart-personal-archive-replay.json"
+      - "quickstart-research-delivery-replay.json"
       - "quickstart-batch-roster-replay.json"
       - "quickstart-multipart-scope-replay.json"
       - "quickstart-qdq-replay.json"
@@ -210,3 +212,11 @@ jobs:
           python -S -B verify_trial.py --identify personal-archive.zip > archive-id.json
           python -S -B verify_trial.py batchreceipt-personal-archive personal-archive.zip > archive-review.json
           python -c "import json; assert json.load(open('archive-review.json', encoding='utf-8-sig')) == json.load(open('quickstart-personal-archive-replay.json'))"
+
+      - name: Verify research delivery source ZIP
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 https://codeload.github.com/aevumworks/packreceipt/zip/9ef762962c16e89213542ad174ebaae9c31280e3 -o research-delivery.zip
+          python -S -B verify_trial.py --identify research-delivery.zip > research-id.json
+          python -S -B verify_trial.py packreceipt-research-delivery research-delivery.zip > research-review.json
+          python -c "import json; assert json.load(open('research-review.json', encoding='utf-8-sig')) == json.load(open('quickstart-research-delivery-replay.json'))"

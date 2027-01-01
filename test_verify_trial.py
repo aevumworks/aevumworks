@@ -214,8 +214,21 @@ class TrialTests(unittest.TestCase):
         self.assertTrue(e["source_fixtures_unchanged"])
         self.assertEqual(e["native_pandoc_runs_this_trial"],0)
 
+    def test_research_delivery_keeps_independent_gates(self):
+        rows=verify_trial.CATALOG["packreceipt-research-delivery"]["expect"]["cases"]
+        self.assertEqual(len(rows),12)
+        self.assertEqual([x["exit"] for x in rows].count(0),1)
+        self.assertEqual([x["exit"] for x in rows].count(1),9)
+        self.assertEqual([x["exit"] for x in rows].count(2),2)
+        by_name={r["scenario"]:r for r in rows}
+        for name,key in (("stale_before_freeze","notebook_evidence_matches"),
+                         ("repeated_before_freeze","draw_blocks_distinct"),
+                         ("missing_before_freeze","received_roster")):
+            self.assertTrue(by_name[name]["gates"]["delivery_matches"])
+            self.assertFalse(by_name[name]["gates"][key])
+
     def test_catalog_is_explicit(self):
-        self.assertEqual(set(verify_trial.CATALOG),{"batchreceipt-personal-archive","digitwitness-duration-unit","ranklineage-exact-endpoint","byteboundary-token-ids","batchreceipt-docx-controls","ranklineage-parameter-grid","digitwitness-visual-chart","digitwitness-csv-left-join","cadencewitness-staged-pcm","digitwitness-stacked-histogram","ranklineage-unit-invariance","digitwitness-literal-replace","digitwitness-group-join","ranklineage-percentage-error","handoffcut-joint-components","digitwitness-json-enum","byteboundary-normalization-span","cadencewitness-wav-delivery","handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
+        self.assertEqual(set(verify_trial.CATALOG),{"packreceipt-research-delivery","batchreceipt-personal-archive","digitwitness-duration-unit","ranklineage-exact-endpoint","byteboundary-token-ids","batchreceipt-docx-controls","ranklineage-parameter-grid","digitwitness-visual-chart","digitwitness-csv-left-join","cadencewitness-staged-pcm","digitwitness-stacked-histogram","ranklineage-unit-invariance","digitwitness-literal-replace","digitwitness-group-join","ranklineage-percentage-error","handoffcut-joint-components","digitwitness-json-enum","byteboundary-normalization-span","cadencewitness-wav-delivery","handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
         for entry in verify_trial.CATALOG.values():
             self.assertRegex(entry["commit"],"[a-f0-9]{40}")
             self.assertRegex(entry["sha256"],"[a-f0-9]{64}")
