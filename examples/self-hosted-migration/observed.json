@@ -1,0 +1,208 @@
+{
+  "cases": [
+    {
+      "case": "both_ok",
+      "exit_code": 0,
+      "scope": "saved storage declarations and one selected scalar column of separate settled snapshots only",
+      "selected_data": {
+        "receipt": {
+          "changed_rows": 0,
+          "expected_rows": 2,
+          "extra_rows": 0,
+          "matches": true,
+          "missing_rows": 0,
+          "received_rows": 2
+        },
+        "status": "match"
+      },
+      "status": "match",
+      "storage": {
+        "receipt": {
+          "added_mounts": 0,
+          "approved_mounts": 1,
+          "endpoint_changes": 0,
+          "exit_code": 0,
+          "matches": true,
+          "missing_mounts": 0,
+          "read_only_changes": 0,
+          "received_mounts": 1,
+          "scope": "saved resolved Linux mount declarations only; not live data, volume existence, mount permissions or backup validation",
+          "status": "match",
+          "volume_policy_changes": 0
+        },
+        "status": "match"
+      }
+    },
+    {
+      "case": "different_volume",
+      "exit_code": 1,
+      "scope": "saved storage declarations and one selected scalar column of separate settled snapshots only",
+      "selected_data": {
+        "receipt": {
+          "changed_rows": 0,
+          "expected_rows": 2,
+          "extra_rows": 0,
+          "matches": true,
+          "missing_rows": 0,
+          "received_rows": 2
+        },
+        "status": "match"
+      },
+      "status": "mismatch",
+      "storage": {
+        "receipt": {
+          "added_mounts": 0,
+          "approved_mounts": 1,
+          "endpoint_changes": 1,
+          "exit_code": 1,
+          "matches": false,
+          "missing_mounts": 0,
+          "read_only_changes": 0,
+          "received_mounts": 1,
+          "scope": "saved resolved Linux mount declarations only; not live data, volume existence, mount permissions or backup validation",
+          "status": "mismatch",
+          "volume_policy_changes": 0
+        },
+        "status": "mismatch"
+      }
+    },
+    {
+      "case": "stale_snapshot",
+      "exit_code": 1,
+      "scope": "saved storage declarations and one selected scalar column of separate settled snapshots only",
+      "selected_data": {
+        "receipt": {
+          "changed_rows": 1,
+          "expected_rows": 2,
+          "extra_rows": 0,
+          "matches": false,
+          "missing_rows": 0,
+          "received_rows": 2
+        },
+        "status": "mismatch"
+      },
+      "status": "mismatch",
+      "storage": {
+        "receipt": {
+          "added_mounts": 0,
+          "approved_mounts": 1,
+          "endpoint_changes": 0,
+          "exit_code": 0,
+          "matches": true,
+          "missing_mounts": 0,
+          "read_only_changes": 0,
+          "received_mounts": 1,
+          "scope": "saved resolved Linux mount declarations only; not live data, volume existence, mount permissions or backup validation",
+          "status": "match",
+          "volume_policy_changes": 0
+        },
+        "status": "match"
+      }
+    },
+    {
+      "case": "both_wrong",
+      "exit_code": 1,
+      "scope": "saved storage declarations and one selected scalar column of separate settled snapshots only",
+      "selected_data": {
+        "receipt": {
+          "changed_rows": 1,
+          "expected_rows": 2,
+          "extra_rows": 0,
+          "matches": false,
+          "missing_rows": 0,
+          "received_rows": 2
+        },
+        "status": "mismatch"
+      },
+      "status": "mismatch",
+      "storage": {
+        "receipt": {
+          "added_mounts": 0,
+          "approved_mounts": 1,
+          "endpoint_changes": 1,
+          "exit_code": 1,
+          "matches": false,
+          "missing_mounts": 0,
+          "read_only_changes": 0,
+          "received_mounts": 1,
+          "scope": "saved resolved Linux mount declarations only; not live data, volume existence, mount permissions or backup validation",
+          "status": "mismatch",
+          "volume_policy_changes": 0
+        },
+        "status": "mismatch"
+      }
+    },
+    {
+      "case": "wrong_config_pin",
+      "exit_code": 2,
+      "scope": "saved storage declarations and one selected scalar column of separate settled snapshots only",
+      "selected_data": {
+        "receipt": {
+          "changed_rows": 1,
+          "expected_rows": 2,
+          "extra_rows": 0,
+          "matches": false,
+          "missing_rows": 0,
+          "received_rows": 2
+        },
+        "status": "mismatch"
+      },
+      "status": "unavailable",
+      "storage": {
+        "status": "unavailable"
+      }
+    },
+    {
+      "case": "wrong_db_pin",
+      "exit_code": 2,
+      "scope": "saved storage declarations and one selected scalar column of separate settled snapshots only",
+      "selected_data": {
+        "status": "unavailable"
+      },
+      "status": "unavailable",
+      "storage": {
+        "receipt": {
+          "added_mounts": 0,
+          "approved_mounts": 1,
+          "endpoint_changes": 1,
+          "exit_code": 1,
+          "matches": false,
+          "missing_mounts": 0,
+          "read_only_changes": 0,
+          "received_mounts": 1,
+          "scope": "saved resolved Linux mount declarations only; not live data, volume existence, mount permissions or backup validation",
+          "status": "mismatch",
+          "volume_policy_changes": 0
+        },
+        "status": "mismatch"
+      }
+    },
+    {
+      "case": "unsettled_snapshot",
+      "exit_code": 2,
+      "scope": "saved storage declarations and one selected scalar column of separate settled snapshots only",
+      "selected_data": {
+        "status": "unavailable"
+      },
+      "status": "unavailable",
+      "storage": {
+        "receipt": {
+          "added_mounts": 0,
+          "approved_mounts": 1,
+          "endpoint_changes": 0,
+          "exit_code": 0,
+          "matches": true,
+          "missing_mounts": 0,
+          "read_only_changes": 0,
+          "received_mounts": 1,
+          "scope": "saved resolved Linux mount declarations only; not live data, volume existence, mount permissions or backup validation",
+          "status": "match",
+          "volume_policy_changes": 0
+        },
+        "status": "match"
+      }
+    }
+  ],
+  "demo_ok": true,
+  "note": "both successful checks are required, but not sufficient for a full restore"
+}

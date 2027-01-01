@@ -1,0 +1,1 @@
+{"binary_sha256": "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359", "captures": [{"case": "personal", "sha256": "b5afa6096587ac5c6b09e772c2f12e586c26bc26274f30140ceea98f7729a0bb"}, {"case": "restored", "sha256": "d05d38eeb374fcad0ad59ee3db17ae00aa336e86a567396b7ff06fee31cd418f"}], "compose": "v5.8.1"}

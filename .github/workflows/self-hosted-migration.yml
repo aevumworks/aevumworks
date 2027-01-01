@@ -1,0 +1,37 @@
+name: Self-hosted application migration receipt
+on:
+  push:
+    paths: ['.github/workflows/self-hosted-migration.yml','examples/self-hosted-migration/**','examples/sqlite-restore-delivery/check.py','.gitattributes']
+  pull_request:
+    paths: ['.github/workflows/self-hosted-migration.yml','examples/self-hosted-migration/**','examples/sqlite-restore-delivery/check.py','.gitattributes']
+permissions:
+  contents: read
+jobs:
+  migration:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 45 https://codeload.github.com/aevumworks/packreceipt/zip/45390a91cd9f288dad5b75ccaede803c60e5020c -o packreceipt.zip
+          curl -fLsS --retry 2 --max-time 45 https://codeload.github.com/aevumworks/digitwitness/zip/419ff7d0f2f82e96c8362abb75b542ebb1335be5 -o digitwitness.zip
+          python -S -B examples/self-hosted-migration/gate.py packreceipt.zip digitwitness.zip --demo > actual.json
+          python -S -B -c "import json; assert json.load(open('actual.json',encoding='utf-8-sig'))==json.load(open('examples/self-hosted-migration/observed.json'))"
+      - if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          curl -fLsS --retry 2 --max-time 60 --max-filesize 134217728 https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64 -o "$RUNNER_TEMP/docker-compose"
+          echo "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359  $RUNNER_TEMP/docker-compose" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/docker-compose"
+          python -S -B examples/self-hosted-migration/capture_configs.py "$RUNNER_TEMP/docker-compose" > actual-configs.json
+          cmp actual-configs.json examples/self-hosted-migration/compose-capture.json

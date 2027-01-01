@@ -1,0 +1,1 @@
+{"services":{"archive":{"image":"example.invalid/archive:1","volumes":[{"type":"volume","source":"data","target":"/srv/data"}]}},"volumes":{"data":{}}}

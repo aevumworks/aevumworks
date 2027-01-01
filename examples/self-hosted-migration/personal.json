@@ -1,0 +1,31 @@
+{
+  "name": "personal",
+  "networks": {
+    "default": {
+      "name": "personal_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "archive": {
+      "command": null,
+      "entrypoint": null,
+      "image": "example.invalid/archive:1",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "data",
+          "target": "/srv/data"
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "data": {
+      "name": "personal_data"
+    }
+  }
+}

@@ -4,3 +4,5 @@ examples/packreceipt-mode-action/approved.json text eol=lf
 examples/packreceipt-mode-action/mode-contract.json text eol=lf
 examples/agent-branch-delivery/*.json text eol=lf
 examples/pip-target-delivery/approved.json text eol=lf
+examples/self-hosted-migration/personal.json text eol=lf
+examples/self-hosted-migration/restored.json text eol=lf
