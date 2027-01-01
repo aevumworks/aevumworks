@@ -1,5 +1,7 @@
 # Start with a real problem · 从一个真实问题开始
 
+**Just identify already-downloaded ZIPs?** Open the [offline archive inspector](https://github.com/aevumworks/aevumworks/blob/433718158fab4745ac8543de84437909acbcfcc6/trial-inspector.html) (click Download raw file, then open the saved HTML in your browser). All processing stays local. [Browser evidence and limits](TRIAL-INSPECTOR-DEVELOPMENT.md). A match identifies bytes; it does not run or verify trial results.
+
 Choose **one** row. Download its pinned source ZIP and [verify_trial.py](verify_trial.py) from this profile. No installation or account; these five trials need only Python 3.10+ on the documented local runtime.
 
 | Your job | Trial ZIP | Local run time* | What it catches |

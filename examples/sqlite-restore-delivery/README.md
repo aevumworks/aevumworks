@@ -62,3 +62,33 @@ database, approved ordinary tables, explicit FK declarations, and one
 selected scalar column plus separate AUTOINCREMENT table history; no claim of complete schema, row content,
 transaction, security, or backup certification. A changed unselected
 column may pass the scalar gate.
+
+
+## Committed WAL state: a separate practical check
+
+For a live SQLite app, copying just the main database file is not a reliable
+backup: the [SQLite WAL documentation](https://sqlite.org/wal.html) explains
+that committed state may still reside in the WAL. Prefer the supported
+[online backup API](https://sqlite.org/backup.html) or
+[transactional VACUUM INTO](https://sqlite.org/lang_vacuum.html) to create a
+**new** snapshot. Do not separate a real app's WAL from its database.
+
+Run the native synthetic replay with the same pinned DigitWitness ZIP above:
+
+```sh
+python -S -B examples/sqlite-restore-delivery/wal_snapshot_replay.py digitwitness.zip
+```
+
+The trial makes five fictional committed database states and uses three
+native copy methods (including an intentionally incomplete main-file-only
+control). It settles only the newly created disposable copies, checks
+integrity, then independently checks approved keys and selected text using
+the pinned receipt in normal and optimized Python: **30 actual CLI checks**.
+All 30 integrity checks pass; six incomplete-copy results are rejected
+(three distinct committed states, tested twice). Two of those three retain
+the exact row count while losing revised data or a replacement key.
+Both supported native snapshot methods pass all five states in both
+interpreter modes. Checkpointed/no-change controls also pass. See
+[observed results](wal-observed.json). This is not a real app backup or a
+universal consistency guarantee for concurrent writes; all source and
+candidate data were invented, and the receipt did not modify reviewed copies.

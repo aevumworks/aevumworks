@@ -22,7 +22,4 @@ python -B test_trial_inspector_browser.py . /path/to/verified-source-zips
 Observed locally: all 43 independently downloaded known archives
 (25,494,639 bytes) matched using actual Node Web Crypto and synthetic DOM
 controls. Renamed duplicates, changed bytes, oversized files and an excessive
-selection were differentiated. This was not a real browser test: the local
-Chromium binary was missing and the official browser download was unavailable.
-The hosted browser replay is a separate required check before highlighting this
-interface as a user-facing entry. No account, API or model calls are needed.
+selection were differentiated. The initial local test was not a real browser test. A separate [hosted Chrome replay](https://github.com/aevumworks/aevumworks/actions/runs/53090320874) passed in Chrome Headless Shell 151.0.7922.34 at a 360px viewport: 3 actual pinned archives (1,728,226 bytes), three exact matches, duplicate/changed/empty controls, no JavaScript errors and zero external page requests. The first CI attempt failed because the test used a JavaScript string wait rejected by the page CSP; the fixed test used locator assertions without changing the CSP. This was not a test on a physical phone. No account, API or model calls are needed.

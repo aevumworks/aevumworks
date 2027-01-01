@@ -31,7 +31,7 @@ counterexamples instead of a successful exit code alone.
 | Audit a score or ranking before trusting a result | [**RankLineage**](https://github.com/aevumworks/ranklineage) · [Exact binary-mask scoring](https://github.com/aevumworks/ranklineage/blob/03a53171fcd567d9e1d37acb2fe68f1c92ab16b0/BINARY-MASK-SCORE.md): pinned truth, strict image IDs and streaming RLE. No model run. [Shared-start versus independent rank trial](QUICKSTART-VERIFICATION.md#verified-zip-entry-points--固定源码一键复验). [Quantization selection trial](QUICKSTART-VERIFICATION.md#twenty-first-entry-quantized-ranking). [Statistical evidence trial](QUICKSTART-VERIFICATION.md#twenty-second-entry-statistical-evidence). |
 
 这些是可直接复现的开发工具。先从一个问题开始，不必阅读全部实验。已下载 ZIP 却不记得对应哪个试验，可用 `python -S -B verify_trial.py --identify 文件.zip` 识别精确版本，不解压、不执行。
-Already have several downloaded source ZIPs? Inventory just that folder without extracting, downloading or executing anything:
+Already have several downloaded source ZIPs? [**Open the offline visual archive inspector**](https://github.com/aevumworks/aevumworks/blob/433718158fab4745ac8543de84437909acbcfcc6/trial-inspector.html) (download the raw HTML file and open locally). It identifies selected ZIPs without extracting, uploading or executing; [browser evidence](TRIAL-INSPECTOR-DEVELOPMENT.md). Or inventory a folder with Python:
 
 ```sh
 python -S -B verify_trial.py --inventory ./downloaded-trials --require-trial packreceipt --require-trial digitwitness-duration-unit

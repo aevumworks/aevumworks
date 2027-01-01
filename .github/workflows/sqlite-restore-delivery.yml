@@ -36,3 +36,8 @@ jobs:
         run: |
           python -S -B examples/sqlite-restore-delivery/check.py packreceipt.zip digitwitness.zip > actual.json
           python -S -B -c "import json; a=json.load(open('actual.json',encoding='utf-8')); b=json.load(open('examples/sqlite-restore-delivery/observed.json',encoding='utf-8')); raise SystemExit(0 if a==b else 1)"
+      - name: Independently validate committed WAL snapshot delivery
+        shell: bash
+        run: |
+          python -S -B examples/sqlite-restore-delivery/wal_snapshot_replay.py digitwitness.zip > wal-actual.json
+          python -S -B -c "import json; a=json.load(open('wal-actual.json',encoding='utf-8')); b=json.load(open('examples/sqlite-restore-delivery/wal-observed.json',encoding='utf-8')); raise SystemExit(0 if a==b else 1)"

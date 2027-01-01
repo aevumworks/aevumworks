@@ -20,3 +20,7 @@ Download the three fixed ZIPs shown by `--describe packreceipt`, `--describe dig
 ```sh
 python -S -B inventory_replay.py ./downloaded-trials
 ```
+
+## Local visual alternative
+
+[Download the pinned standalone HTML](https://github.com/aevumworks/aevumworks/blob/433718158fab4745ac8543de84437909acbcfcc6/trial-inspector.html) using GitHub Download raw file, then open it locally. Browser file selection is explicit and does not scan folders automatically; the 43 reviewed SHA-256 pins match the Python catalog. No archive extraction or execution. [Evidence and limits](TRIAL-INSPECTOR-DEVELOPMENT.md).
