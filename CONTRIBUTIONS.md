@@ -97,7 +97,7 @@ The maintainer merged and acknowledged all three on December 23. On December 25,
 
 ### NekoLattice · Desktop localization
 
-[NekoLattice #298](https://github.com/Hisakazu333/NekoLattice/pull/298) translated the offline workspace hint; [#299](https://github.com/Hisakazu333/NekoLattice/pull/299) preserved the language preference when local storage was unavailable. Both merged into `develop`.
+[NekoLattice #298](https://github.com/Hisakazu333/NekoLattice/pull/298) translated the offline workspace hint; [#299](https://github.com/Hisakazu333/NekoLattice/pull/299) preserved the language preference when local storage was unavailable. Both merged into `develop`. Both merge commits are in the ancestry of the December 31 [v0.2.1 release](https://github.com/Hisakazu333/NekoLattice/releases/tag/v0.2.1) ([#298 comparison](https://github.com/Hisakazu333/NekoLattice/compare/1f3a731073565ac202bcc85a6f20bdb18a5919d7...v0.2.1), [#299 comparison](https://github.com/Hisakazu333/NekoLattice/compare/9a1c2ec8c4b9cb7f50142b6033e265faa1c03c1f...v0.2.1)). On January 2, 2027, the [pinned locale helper replay](examples/nekolattice-locale-release/README.md) passed 32 preference/storage controls, including a secondary zh-HK preference when storage reads are blocked. The original #298 offline-banner component was removed by a later refactor; no unchanged UI, installed-app replay or complete Traditional Chinese localization is claimed.
 
 ### Python QRCode · SVG command-line output
 
