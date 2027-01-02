@@ -43,4 +43,6 @@ For local model deployment, try the [fixed model-input ZIP](https://github.com/a
 
 **Ready queue to accepted artifact.** [Try the combined local task-delivery gate](examples/agent-ready-delivery/README.md). Six fictional end-to-end scenarios check a pinned plan, artifact and graph revision before advancing a successor. No packages or actual dispatch; separate from the 43-entry source registry.
 
+**Two tiny research trials, one verifier.** [Gemini content boundary and integer classifier CSV](COMPACT-TRIALS.md): download either fixed compact ZIP and verify the expected receipt without installing either SDK. Separate from the 43 source archives.
+
 For the complete catalog use [43 verified trials](QUICKSTART-VERIFICATION.md), or discover exact pins and commands locally with `python -S -B verify_trial.py --describe TRIAL_NAME`. Nothing downloads or executes automatically. To measure your own explicitly selected group, see [timed trial-set runner](QUICKSTART-TRIAL-SET.md). These are synthetic validation fixtures, not evidence of production success or actual adoption.

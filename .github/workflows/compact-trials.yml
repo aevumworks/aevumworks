@@ -1,0 +1,28 @@
+name: Compact captured trial verification
+on:
+  push:
+    paths: ['verify_compact_trial.py','test_verify_compact_trial.py','COMPACT-TRIALS.md','.github/workflows/compact-trials.yml']
+  pull_request:
+    paths: ['verify_compact_trial.py','test_verify_compact_trial.py','COMPACT-TRIALS.md','.github/workflows/compact-trials.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_verify_compact_trial
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/aevumworks/handoffcut/4fab937e7057c49cfb78ec3d2f33fe815b8cb83a/examples/gemini-content-trial/gemini-content-trial.zip -o gemini.zip
+          curl -fsSL https://raw.githubusercontent.com/aevumworks/digitwitness/0c12cd9a04e858e08688cd21ca67556adcc4c0d0/examples/classifier-file-trial/classifier-file-trial.zip -o classifier.zip
+          python -S -B verify_compact_trial.py gemini-content gemini.zip
+          python -S -B verify_compact_trial.py classifier-csv classifier.zip
+          ! python -S -B verify_compact_trial.py classifier-csv gemini.zip
+          printf x >> classifier.zip
+          ! python -S -B verify_compact_trial.py classifier-csv classifier.zip
