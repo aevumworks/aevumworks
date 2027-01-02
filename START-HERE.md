@@ -41,4 +41,6 @@ For local model deployment, try the [fixed model-input ZIP](https://github.com/a
 
 **Check declared causal AI outputs offline.** [Download the 16 KB three-control kit](examples/portable-causal-prefix/causal-prefix-kit.zip), extract it and run `python -S -B try_causal_prefix.py`. Captured native ONNX outputs distinguish changed prefixes from inconclusive constant outputs. [Guide and checksum](examples/portable-causal-prefix/README.md). Separate from the source registry.
 
+**Ready queue to accepted artifact.** [Try the combined local task-delivery gate](examples/agent-ready-delivery/README.md). Six fictional end-to-end scenarios check a pinned plan, artifact and graph revision before advancing a successor. No packages or actual dispatch; separate from the 43-entry source registry.
+
 For the complete catalog use [43 verified trials](QUICKSTART-VERIFICATION.md), or discover exact pins and commands locally with `python -S -B verify_trial.py --describe TRIAL_NAME`. Nothing downloads or executes automatically. To measure your own explicitly selected group, see [timed trial-set runner](QUICKSTART-TRIAL-SET.md). These are synthetic validation fixtures, not evidence of production success or actual adoption.

@@ -1,0 +1,83 @@
+{
+  "accepted_close_count": 1,
+  "actual_dispatch": false,
+  "cases": [
+    {
+      "artifact_gate": 0,
+      "case": "exact",
+      "commit": 0,
+      "fresh_gate": 0,
+      "prior_plan_after_close": 1,
+      "ready_gate": 0,
+      "ready_ids": [
+        "review",
+        "independent"
+      ],
+      "revision": 1
+    },
+    {
+      "artifact_gate": 1,
+      "case": "missing",
+      "commit": null,
+      "fresh_gate": 0,
+      "prior_plan_after_close": null,
+      "ready_gate": 0,
+      "ready_ids": [
+        "report",
+        "independent"
+      ],
+      "revision": 0
+    },
+    {
+      "artifact_gate": 1,
+      "case": "wrong_bytes",
+      "commit": null,
+      "fresh_gate": 0,
+      "prior_plan_after_close": null,
+      "ready_gate": 0,
+      "ready_ids": [
+        "report",
+        "independent"
+      ],
+      "revision": 0
+    },
+    {
+      "artifact_gate": null,
+      "case": "changed_plan",
+      "commit": null,
+      "fresh_gate": 0,
+      "prior_plan_after_close": null,
+      "ready_gate": 1,
+      "ready_ids": [
+        "report",
+        "independent"
+      ],
+      "revision": 0
+    },
+    {
+      "artifact_gate": null,
+      "case": "stale_revision",
+      "commit": null,
+      "fresh_gate": 0,
+      "prior_plan_after_close": null,
+      "ready_gate": 1,
+      "ready_ids": [
+        "independent"
+      ],
+      "revision": 1
+    },
+    {
+      "artifact_gate": 0,
+      "case": "race_after_artifact",
+      "commit": 1,
+      "fresh_gate": 0,
+      "prior_plan_after_close": null,
+      "ready_gate": 0,
+      "ready_ids": [
+        "independent"
+      ],
+      "revision": 1
+    }
+  ],
+  "stage_bytes_unchanged": true
+}

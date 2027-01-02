@@ -1,0 +1,29 @@
+name: Pinned ready queue and artifact delivery acceptance
+on:
+  push:
+    paths: ['examples/agent-ready-delivery/**','examples/sqlite-restore-delivery/check.py','.github/workflows/agent-ready-delivery.yml']
+  pull_request:
+    paths: ['examples/agent-ready-delivery/**','examples/sqlite-restore-delivery/check.py','.github/workflows/agent-ready-delivery.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - shell: bash
+        run: |
+          curl -fsSL --retry 2 --max-time 60 https://codeload.github.com/aevumworks/batchreceipt/zip/e4578d28fd94b1450baedabc3699272048d4879f -o batch.zip
+          curl -fsSL --retry 2 --max-time 60 https://codeload.github.com/aevumworks/handoffcut/zip/ae7d5eb96a509e3353b159e33d3267b88c0daa2a -o handoff.zip
+          python -S -B examples/agent-ready-delivery/check.py batch.zip handoff.zip > actual.json
+          python -O -S -B examples/agent-ready-delivery/check.py batch.zip handoff.zip > optimized.json
+          python -c "import json; assert json.load(open('actual.json')) == json.load(open('optimized.json')) == json.load(open('examples/agent-ready-delivery/observed.json'))"
