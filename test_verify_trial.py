@@ -5,6 +5,7 @@ import tempfile
 import subprocess
 import sys
 import json
+import re
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -226,6 +227,24 @@ class TrialTests(unittest.TestCase):
                          ("missing_before_freeze","received_roster")):
             self.assertTrue(by_name[name]["gates"]["delivery_matches"])
             self.assertFalse(by_name[name]["gates"][key])
+
+    def test_quick_table_exposes_every_catalog_trial_and_exact_source(self):
+        guide=Path(verify_trial.__file__).with_name("QUICKSTART-VERIFICATION.md").read_text(encoding="utf-8")
+        rows={}
+        for line in guide.splitlines():
+            if not line.startswith("|") or "verify_trial.py " not in line:
+                continue
+            match=re.search(r"`python -S -B verify_trial\.py ([a-z0-9-]+) [a-z0-9-]+\.zip`",line)
+            self.assertIsNotNone(match,line)
+            name=match.group(1)
+            self.assertNotIn(name,rows)
+            self.assertIn(name,verify_trial.CATALOG)
+            spec=verify_trial.describe(name)
+            url=spec["archive_url"]
+            self.assertIn("]("+url+")",line)
+            self.assertIn("`"+" ".join(spec["command"])+"`",line)
+            rows[name]=url
+        self.assertEqual(set(rows),set(verify_trial.CATALOG))
 
     def test_catalog_is_explicit(self):
         self.assertEqual(set(verify_trial.CATALOG),{"packreceipt-model-input","packreceipt-research-delivery","batchreceipt-personal-archive","digitwitness-duration-unit","ranklineage-exact-endpoint","byteboundary-token-ids","batchreceipt-docx-controls","ranklineage-parameter-grid","digitwitness-visual-chart","digitwitness-csv-left-join","cadencewitness-staged-pcm","digitwitness-stacked-histogram","ranklineage-unit-invariance","digitwitness-literal-replace","digitwitness-group-join","ranklineage-percentage-error","handoffcut-joint-components","digitwitness-json-enum","byteboundary-normalization-span","cadencewitness-wav-delivery","handoffcut-context-proposal","ranklineage-statistical-evidence","ranklineage-qdq","handoffcut-multipart-scope","batchreceipt-jsonl-roster","ranklineage-paired","cuetax-read-budget","packreceipt-gguf","onsetwitness-voice-floor","handoffcut","ranklineage","packreceipt","packreceipt-ownership","digitwitness-group","batchreceipt-pptx","packreceipt-elf","digitwitness-npy","handoffcut-audio","packreceipt-import","ranklineage-judge","handoffcut-upload","handoffcut-turn-prefix","handoffcut-first-action"})
